@@ -8,10 +8,10 @@
 
 **CinemaReserve** is a full-stack cinema booking application inspired by real-world systems such as Multikino and Helios. Visitors browse the "Now Showing" catalogue, pick a screening, choose seats on an interactive colour-coded seat map, and manage their own reservations. Administrators get a Berry-inspired panel covering movies, screenings, halls, users, reservations and CMS content.
 
-The project demonstrates a modern **Angular 19** standalone-component frontend, a **Node.js / Express** REST API backed by **Sequelize** and **MySQL 8**, JWT-based authentication, and a fully containerized deployment where **Nginx** serves the SPA and reverse-proxies API traffic.
+The project demonstrates a modern **Angular 20** standalone-component frontend, a **Node.js / Express** REST API backed by **Sequelize** and **MySQL 8**, JWT-based authentication, and a fully containerized deployment where **Nginx** serves the SPA and reverse-proxies API traffic.
 
-![Angular](https://img.shields.io/badge/Angular-19-DD0031?logo=angular&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-20-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=nodedotjs&logoColor=white)
 ![Sequelize](https://img.shields.io/badge/Sequelize-ORM-52B0E7?logo=sequelize&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
@@ -95,7 +95,7 @@ Browser → Nginx (port 80)
 
 | Service | Description | Stack |
 |---|---|---|
-| `cinema-frontend` | Angular SPA built to static assets, served by Nginx which also proxies `/api/*` | Angular 19, Tailwind CSS 3, Nginx |
+| `cinema-frontend` | Angular SPA built to static assets, served by Nginx which also proxies `/api/*` | Angular 20, Tailwind CSS 3, Nginx |
 | `cinema-backend` | REST API, JWT auth, reservations, CMS content and admin endpoints | Node.js, Express 4, Sequelize 6 |
 | `cinema-db` | Relational store with a health-checked startup gate | MySQL 8.0 |
 
@@ -111,8 +111,8 @@ Browser → Nginx (port 80)
 
 ### Frontend
 
-- **Angular 19** — standalone components, router, reactive forms
-- **TypeScript 5.7**
+- **Angular 20** — standalone components, router, reactive forms
+- **TypeScript 5.8**
 - **Tailwind CSS 3** — utility-first styling with a custom dark cinema theme
 - **RxJS 7** — reactive data flow
 - **Karma** + **Jasmine** — unit test runner
