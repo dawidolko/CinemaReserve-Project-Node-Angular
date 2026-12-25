@@ -8,11 +8,12 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - `deploy/`: a public demo in one small container, reset to the sample data every night.
 - Demo mode: a one-click sample account, no registration, and no visitor's text is stored.
 - The backend can run on SQLite, and it has tests.
-- Sign-in is limited to five tries a minute for one account.
+- Sign-in is limited to five tries a minute for one account. An e-mail or a password that is not text is refused.
 
 ### Changed
 - The font is served from the project instead of Google, and trailers play from youtube-nocookie.com.
 - Sample accounts use example.com addresses.
+- The Docker stack passes the visitor's address to the API and opens port 3000 only on this computer.
 - Lighter grey and red texts, dark numbers on selected and VIP seats, names for the menu and the seats in screen readers, and a skip link.
 - An expired session leads to the login page.
 

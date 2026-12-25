@@ -1,6 +1,8 @@
 /*
  * Request limits. Signing in: five tries a minute for one account from one address and twenty for the address.
  * Bookings: thirty a minute for one address. Behind a proxy TRUST_PROXY has to name it, or every visitor counts as one.
+ * loginInput runs first: it refuses an e-mail or a password that is not text, because a list of addresses would count
+ * under another key and still find the account, and it cuts the spaces, so the counter and the query see one value.
  */
 const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
 
@@ -15,9 +17,19 @@ const perMinute = (limit, error, keyGenerator) => rateLimit({
 
 const SLOW_DOWN = 'Too many sign-in attempts. Wait a minute and try again.';
 
+const loginInput = (req, res, next) => {
+  const { email, password } = req.body || {};
+  if (typeof email !== 'string' || typeof password !== 'string') {
+    return res.status(400).json({ error: 'Email and password are required.' });
+  }
+  req.body.email = email.trim();
+  next();
+};
+
 const loginLimit = [
+  loginInput,
   perMinute(20, SLOW_DOWN),
-  perMinute(5, SLOW_DOWN, (req) => `${String(req.body?.email).toLowerCase()}|${ipKeyGenerator(req.ip)}`),
+  perMinute(5, SLOW_DOWN, (req) => `${req.body.email.toLowerCase()}|${ipKeyGenerator(req.ip)}`),
 ];
 const demoLoginLimit = perMinute(20, SLOW_DOWN);
 const bookingLimit = perMinute(30, 'Too many bookings. Wait a minute and try again.');

@@ -81,3 +81,14 @@ test('every film has a cover of this project', async () => {
     assert.ok(fs.existsSync(path.join(covers, path.basename(movie.posterUrl))), movie.posterUrl);
   }
 });
+
+test('an e-mail that is not text is refused, and spaces do not open a new counter', async () => {
+  const address = '203.0.113.77';
+  for (const email of [['admin@example.com'], { eq: 'admin@example.com' }, 7, undefined]) {
+    assert.equal((await login(email, PASSWORD, address)).status, 400);
+  }
+  for (const email of ['maria.wojcik@example.com', ' maria.wojcik@example.com', 'maria.wojcik@example.com ', 'Maria.Wojcik@example.com', '  maria.wojcik@example.com']) {
+    assert.equal((await login(email, 'wrong', address)).status, 401);
+  }
+  assert.equal((await login('maria.wojcik@example.com  ', 'wrong', address)).status, 429);
+});

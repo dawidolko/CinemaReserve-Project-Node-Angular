@@ -27,7 +27,7 @@ services:
     container_name: cinema-backend
     restart: always
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       DB_HOST: db
       DB_PORT: 3306
@@ -36,6 +36,7 @@ services:
       DB_PASSWORD: cinema_password
       JWT_SECRET: cinema-reserve-jwt-secret-key-2024
       PORT: 3000
+      TRUST_PROXY: uniquelocal
     depends_on:
       db:
         condition: service_healthy
