@@ -5,6 +5,8 @@
 const app = require('./app');
 const demo = require('./config/demo');
 const { sequelize } = require('./models');
+const migrate = require('./migrate');
+const { releaseExpired } = require('./lib/bookings');
 
 const PORT = process.env.PORT || 3000;
 const DAY = 24 * 60 * 60 * 1000;
@@ -21,13 +23,16 @@ async function start() {
     if (demo.enabled) {
       await require('./seeders/seed')();
     } else {
-      await sequelize.sync();
+      await migrate();
     }
     console.log('Database synced.');
 
     const server = app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });
+
+    const sweeper = setInterval(() => releaseExpired().catch(() => {}), 60 * 1000);
+    sweeper.unref();
 
     const stop = () => {
       server.close(() => process.exit(0));

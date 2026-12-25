@@ -1,60 +1,47 @@
+/* All tables and how they belong together. */
 const sequelize = require('../config/database');
 const User = require('./User');
+const Cinema = require('./Cinema');
 const Movie = require('./Movie');
 const Hall = require('./Hall');
 const Seat = require('./Seat');
+const Event = require('./Event');
 const Screening = require('./Screening');
+const Booking = require('./Booking');
+const BookingItem = require('./BookingItem');
 const Reservation = require('./Reservation');
+const Offer = require('./Offer');
+const BarItem = require('./BarItem');
+const Watch = require('./Watch');
 const SiteContent = require('./SiteContent');
 const SectionOrder = require('./SectionOrder');
 
-// Hall -> Seats
-Hall.hasMany(Seat, { foreignKey: 'hallId', onDelete: 'CASCADE' });
-Seat.belongsTo(Hall, { foreignKey: 'hallId' });
+const owns = (parent, child, foreignKey, onDelete = 'CASCADE') => {
+  parent.hasMany(child, { foreignKey, onDelete });
+  child.belongsTo(parent, { foreignKey, onDelete });
+};
 
-// Movie -> Screenings
-Movie.hasMany(Screening, { foreignKey: 'movieId', onDelete: 'CASCADE' });
-Screening.belongsTo(Movie, { foreignKey: 'movieId' });
+owns(Cinema, Hall, 'cinemaId');
+owns(Hall, Seat, 'hallId');
+owns(Movie, Screening, 'movieId');
+owns(Hall, Screening, 'hallId');
+owns(Event, Screening, 'eventId', 'SET NULL');
+owns(User, Booking, 'userId');
+owns(Screening, Booking, 'screeningId');
+owns(Booking, BookingItem, 'bookingId');
+owns(BarItem, BookingItem, 'barItemId');
+owns(User, Reservation, 'userId');
+owns(Booking, Reservation, 'bookingId');
+owns(Screening, Reservation, 'screeningId');
+owns(Seat, Reservation, 'seatId');
+owns(Movie, Watch, 'movieId');
+owns(User, Watch, 'userId');
 
-// Hall -> Screenings
-Hall.hasMany(Screening, { foreignKey: 'hallId', onDelete: 'CASCADE' });
-Screening.belongsTo(Hall, { foreignKey: 'hallId' });
-
-// User -> Reservations
-User.hasMany(Reservation, { foreignKey: 'userId', onDelete: 'CASCADE' });
-Reservation.belongsTo(User, { foreignKey: 'userId' });
-
-// Screening -> Reservations
-Screening.hasMany(Reservation, { foreignKey: 'screeningId', onDelete: 'CASCADE' });
-Reservation.belongsTo(Screening, { foreignKey: 'screeningId' });
-
-// Seat -> Reservations
-Seat.hasMany(Reservation, { foreignKey: 'seatId', onDelete: 'CASCADE' });
-Reservation.belongsTo(Seat, { foreignKey: 'seatId' });
-
-/* One seat per screening. The check has to run in the transaction that writes the row, hence options.transaction. */
-Reservation.addHook('beforeCreate', async (reservation, options) => {
-  const existing = await Reservation.findOne({
-    transaction: options.transaction,
-    where: {
-      screeningId: reservation.screeningId,
-      seatId: reservation.seatId,
-      status: 'confirmed',
-    },
-  });
-  if (existing) {
-    throw new Error('This seat is already reserved for this screening');
-  }
-});
+const EventMovie = sequelize.define('EventMovie', {}, { timestamps: false });
+Event.belongsToMany(Movie, { through: EventMovie, foreignKey: 'eventId' });
+Movie.belongsToMany(Event, { through: EventMovie, foreignKey: 'movieId' });
 
 module.exports = {
-  sequelize,
-  User,
-  Movie,
-  Hall,
-  Seat,
-  Screening,
-  Reservation,
-  SiteContent,
-  SectionOrder,
+  sequelize, User, Cinema, Movie, Hall, Seat, Event, EventMovie, Screening, Booking, BookingItem, Reservation, Offer,
+  BarItem, Watch, SiteContent, SectionOrder,
 };

@@ -1,3 +1,4 @@
+/* Accounts: registration, signing in and the profile. Registration and the profile are switched off in the demo. */
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const { User } = require('../models');
@@ -12,7 +13,7 @@ router.post('/register', async (req, res) => {
 
     const existing = await User.findOne({ where: { email } });
     if (existing) {
-      return res.status(400).json({ error: 'Email already registered.' });
+      return res.status(400).json({ code: 'email_taken', error: 'Email already registered.' });
     }
 
     const user = await User.create({ email, password, firstName, lastName });
@@ -30,12 +31,12 @@ router.post('/login', loginLimit, async (req, res) => {
 
     const user = await User.findOne({ where: { email } });
     if (!user) {
-      return res.status(401).json({ error: 'Invalid email or password.' });
+      return res.status(401).json({ code: 'bad_login', error: 'Invalid email or password.' });
     }
 
     const valid = await user.comparePassword(password);
     if (!valid) {
-      return res.status(401).json({ error: 'Invalid email or password.' });
+      return res.status(401).json({ code: 'bad_login', error: 'Invalid email or password.' });
     }
 
     const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '24h' });
@@ -53,7 +54,7 @@ router.put('/profile', authenticate, async (req, res) => {
     if (email && email !== user.email) {
       const existing = await User.findOne({ where: { email } });
       if (existing) {
-        return res.status(400).json({ error: 'Email already in use.' });
+        return res.status(400).json({ code: 'email_taken', error: 'Email already in use.' });
       }
     }
 

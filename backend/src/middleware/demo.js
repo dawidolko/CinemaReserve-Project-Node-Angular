@@ -8,7 +8,7 @@ const demoGuard = (req, res, next) => {
     || READS.includes(req.method)
     || demo.writes.some(([method, path]) => method === req.method && path.test(req.path));
   if (allowed) return next();
-  res.status(403).json({ error: 'This action is switched off in the demo.' });
+  res.status(403).json({ error: 'This action is switched off in the demo.', code: 'demo_off' });
 };
 
 module.exports = { demoGuard };

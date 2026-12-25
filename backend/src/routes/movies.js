@@ -1,74 +1,97 @@
+/* Films: the list, one film with its showings, and the changes an administrator makes. */
 const express = require('express');
-const { Movie, Screening, Hall } = require('../models');
+const { Op } = require('sequelize');
+const { Movie, Event, Reservation, Screening } = require('../models');
 const { authenticate, requireAdmin } = require('../middleware/auth');
+const { ApiError, route } = require('../lib/errors');
+const { link, whole, oneOf, text, slugOf } = require('../lib/input');
+const programme = require('../lib/programme');
+const { isDay } = require('../lib/time');
 
 const router = express.Router();
 
-// GET all movies (public)
-router.get('/', async (req, res) => {
-  try {
-    const movies = await Movie.findAll({ order: [['releaseDate', 'DESC']] });
-    res.json(movies);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
+const find = async (key, options) => {
+  const movie = await Movie.findOne({ where: /^\d+$/.test(key) ? { id: Number(key) } : { slug: String(key).slice(0, 80) }, ...options });
+  if (!movie) throw new ApiError(404, 'no_film', 'Movie not found.');
+  return movie;
+};
 
-// GET single movie with screenings (public)
-router.get('/:id', async (req, res) => {
-  try {
-    const movie = await Movie.findByPk(req.params.id, {
-      include: [{
-        model: Screening,
-        include: [{ model: Hall }],
-        order: [['startTime', 'ASC']],
-      }],
-    });
-    if (!movie) {
-      return res.status(404).json({ error: 'Movie not found.' });
-    }
-    res.json(movie);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
+const words = (value, name, allowed, fallback) => (value === undefined ? fallback
+  : String(value).split(',').map((word) => oneOf(word.trim(), name, allowed)).join(','));
+const day = (value, name) => {
+  if (!isDay(value)) throw new ApiError(400, 'invalid', `The value of "${name}" is not valid.`);
+  return value;
+};
 
-// POST create movie (admin)
-router.post('/', authenticate, requireAdmin, async (req, res) => {
-  try {
-    const movie = await Movie.create(req.body);
-    res.status(201).json(movie);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
+/* Only known fields are taken from a request, each one checked. A field that is missing keeps its value. */
+const FIELDS = {
+  title: (value) => text(value, 'title'),
+  titlePl: (value) => text(value, 'titlePl', { optional: true }),
+  originalTitle: (value) => text(value, 'originalTitle', { optional: true }),
+  description: (value) => text(value, 'description', { max: 5000 }),
+  descriptionPl: (value) => text(value, 'descriptionPl', { max: 5000, optional: true }),
+  posterUrl: (value) => link(value, 'posterUrl'),
+  stillUrl: (value) => link(value, 'stillUrl'),
+  shownWith: (value) => (value ? String(value).split(',').map((slug) => slugOf(slug)).slice(0, 5).join(',') : null),
+  trailerUrl: (value) => link(value, 'trailerUrl'),
+  duration: (value) => whole(value, 'duration', { min: 1, max: 600 }),
+  genre: (value) => text(value, 'genre', { max: 40 }),
+  director: (value) => text(value, 'director'),
+  cast: (value) => text(value, 'cast', { max: 500, optional: true }),
+  country: (value) => text(value, 'country', { optional: true }),
+  releaseDate: (value) => day(value, 'releaseDate'),
+  premiereDate: (value) => (value ? day(value, 'premiereDate') : null),
+  ageFrom: (value) => whole(value, 'ageFrom', { min: 0, max: 18 }),
+  series: (value) => (value ? oneOf(value, 'series', ['open', 'classic']) : null),
+  formats: (value) => words(value, 'formats', ['2D', '3D']),
+  versions: (value) => words(value, 'versions', ['subtitles', 'dubbing', 'original', 'silent', 'wordless']),
+};
+const fieldsOf = (body = {}) => Object.fromEntries(Object.entries(FIELDS)
+  .filter(([name]) => body[name] !== undefined).map(([name, read]) => [name, read(body[name])]));
 
-// PUT update movie (admin)
-router.put('/:id', authenticate, requireAdmin, async (req, res) => {
-  try {
-    const movie = await Movie.findByPk(req.params.id);
-    if (!movie) {
-      return res.status(404).json({ error: 'Movie not found.' });
-    }
-    await movie.update(req.body);
-    res.json(movie);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
+const freeSlug = async (title) => {
+  const base = slugOf(title);
+  for (let number = 1; ; number += 1) {
+    const slug = number === 1 ? base : `${base}-${number}`;
+    if (!await Movie.count({ where: { slug } })) return slug;
   }
-});
+};
 
-// DELETE movie (admin)
-router.delete('/:id', authenticate, requireAdmin, async (req, res) => {
-  try {
-    const movie = await Movie.findByPk(req.params.id);
-    if (!movie) {
-      return res.status(404).json({ error: 'Movie not found.' });
-    }
-    await movie.destroy();
-    res.json({ message: 'Movie deleted.' });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
+router.get('/', route(async (req, res) => {
+  res.json(await Movie.findAll({ order: [['releaseDate', 'DESC'], ['id', 'ASC']], limit: 300 }));
+}));
+
+router.get('/:key', route(async (req, res) => {
+  const movie = await find(req.params.key, { include: [{ model: Event, through: { attributes: [] } }] });
+  const showings = await programme.screenings({ movieId: movie.id, startTime: programme.upcoming() });
+  const slugs = (movie.shownWith || '').split(',').filter(Boolean);
+  const others = slugs.length ? await Movie.findAll({ where: { slug: slugs }, attributes: programme.FILM_BRIEF, limit: 10 }) : [];
+  const companions = slugs.map((slug) => others.find((film) => film.slug === slug)).filter(Boolean);
+  res.json({ ...movie.toJSON(), companions, screenings: showings.map(programme.withoutMovie) });
+}));
+
+router.post('/', authenticate, requireAdmin, route(async (req, res) => {
+  const fields = fieldsOf(req.body);
+  for (const name of ['title', 'description', 'duration', 'genre', 'director', 'releaseDate']) {
+    if (fields[name] === undefined) throw new ApiError(400, 'invalid', `The value of "${name}" is not valid.`);
   }
-});
+  res.status(201).json(await Movie.create({ ...fields, slug: await freeSlug(fields.title) }));
+}));
+
+router.put('/:id', authenticate, requireAdmin, route(async (req, res) => {
+  res.json(await (await find(req.params.id)).update(fieldsOf(req.body)));
+}));
+
+/* Deleting a film deletes its showings, so sold tickets of the future stand in the way. */
+router.delete('/:id', authenticate, requireAdmin, route(async (req, res) => {
+  const movie = await find(req.params.id);
+  const sold = await Reservation.count({
+    where: { lockKey: { [Op.ne]: null } },
+    include: [{ model: Screening, required: true, where: { movieId: movie.id, startTime: { [Op.gt]: new Date() } } }],
+  });
+  if (sold) throw new ApiError(409, 'tickets_sold', `${sold} tickets for this film are sold. Cancel its showings first.`, { sold });
+  await movie.destroy();
+  res.json({ message: 'Movie deleted.' });
+}));
 
 module.exports = router;
