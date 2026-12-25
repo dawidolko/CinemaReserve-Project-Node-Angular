@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { DemoService } from '../../../core/services/demo.service';
 
 @Component({
   selector: 'app-navbar',
@@ -27,7 +28,7 @@ import { AuthService } from '../../../core/services/auth.service';
           <span class="text-[1.3rem] font-bold tracking-tight">Cinema<span class="text-primary">Reserve</span></span>
         </a>
 
-        <div class="nav-links flex items-center gap-2"
+        <div id="main-menu" class="nav-links flex items-center gap-2"
              [class.nav-links-open]="menuOpen()">
           <a routerLink="/" routerLinkActive="!text-primary" [routerLinkActiveOptions]="{exact: true}"
              class="text-text-secondary no-underline text-[0.9rem] font-medium px-3.5 py-2 rounded-cinema transition-all hover:text-cinema-text hover:bg-bg-surface-light"
@@ -61,11 +62,14 @@ import { AuthService } from '../../../core/services/auth.service';
             <a routerLink="/login" routerLinkActive="!text-primary"
                class="text-text-secondary no-underline text-[0.9rem] font-medium px-3.5 py-2 rounded-cinema transition-all hover:text-cinema-text hover:bg-bg-surface-light"
                (click)="closeMenu()">Login</a>
-            <a routerLink="/register" class="btn btn-primary btn-sm" (click)="closeMenu()">Register</a>
+            @if (!demo.enabled()) {
+              <a routerLink="/register" class="btn btn-primary btn-sm" (click)="closeMenu()">Register</a>
+            }
           }
         </div>
 
-        <button class="hamburger hidden max-md:flex" (click)="toggleMenu()" [class.active]="menuOpen()">
+        <button type="button" class="hamburger hidden max-md:flex" (click)="toggleMenu()" [class.active]="menuOpen()"
+                aria-label="Menu" [attr.aria-expanded]="menuOpen()" aria-controls="main-menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -98,7 +102,7 @@ export class NavbarComponent {
   menuOpen = signal(false);
   scrolled = false;
 
-  constructor(public auth: AuthService) {}
+  constructor(public auth: AuthService, public demo: DemoService) {}
 
   toggleMenu() { this.menuOpen.update(v => !v); }
   closeMenu() { this.menuOpen.set(false); }

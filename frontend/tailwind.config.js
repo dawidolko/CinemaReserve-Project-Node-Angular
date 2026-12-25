@@ -14,7 +14,7 @@ module.exports = {
         'accent': '#d4a843',
         'cinema-text': '#f0f0f0',
         'text-secondary': '#8892a4',
-        'text-muted': '#5a6478',
+        'text-muted': '#838da2',
         'success': '#00c853',
         'error': '#ff3d3d',
         'warning': '#ff9800',
@@ -23,6 +23,9 @@ module.exports = {
         'seat-free': '#1e6b4a',
         'seat-selected': '#4a90d9',
         'seat-vip': '#b8860b',
+      },
+      textColor: {
+        'primary': '#ff4d57',
       },
       borderRadius: {
         'cinema': '8px',
@@ -34,7 +37,7 @@ module.exports = {
         'cinema-lg': '0 8px 40px rgba(0, 0, 0, 0.5)',
       },
       fontFamily: {
-        'inter': ['Inter', 'system-ui', 'sans-serif'],
+        'inter': ['Inter Variable', 'system-ui', 'sans-serif'],
       },
     },
   },

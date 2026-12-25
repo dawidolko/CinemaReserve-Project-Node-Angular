@@ -50,6 +50,12 @@ export class AuthService {
     );
   }
 
+  demoLogin() {
+    return this.http.post<AuthResponse>('/api/demo/login', {}).pipe(
+      tap((res) => this.handleAuth(res))
+    );
+  }
+
   updateProfile(data: Partial<{ firstName: string; lastName: string; email: string; avatarUrl: string; password: string }>) {
     return this.http.put<User>(`${this.apiUrl}/profile`, data).pipe(
       tap((user) => {
@@ -59,11 +65,11 @@ export class AuthService {
     );
   }
 
-  logout() {
+  logout(next = '/') {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     this.currentUser.set(null);
-    this.router.navigate(['/']);
+    this.router.navigate([next]);
   }
 
   private handleAuth(res: AuthResponse) {

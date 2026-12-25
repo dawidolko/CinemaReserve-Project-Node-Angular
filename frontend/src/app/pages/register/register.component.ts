@@ -41,7 +41,7 @@ import { AuthService } from '../../core/services/auth.service';
               <input type="password" id="password" [(ngModel)]="password" name="password" placeholder="Min 6 characters" required />
             </div>
             @if (error) {
-              <div class="bg-error/10 text-error px-4 py-2.5 rounded-cinema mb-4 text-[0.85rem] text-center">{{ error }}</div>
+              <div role="alert" class="bg-error/10 text-error px-4 py-2.5 rounded-cinema mb-4 text-[0.85rem] text-center">{{ error }}</div>
             }
             <button type="submit" class="btn btn-primary btn-lg w-full" [disabled]="loading">
               {{ loading ? 'Creating account...' : 'Create Account' }}

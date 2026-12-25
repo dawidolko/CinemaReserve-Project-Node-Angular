@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContentService } from '../../../core/services/content.service';
+import { DemoService } from '../../../core/services/demo.service';
 
 @Component({
   selector: 'app-footer',
@@ -26,23 +27,29 @@ import { ContentService } from '../../../core/services/content.service';
           </div>
 
           <div class="flex flex-col gap-2.5">
-            <h4 class="text-cinema-text text-[0.9rem] font-semibold mb-1">Quick Links</h4>
+            <h2 class="text-cinema-text text-[0.9rem] font-semibold mb-1">Quick Links</h2>
             <a routerLink="/" class="text-text-secondary text-[0.85rem] no-underline transition-colors hover:text-primary">Movies</a>
             <a routerLink="/login" class="text-text-secondary text-[0.85rem] no-underline transition-colors hover:text-primary">Login</a>
-            <a routerLink="/register" class="text-text-secondary text-[0.85rem] no-underline transition-colors hover:text-primary">Register</a>
+            @if (!demo.enabled()) {
+              <a routerLink="/register" class="text-text-secondary text-[0.85rem] no-underline transition-colors hover:text-primary">Register</a>
+            }
           </div>
 
           <div class="flex flex-col gap-2.5">
-            <h4 class="text-cinema-text text-[0.9rem] font-semibold mb-1">Information</h4>
+            <h2 class="text-cinema-text text-[0.9rem] font-semibold mb-1">Information</h2>
             <span class="text-text-secondary text-[0.85rem]">Mon-Sun: 10:00 - 23:00</span>
-            <span class="text-text-secondary text-[0.85rem]">contact&#64;cinemareserve.pl</span>
-            <span class="text-text-secondary text-[0.85rem]">+48 123 456 789</span>
+            @if (!demo.enabled()) {
+              <span class="text-text-secondary text-[0.85rem]">contact&#64;cinemareserve.pl</span>
+              <span class="text-text-secondary text-[0.85rem]">+48 123 456 789</span>
+            }
           </div>
         </div>
 
         <div class="border-t border-border-dark py-5 text-center">
-          <span class="text-text-muted text-[0.8rem]">&copy; 2025 CinemaReserve. All rights reserved.</span>
-          <p class="text-text-muted text-[0.8rem] mt-1">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+          <span class="text-text-muted text-[0.8rem]">&copy; 2026 CinemaReserve. All rights reserved.</span>
+          @if (!demo.enabled()) {
+            <p class="text-text-muted text-[0.8rem] mt-1">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+          }
         </div>
       </div>
     </footer>
@@ -52,7 +59,7 @@ import { ContentService } from '../../../core/services/content.service';
 export class FooterComponent implements OnInit {
   footerText = 'Your premium cinema booking experience.';
 
-  constructor(private contentService: ContentService) {}
+  constructor(private contentService: ContentService, public demo: DemoService) {}
 
   ngOnInit() {
     this.contentService.getAll().subscribe({

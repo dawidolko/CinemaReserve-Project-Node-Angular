@@ -32,9 +32,10 @@ Reservation.belongsTo(Screening, { foreignKey: 'screeningId' });
 Seat.hasMany(Reservation, { foreignKey: 'seatId', onDelete: 'CASCADE' });
 Reservation.belongsTo(Seat, { foreignKey: 'seatId' });
 
-// Unique constraint: one seat per screening
-Reservation.addHook('beforeCreate', async (reservation) => {
+/* One seat per screening. The check has to run in the transaction that writes the row, hence options.transaction. */
+Reservation.addHook('beforeCreate', async (reservation, options) => {
   const existing = await Reservation.findOne({
+    transaction: options.transaction,
     where: {
       screeningId: reservation.screeningId,
       seatId: reservation.seatId,

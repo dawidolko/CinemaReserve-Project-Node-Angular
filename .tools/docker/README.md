@@ -49,9 +49,9 @@ docker compose -f .tools/docker/docker-compose.yml down -v
 
 | Email | Password | Role |
 |-------|----------|------|
-| admin@cinema.pl | Admin123! | Admin |
-| manager@cinema.pl | Manager123! | Admin |
-| jan.wisniewski@email.pl | User123! | User |
+| admin@example.com | Admin123! | Admin |
+| manager@example.com | Manager123! | Admin |
+| jan.wisniewski@example.com | User123! | User |
 
 ## Architecture
 

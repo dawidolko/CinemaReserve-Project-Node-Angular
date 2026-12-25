@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { SlicePipe } from '@angular/common';
 import { MovieService, Movie } from '../../core/services/movie.service';
 import { ContentService } from '../../core/services/content.service';
+import { DemoService } from '../../core/services/demo.service';
 
 @Component({
   selector: 'app-home',
@@ -27,7 +28,9 @@ import { ContentService } from '../../core/services/content.service';
               <p class="text-text-secondary text-lg mb-8 leading-relaxed max-w-[540px]">{{ content['hero_subtitle'] || 'Book your favorite movies. Choose the perfect seats.' }}</p>
               <div class="flex gap-3 max-md:flex-col">
                 <a routerLink="/" fragment="now-showing" class="btn btn-primary btn-lg">Browse Movies</a>
-                <a routerLink="/register" class="btn btn-outline btn-lg">Join Now</a>
+                @if (!demo.enabled()) {
+                  <a routerLink="/register" class="btn btn-outline btn-lg">Join Now</a>
+                }
               </div>
             </div>
 
@@ -35,11 +38,13 @@ import { ContentService } from '../../core/services/content.service';
               <a [routerLink]="['/movie', featuredMovie.id]" class="hidden md:block group">
                 <div class="relative w-[260px] rounded-cinema-xl overflow-hidden shadow-cinema-lg border border-border-dark/50 transition-transform duration-500 group-hover:scale-[1.03]">
                   <img [src]="featuredMovie.posterUrl" [alt]="featuredMovie.title" class="w-full aspect-[2/3] object-cover" />
-                  <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
-                    <span class="badge badge-primary mb-1">{{ featuredMovie.genre }}</span>
-                    <h3 class="text-cinema-text font-bold text-lg leading-tight">{{ featuredMovie.title }}</h3>
-                    <span class="text-text-muted text-sm">{{ featuredMovie.duration }} min &middot; {{ featuredMovie.director }}</span>
-                  </div>
+                  @if (!demo.enabled()) {
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+                      <span class="badge badge-primary mb-1">{{ featuredMovie.genre }}</span>
+                      <h3 class="text-cinema-text font-bold text-lg leading-tight">{{ featuredMovie.title }}</h3>
+                      <span class="text-text-muted text-sm">{{ featuredMovie.duration }} min &middot; {{ featuredMovie.director }}</span>
+                    </div>
+                  }
                 </div>
               </a>
             }
@@ -82,8 +87,8 @@ import { ContentService } from '../../core/services/content.service';
 
             <!-- Movie Slider -->
             <div class="relative group/slider">
-              <button class="absolute -left-3 top-[40%] -translate-y-1/2 z-10 w-10 h-10 bg-bg-dark/90 border border-border-dark rounded-full flex items-center justify-center text-cinema-text opacity-0 group-hover/slider:opacity-100 transition-opacity hover:bg-primary hover:border-primary"
-                      (click)="scrollSlider(-1)">
+              <button class="absolute -left-3 top-[40%] -translate-y-1/2 z-10 w-10 h-10 bg-bg-dark/90 border border-border-dark rounded-full flex items-center justify-center text-cinema-text opacity-0 group-hover/slider:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-primary hover:border-primary"
+                      aria-label="Previous films" (click)="scrollSlider(-1)">
                 <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
               </button>
 
@@ -96,7 +101,7 @@ import { ContentService } from '../../core/services/content.service';
                       <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                         <span class="btn btn-primary btn-sm">Book Now</span>
                       </div>
-                      <span class="badge badge-primary absolute top-2.5 left-2.5">{{ movie.genre }}</span>
+                      <span class="badge badge-primary !bg-bg-dark absolute top-2.5 left-2.5">{{ movie.genre }}</span>
                     </div>
                     <div class="p-3.5">
                       <h3 class="text-cinema-text text-[0.95rem] font-semibold mb-1.5 leading-tight">{{ movie.title }}</h3>
@@ -110,8 +115,8 @@ import { ContentService } from '../../core/services/content.service';
                 }
               </div>
 
-              <button class="absolute -right-3 top-[40%] -translate-y-1/2 z-10 w-10 h-10 bg-bg-dark/90 border border-border-dark rounded-full flex items-center justify-center text-cinema-text opacity-0 group-hover/slider:opacity-100 transition-opacity hover:bg-primary hover:border-primary"
-                      (click)="scrollSlider(1)">
+              <button class="absolute -right-3 top-[40%] -translate-y-1/2 z-10 w-10 h-10 bg-bg-dark/90 border border-border-dark rounded-full flex items-center justify-center text-cinema-text opacity-0 group-hover/slider:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-primary hover:border-primary"
+                      aria-label="Next films" (click)="scrollSlider(1)">
                 <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
               </button>
             </div>
@@ -201,6 +206,7 @@ export class HomeComponent implements OnInit {
   constructor(
     private movieService: MovieService,
     private contentService: ContentService,
+    public demo: DemoService,
   ) {}
 
   ngOnInit() {

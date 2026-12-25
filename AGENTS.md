@@ -5,9 +5,11 @@ emerge — do not pad sections with content that is not established yet.
 
 ## What this project is
 
-A cinema seat reservation platform: Angular 19 standalone components on the
+A cinema seat reservation platform: Angular 20 standalone components on the
 frontend, Node/Express with Sequelize on the backend, MySQL for persistence and
-Nginx in front, all orchestrated with Docker Compose.
+Nginx in front, all orchestrated with Docker Compose. The public demo in `deploy/`
+is one Node process with SQLite; a write it allows is listed in
+`backend/src/config/demo.js`.
 
 Read [README.md](README.md) first — it documents the architecture and the
 commands used day to day.
@@ -58,6 +60,7 @@ never before it.
 
 - [ ] The stack boots: `docker compose -f .tools/docker/docker-compose.yml up --build`.
 - [ ] Seeding produces a usable database (movies, halls, screenings, users).
+- [ ] `cd backend && npm test` passes.
 - [ ] No secrets committed.
 - [ ] Copy is English.
 

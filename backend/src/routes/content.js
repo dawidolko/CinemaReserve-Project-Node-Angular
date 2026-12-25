@@ -16,23 +16,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// PUT update content by key (admin)
-router.put('/:key', authenticate, requireAdmin, async (req, res) => {
-  try {
-    const { content } = req.body;
-    const [item, created] = await SiteContent.findOrCreate({
-      where: { sectionKey: req.params.key },
-      defaults: { content, type: 'text' },
-    });
-    if (!created) {
-      await item.update({ content });
-    }
-    res.json(item);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
 // GET sections order (public)
 router.get('/sections', async (req, res) => {
   try {
@@ -55,6 +38,23 @@ router.put('/sections', authenticate, requireAdmin, async (req, res) => {
     }
     const sections = await SectionOrder.findAll({ order: [['position', 'ASC']] });
     res.json(sections);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
+/* After /sections, or this route would take those requests for a content key called "sections". */
+router.put('/:key', authenticate, requireAdmin, async (req, res) => {
+  try {
+    const { content } = req.body;
+    const [item, created] = await SiteContent.findOrCreate({
+      where: { sectionKey: req.params.key },
+      defaults: { content, type: 'text' },
+    });
+    if (!created) {
+      await item.update({ content });
+    }
+    res.json(item);
   } catch (error) {
     res.status(400).json({ error: error.message });
   }

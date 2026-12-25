@@ -1,0 +1,34 @@
+# compose.yaml: the public demo of CinemaReserve as one container, a compose project of its own. It publishes no port: it
+# joins the external network of the server's nginx (DEMO_NETWORK) under the name cinema and listens on port 3000. The
+# database lives in memory and is built from the sample data at every start. The process ends itself at 02:00 UTC and
+# "restart" brings it back, which is the nightly reset. Settings come from DEMO_ENV, a file written once by
+# deploy/init-env.sh; the image from DEMO_IMAGE in deploy/.env, which deploy/release.sh writes.
+name: demo-cinema
+
+services:
+  web:
+    image: ${DEMO_IMAGE:?set DEMO_IMAGE in deploy/.env}
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: ${DEMO_ENV:-/etc/demos/cinema.env}
+        required: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    cpus: 1.0
+    mem_limit: 160m
+    memswap_limit: 160m
+    read_only: true
+    tmpfs: ["/data:size=32m,uid=1000,gid=1000,mode=0700", "/tmp:size=8m"]
+    networks:
+      edge: {aliases: [cinema]}
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+
+networks:
+  edge:
+    external: true
+    name: ${DEMO_NETWORK:-skribly_edge}

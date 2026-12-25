@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth.service';
+import { DemoService } from '../../core/services/demo.service';
 
 @Component({
   selector: 'app-profile',
@@ -12,6 +13,9 @@ import { AuthService } from '../../core/services/auth.service';
         <h1 class="text-[1.6rem] font-bold mb-1">My Profile</h1>
         <p class="text-text-secondary mb-7">Manage your account settings</p>
 
+        @if (demo.enabled()) {
+          <div class="mb-4 p-3 rounded-cinema text-[0.85rem] bg-bg-surface-light text-cinema-text">Account data cannot be changed in the demo.</div>
+        }
         @if (success) {
           <div class="mb-4 p-3 rounded-cinema text-center text-[0.85rem] bg-success/10 text-success">Profile updated successfully!</div>
         }
@@ -33,32 +37,32 @@ import { AuthService } from '../../core/services/auth.service';
           </div>
 
           <div class="form-group">
-            <label>Avatar URL</label>
-            <input type="url" [(ngModel)]="form.avatarUrl" placeholder="https://example.com/photo.jpg" />
+            <label for="avatarUrl">Avatar URL</label>
+            <input id="avatarUrl" type="url" [disabled]="demo.enabled()" [(ngModel)]="form.avatarUrl" placeholder="https://example.com/photo.jpg" />
           </div>
 
           <div class="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
             <div class="form-group">
-              <label>First Name</label>
-              <input type="text" [(ngModel)]="form.firstName" required />
+              <label for="firstName">First Name</label>
+              <input id="firstName" type="text" [disabled]="demo.enabled()" [(ngModel)]="form.firstName" required />
             </div>
             <div class="form-group">
-              <label>Last Name</label>
-              <input type="text" [(ngModel)]="form.lastName" required />
+              <label for="lastName">Last Name</label>
+              <input id="lastName" type="text" [disabled]="demo.enabled()" [(ngModel)]="form.lastName" required />
             </div>
           </div>
 
           <div class="form-group">
-            <label>Email</label>
-            <input type="email" [(ngModel)]="form.email" required />
+            <label for="email">Email</label>
+            <input id="email" type="email" [disabled]="demo.enabled()" [(ngModel)]="form.email" required />
           </div>
 
           <div class="form-group">
-            <label>New Password <span class="text-text-muted font-normal">(leave empty to keep current)</span></label>
-            <input type="password" [(ngModel)]="form.password" placeholder="Enter new password..." />
+            <label for="password">New Password <span class="text-text-muted font-normal">(leave empty to keep current)</span></label>
+            <input id="password" type="password" [disabled]="demo.enabled()" [(ngModel)]="form.password" placeholder="Enter new password..." />
           </div>
 
-          <button class="btn btn-primary btn-lg w-full mt-2" (click)="save()" [disabled]="saving">
+          <button class="btn btn-primary btn-lg w-full mt-2" (click)="save()" [disabled]="saving || demo.enabled()">
             {{ saving ? 'Saving...' : 'Save Changes' }}
           </button>
         </div>
@@ -73,7 +77,7 @@ export class ProfileComponent implements OnInit {
   success = false;
   error = '';
 
-  constructor(private auth: AuthService) {}
+  constructor(private auth: AuthService, public demo: DemoService) {}
 
   ngOnInit() {
     const user = this.auth.user();

@@ -16,7 +16,7 @@ import { AuthService } from '../../../core/services/auth.service';
             <svg viewBox="0 0 40 40" fill="none" class="w-7 h-7 text-primary shrink-0"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="currentColor"/><circle cx="20" cy="6" r="2.5" fill="currentColor"/><circle cx="20" cy="34" r="2.5" fill="currentColor"/><circle cx="6" cy="20" r="2.5" fill="currentColor"/><circle cx="34" cy="20" r="2.5" fill="currentColor"/></svg>
             @if (!collapsed()) { <span>Cinema<span class="text-primary">Reserve</span></span> }
           </a>
-          <button class="bg-transparent border-0 cursor-pointer p-1 text-text-muted" (click)="toggleSidebar()">
+          <button type="button" aria-label="Toggle the menu" [attr.aria-expanded]="!collapsed()" class="bg-transparent border-0 cursor-pointer p-1 text-text-muted" (click)="toggleSidebar()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-[18px] h-[18px] transition-transform duration-300" [class.rotate-180]="collapsed()"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
         </div>
@@ -73,7 +73,7 @@ import { AuthService } from '../../../core/services/auth.service';
       <div class="flex-1 flex flex-col min-w-0">
         <header class="flex justify-between items-center px-6 h-16 bg-bg-surface border-b border-border-dark sticky top-0 z-10">
           <div class="flex items-center gap-3">
-            <button class="hidden max-[900px]:block bg-transparent border-0 cursor-pointer text-cinema-text" (click)="toggleSidebar()">
+            <button type="button" aria-label="Toggle the menu" class="hidden max-[900px]:block bg-transparent border-0 cursor-pointer text-cinema-text" (click)="toggleSidebar()">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-[22px] h-[22px]"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
             <h2 class="text-[1.1rem] font-semibold">Admin Panel</h2>
@@ -87,7 +87,7 @@ import { AuthService } from '../../../core/services/auth.service';
         </header>
 
         <div class="p-6 flex-1">
-          <router-outlet />
+          <router-outlet (activate)="pageChanged()" />
         </div>
       </div>
     </div>
@@ -100,9 +100,14 @@ import { AuthService } from '../../../core/services/auth.service';
   `],
 })
 export class AdminLayoutComponent {
-  collapsed = signal(false);
+  collapsed = signal(this.isNarrow());
 
   constructor(public auth: AuthService) {}
+
+  private isNarrow() { return window.matchMedia('(max-width: 900px)').matches; }
+
+  /* On a phone the menu lies over the page, so it closes once a page is chosen. */
+  pageChanged() { if (this.isNarrow()) this.collapsed.set(true); }
 
   toggleSidebar() { this.collapsed.update(v => !v); }
 }

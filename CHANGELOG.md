@@ -4,6 +4,25 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+### Added
+- `deploy/`: a public demo in one small container, reset to the sample data every night.
+- Demo mode: a one-click sample account, no registration, and no visitor's text is stored.
+- The backend can run on SQLite, and it has tests.
+- Sign-in is limited to five tries a minute for one account.
+
+### Changed
+- The font is served from the project instead of Google, and trailers play from youtube-nocookie.com.
+- Sample accounts use example.com addresses.
+- Lighter grey and red texts, dark numbers on selected and VIP seats, names for the menu and the seats in screen readers, and a skip link.
+- An expired session leads to the login page.
+
+### Fixed
+- Two visitors who confirmed the same seat in the same moment could both get it. A booking is now saved whole or not at all.
+- The order and visibility of the home page sections can be saved again.
+- On a phone the menu of the admin panel no longer covers the page when it opens.
+- The seat map no longer makes the whole page scroll sideways on a phone.
+- A trailer that YouTube no longer has is gone.
+
 ## 1.1 (2026-12-07)
 
 CinemaReserve adds a profile page and the shared accessibility panel, and moves to Angular 20.3.

@@ -14,7 +14,7 @@
   --accent-light: rgba(212, 168, 67, 0.15);
   --text: #f0f0f0;
   --text-secondary: #8892a4;
-  --text-muted: #5a6478;
+  --text-muted: #838da2;
   --success: #00c853;
   --success-light: rgba(0, 200, 83, 0.12);
   --error: #ff3d3d;
@@ -37,6 +37,14 @@ body {
 }
 
 a { @apply text-inherit no-underline; }
+
+:focus-visible { outline: 2px solid #ff4d57; outline-offset: 2px; }
+
+.skip-link {
+  @apply fixed left-4 top-4 z-[1200] px-4 py-2 rounded-cinema bg-primary text-white font-semibold;
+  &:not(:focus) { @apply opacity-0 pointer-events-none; }
+}
+
 button { font-family: inherit; }
 
 // Scrollbar
@@ -165,6 +173,11 @@ button { font-family: inherit; }
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
 }
 
 @keyframes shimmer {

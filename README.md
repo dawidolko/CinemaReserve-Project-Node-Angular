@@ -108,7 +108,9 @@ Browser → Nginx (port 80)
 ### Backend
 
 - **Node.js** with **Express 4**
-- **Sequelize 6** ORM over **mysql2**
+- **Sequelize 6** ORM over **mysql2**, or **sqlite3** without a database server
+- **express-rate-limit**: limits for signing in and booking
+- Node's own test runner
 - **jsonwebtoken**: JWT issuing and verification
 - **bcryptjs**: password hashing
 - **cors**, **dotenv** — CORS handling and environment configuration
@@ -170,15 +172,19 @@ npm install
 npx ng serve    # http://localhost:4200
 ```
 
-Backend environment variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `PORT`.
+Backend environment variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `PORT`. With `DB_DIALECT=sqlite` and `DB_STORAGE=<file>` the backend runs without MySQL.
+
+Tests of the backend (SQLite, nothing to install or start): `cd backend && npm test`.
+
+The public demo, one small container with SQLite that is reset every night, is described in [deploy/README.md](deploy/README.md).
 
 ### Seed Accounts
 
 | Email | Password | Role |
 |-------|----------|------|
-| admin@cinema.pl | Admin123! | Admin |
-| manager@cinema.pl | Manager123! | Admin |
-| jan.wisniewski@email.pl | User123! | User |
+| admin@example.com | Admin123! | Admin |
+| manager@example.com | Manager123! | Admin |
+| jan.wisniewski@example.com | User123! | User |
 
 ## API Endpoints
 
@@ -200,7 +206,9 @@ Backend environment variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_P
 | DELETE | `/api/screenings/:id` | Admin | Delete screening |
 | GET | `/api/reservations/my` | User | User's reservations |
 | POST | `/api/reservations` | User | Create reservation |
-| PUT | `/api/reservations/:id/cancel` | User | Cancel reservation |
+| PATCH | `/api/reservations/:id/cancel` | User | Cancel reservation |
+| GET | `/api/demo` | - | Whether this is the public demo |
+| POST | `/api/demo/login` | - | One-click login, only in the demo |
 | GET | `/api/content` | - | CMS content (key-value) |
 | PUT | `/api/content/:key` | Admin | Update CMS content |
 | GET | `/api/content/sections` | - | Home page sections order |
@@ -228,7 +236,7 @@ The app uses **Tailwind CSS 3** with a custom dark cinema theme:
 - Background: `#0b0e17` (dark navy)
 - Primary: `#e50914` (cinema red)
 - Accent: `#d4a843` (gold for VIP/premium)
-- Typography: Inter (Google Fonts)
+- Typography: Inter, served from the project
 
 Global component classes (`.btn`, `.badge`, `.card`, `.form-group`, `.admin-table`) are defined in `styles.scss` using `@layer components` with `@apply`.
 

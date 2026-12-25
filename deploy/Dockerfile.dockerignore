@@ -1,0 +1,13 @@
+.git*
+.claude
+.docs
+.tools
+docs
+deploy
+**/node_modules
+**/dist
+**/.angular
+**/.env*
+**/test
+**/.DS_Store
+*.md

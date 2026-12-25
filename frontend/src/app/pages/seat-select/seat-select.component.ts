@@ -43,7 +43,8 @@ interface SeatInfo {
               </div>
 
               <!-- Seat Map -->
-              <div class="flex flex-col items-center gap-[5px] mb-6">
+              <div class="seat-map" tabindex="0" role="region" aria-label="Seat map">
+              <div class="flex flex-col items-center gap-[5px] w-max mx-auto">
                 @for (row of seatRows; track row.rowNumber) {
                   @if (isFirstVipRow(row.rowNumber)) {
                     <div class="flex items-center gap-2 my-3 w-full">
@@ -62,6 +63,8 @@ interface SeatInfo {
                           [class.seat-taken]="seat.taken"
                           [class.seat-vip]="seat.seatType === 'vip' && !seat.selected && !seat.taken"
                           [disabled]="seat.taken"
+                          [attr.aria-pressed]="seat.selected"
+                          [attr.aria-label]="'Row ' + getRowLabel(seat.row) + ', seat ' + seat.number + (seat.seatType === 'vip' ? ', VIP' : '')"
                           (click)="toggleSeat(seat)"
                           [title]="getRowLabel(seat.row) + seat.number + (seat.seatType === 'vip' ? ' (VIP)' : '')">
                           {{ seat.number }}
@@ -71,6 +74,7 @@ interface SeatInfo {
                     <span class="text-text-muted text-xs w-[18px] text-center font-medium">{{ getRowLabel(row.rowNumber) }}</span>
                   </div>
                 }
+              </div>
               </div>
 
               <!-- Legend -->
@@ -120,8 +124,8 @@ interface SeatInfo {
                 <p class="text-text-muted text-[0.85rem] text-center py-5">Select seats on the map to begin booking.</p>
               }
 
-              @if (error) { <div class="mt-4 p-3 rounded-cinema text-center text-[0.85rem] bg-error/10 text-error">{{ error }}</div> }
-              @if (success) { <div class="mt-4 p-3 rounded-cinema text-center text-[0.85rem] bg-success/10 text-success">Reservation confirmed! Redirecting...</div> }
+              @if (error) { <div role="alert" class="mt-4 p-3 rounded-cinema text-center text-[0.85rem] bg-error/10 text-error">{{ error }}</div> }
+              @if (success) { <div role="status" class="mt-4 p-3 rounded-cinema text-center text-[0.85rem] bg-success/10 text-success">Reservation confirmed! Redirecting...</div> }
             </div>
           </div>
         } @else {
@@ -133,13 +137,15 @@ interface SeatInfo {
     </div>
   `,
   styles: [`
+    .seat-map { max-width: 100%; overflow-x: auto; padding: 4px 0 12px; margin-bottom: 12px; }
     .seat {
       background: #1e6b4a;
       &:hover:not(:disabled) { transform: scale(1.12); background: #28a06a; }
     }
-    .seat-selected { background: #4a90d9 !important; transform: scale(1.05); box-shadow: 0 0 10px rgba(74,144,217,0.4); }
+    .seat-selected { background: #4a90d9 !important; color: #0b0e17; transform: scale(1.05); box-shadow: 0 0 10px rgba(74,144,217,0.4); }
     .seat-taken { background: var(--bg-surface-light) !important; cursor: not-allowed; opacity: 0.5; color: var(--text-muted); }
     .seat-vip {
+      color: #0b0e17;
       background: linear-gradient(135deg, #d4a843, #b8860b);
       box-shadow: 0 0 8px rgba(212, 168, 67, 0.3);
       position: relative;
@@ -153,7 +159,7 @@ interface SeatInfo {
         top: -2px;
         right: 1px;
         font-size: 7px;
-        color: #fff;
+        color: #0b0e17;
         line-height: 1;
       }
     }
