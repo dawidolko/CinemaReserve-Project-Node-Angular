@@ -1,0 +1,40 @@
+{
+  "id": "/",
+  "name": "CinemaReserve",
+  "short_name": "CinemaReserve",
+  "description": "Program kin, wybór miejsc i bilety z kodem QR.",
+  "lang": "pl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/maskable-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Repertuar",
+      "url": "/programme"
+    },
+    {
+      "name": "Moje bilety",
+      "url": "/my-tickets"
+    }
+  ]
+}

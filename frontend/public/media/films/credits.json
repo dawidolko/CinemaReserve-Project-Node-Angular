@@ -1,0 +1,1628 @@
+{
+ "note": "Films, posters, stills and clips that may be shown by anyone. Frames and clips were cut from the recording named as their source, scaled and saved again; a file named clip-silent.mp4 has no sound.",
+ "films": [
+  {
+   "slug": "big-buck-bunny",
+   "title": "Big Buck Bunny",
+   "year": 2008,
+   "minutes": 10,
+   "director": "Sacha Goedegebure",
+   "source": "https://peach.blender.org/",
+   "files": [
+    {
+     "file": "/media/films/big-buck-bunny/poster.webp",
+     "kind": "poster",
+     "title": "Big buck bunny poster big.jpg",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Big_buck_bunny_poster_big.jpg",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/big-buck-bunny/still.webp",
+     "kind": "still",
+     "title": "Big Buck Bunny 4K.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/big-buck-bunny/still-1.webp",
+     "kind": "still",
+     "title": "Big Buck Bunny 4K.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/big-buck-bunny/still-2.webp",
+     "kind": "still",
+     "title": "Big Buck Bunny 4K.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/big-buck-bunny/still-3.webp",
+     "kind": "still",
+     "title": "Big Buck Bunny 4K.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/big-buck-bunny/still-4.webp",
+     "kind": "still",
+     "title": "Big Buck Bunny 4K.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/big-buck-bunny/still-5.webp",
+     "kind": "still",
+     "title": "Big Buck Bunny 4K.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/big-buck-bunny/clip.mp4",
+     "kind": "clip",
+     "title": "Big Buck Bunny 4K.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+   ]
+  },
+  {
+   "slug": "sintel",
+   "title": "Sintel",
+   "year": 2010,
+   "minutes": 14,
+   "director": "Colin Levy",
+   "source": "https://durian.blender.org/",
+   "files": [
+    {
+     "file": "/media/films/sintel/poster.webp",
+     "kind": "poster",
+     "title": "Sintel poster.jpg",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Sintel_poster.jpg",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/sintel/still.webp",
+     "kind": "still",
+     "title": "Sintel movie 4K.webm",
+     "author": "Durian Open Movie project",
+     "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/sintel/still-1.webp",
+     "kind": "still",
+     "title": "Sintel movie 4K.webm",
+     "author": "Durian Open Movie project",
+     "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/sintel/still-2.webp",
+     "kind": "still",
+     "title": "Sintel movie 4K.webm",
+     "author": "Durian Open Movie project",
+     "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/sintel/still-3.webp",
+     "kind": "still",
+     "title": "Sintel movie 4K.webm",
+     "author": "Durian Open Movie project",
+     "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/sintel/still-4.webp",
+     "kind": "still",
+     "title": "Sintel movie 4K.webm",
+     "author": "Durian Open Movie project",
+     "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/sintel/still-5.webp",
+     "kind": "still",
+     "title": "Sintel movie 4K.webm",
+     "author": "Durian Open Movie project",
+     "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/sintel/clip.mp4",
+     "kind": "clip",
+     "title": "Sintel trailer-1080p.ogv",
+     "author": "Durian Open Movie project",
+     "source": "https://commons.wikimedia.org/wiki/File:Sintel_trailer-1080p.ogv",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+   ]
+  },
+  {
+   "slug": "tears-of-steel",
+   "title": "Tears of Steel",
+   "year": 2012,
+   "minutes": 12,
+   "director": "Ian Hubert",
+   "source": "https://mango.blender.org/",
+   "files": [
+    {
+     "file": "/media/films/tears-of-steel/poster.webp",
+     "kind": "poster",
+     "title": "Tos-poster.png",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Tos-poster.png",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/tears-of-steel/still.webp",
+     "kind": "still",
+     "title": "Tears of Steel in 4k - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/tears-of-steel/still-1.webp",
+     "kind": "still",
+     "title": "Tears of Steel in 4k - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/tears-of-steel/still-2.webp",
+     "kind": "still",
+     "title": "Tears of Steel in 4k - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/tears-of-steel/still-3.webp",
+     "kind": "still",
+     "title": "Tears of Steel in 4k - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/tears-of-steel/still-4.webp",
+     "kind": "still",
+     "title": "Tears of Steel in 4k - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/tears-of-steel/still-5.webp",
+     "kind": "still",
+     "title": "Tears of Steel in 4k - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "file": "/media/films/tears-of-steel/clip.mp4",
+     "kind": "clip",
+     "title": "Tears of Steel in 4k - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+   ]
+  },
+  {
+   "slug": "cosmos-laundromat",
+   "title": "Cosmos Laundromat",
+   "year": 2015,
+   "minutes": 12,
+   "director": "Mathieu Auvray",
+   "source": "https://studio.blender.org/projects/cosmos-laundromat/",
+   "files": [
+    {
+     "file": "/media/films/cosmos-laundromat/poster.webp",
+     "kind": "poster",
+     "title": "CosmosLaundromatPoster.jpg",
+     "author": "Andy Goralczyk and the Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:CosmosLaundromatPoster.jpg",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/cosmos-laundromat/still.webp",
+     "kind": "still",
+     "title": "Cosmos Laundromat - First Cycle - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "file": "/media/films/cosmos-laundromat/still-1.webp",
+     "kind": "still",
+     "title": "Cosmos Laundromat - First Cycle - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "file": "/media/films/cosmos-laundromat/still-2.webp",
+     "kind": "still",
+     "title": "Cosmos Laundromat - First Cycle - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "file": "/media/films/cosmos-laundromat/still-3.webp",
+     "kind": "still",
+     "title": "Cosmos Laundromat - First Cycle - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "file": "/media/films/cosmos-laundromat/still-4.webp",
+     "kind": "still",
+     "title": "Cosmos Laundromat - First Cycle - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "file": "/media/films/cosmos-laundromat/still-5.webp",
+     "kind": "still",
+     "title": "Cosmos Laundromat - First Cycle - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "file": "/media/films/cosmos-laundromat/clip.mp4",
+     "kind": "clip",
+     "title": "Cosmos Laundromat - First Cycle - Official Blender Foundation release.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  {
+   "slug": "spring",
+   "title": "Spring",
+   "year": 2019,
+   "minutes": 7,
+   "director": "Andreas Goralczyk",
+   "source": "https://studio.blender.org/projects/spring/",
+   "files": [
+    {
+     "file": "/media/films/spring/poster.webp",
+     "kind": "poster",
+     "title": "Spring2019AlphaPosterBlender.jpg",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring2019AlphaPosterBlender.jpg",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/spring/still.webp",
+     "kind": "still",
+     "title": "Spring - Blender Open Movie.webm",
+     "author": "Andy Goralczyk / Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/spring/still-1.webp",
+     "kind": "still",
+     "title": "Spring - Blender Open Movie.webm",
+     "author": "Andy Goralczyk / Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/spring/still-2.webp",
+     "kind": "still",
+     "title": "Spring - Blender Open Movie.webm",
+     "author": "Andy Goralczyk / Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/spring/still-3.webp",
+     "kind": "still",
+     "title": "Spring - Blender Open Movie.webm",
+     "author": "Andy Goralczyk / Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/spring/still-4.webp",
+     "kind": "still",
+     "title": "Spring - Blender Open Movie.webm",
+     "author": "Andy Goralczyk / Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/spring/still-5.webp",
+     "kind": "still",
+     "title": "Spring - Blender Open Movie.webm",
+     "author": "Andy Goralczyk / Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/spring/clip.mp4",
+     "kind": "clip",
+     "title": "Spring - Blender Open Movie.webm",
+     "author": "Andy Goralczyk / Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+   ]
+  },
+  {
+   "slug": "coffee-run",
+   "title": "Coffee Run",
+   "year": 2020,
+   "minutes": 3,
+   "director": "Hjalti Hjálmarsson",
+   "source": "https://studio.blender.org/projects/coffee-run/",
+   "files": [
+    {
+     "file": "/media/films/coffee-run/poster.webp",
+     "kind": "poster",
+     "title": "Coffee Run-movie poster.png",
+     "author": "Hjalti Hjalmarsson (Blender Cloud)",
+     "source": "https://commons.wikimedia.org/wiki/File:Coffee_Run-movie_poster.png",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/coffee-run/still.webp",
+     "kind": "still",
+     "title": "Coffee Run - Blender Open Movie-full movie.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/coffee-run/still-1.webp",
+     "kind": "still",
+     "title": "Coffee Run - Blender Open Movie-full movie.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/coffee-run/still-2.webp",
+     "kind": "still",
+     "title": "Coffee Run - Blender Open Movie-full movie.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/coffee-run/still-3.webp",
+     "kind": "still",
+     "title": "Coffee Run - Blender Open Movie-full movie.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/coffee-run/still-4.webp",
+     "kind": "still",
+     "title": "Coffee Run - Blender Open Movie-full movie.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/coffee-run/still-5.webp",
+     "kind": "still",
+     "title": "Coffee Run - Blender Open Movie-full movie.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/coffee-run/clip.mp4",
+     "kind": "clip",
+     "title": "Coffee Run - Blender Open Movie-full movie.webm",
+     "author": "Blender Foundation",
+     "source": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+   ]
+  },
+  {
+   "slug": "sprite-fright",
+   "title": "Sprite Fright",
+   "year": 2021,
+   "minutes": 10,
+   "director": "Matthew Luhn, Hjalti Hjálmarsson",
+   "source": "https://studio.blender.org/projects/sprite-fright/",
+   "files": [
+    {
+     "file": "/media/films/sprite-fright/poster.webp",
+     "kind": "poster",
+     "title": "Sprite Fright-movie poster.jpg",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright-movie_poster.jpg",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/sprite-fright/still.webp",
+     "kind": "still",
+     "title": "Sprite Fright - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/sprite-fright/still-1.webp",
+     "kind": "still",
+     "title": "Sprite Fright - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/sprite-fright/still-2.webp",
+     "kind": "still",
+     "title": "Sprite Fright - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/sprite-fright/still-3.webp",
+     "kind": "still",
+     "title": "Sprite Fright - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/sprite-fright/still-4.webp",
+     "kind": "still",
+     "title": "Sprite Fright - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/sprite-fright/still-5.webp",
+     "kind": "still",
+     "title": "Sprite Fright - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/sprite-fright/clip.mp4",
+     "kind": "clip",
+     "title": "Sprite Fright - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+   ]
+  },
+  {
+   "slug": "charge",
+   "title": "Charge",
+   "year": 2022,
+   "minutes": 4,
+   "director": "Hjalti Hjálmarsson",
+   "source": "https://studio.blender.org/projects/charge/",
+   "files": [
+    {
+     "file": "/media/films/charge/poster.webp",
+     "kind": "poster",
+     "title": "Charge-movie poster.jpg",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Charge-movie_poster.jpg",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/charge/still.webp",
+     "kind": "still",
+     "title": "Charge - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/charge/still-1.webp",
+     "kind": "still",
+     "title": "Charge - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/charge/still-2.webp",
+     "kind": "still",
+     "title": "Charge - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/charge/still-3.webp",
+     "kind": "still",
+     "title": "Charge - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/charge/still-4.webp",
+     "kind": "still",
+     "title": "Charge - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/charge/still-5.webp",
+     "kind": "still",
+     "title": "Charge - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/charge/clip.mp4",
+     "kind": "clip",
+     "title": "Charge - Blender Open Movie-full movie.webm",
+     "author": "Blender Studio",
+     "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+   ]
+  },
+  {
+   "slug": "elephants-dream",
+   "title": "Elephants Dream",
+   "year": 2006,
+   "minutes": 10,
+   "director": "Bassam Kurdali",
+   "source": "https://orange.blender.org/",
+   "files": [
+    {
+     "file": "/media/films/elephants-dream/poster.webp",
+     "kind": "poster",
+     "title": "Elephants Dream - Final Poster Source.png",
+     "author": "Francesco Siddi",
+     "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_-_Final_Poster_Source.png",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "file": "/media/films/elephants-dream/still.webp",
+     "kind": "still",
+     "title": "Elephants Dream (2006).webm",
+     "author": "Orange Open Movie Team",
+     "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+     "licence": "CC BY 2.5",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+     "file": "/media/films/elephants-dream/still-1.webp",
+     "kind": "still",
+     "title": "Elephants Dream (2006).webm",
+     "author": "Orange Open Movie Team",
+     "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+     "licence": "CC BY 2.5",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+     "file": "/media/films/elephants-dream/still-2.webp",
+     "kind": "still",
+     "title": "Elephants Dream (2006).webm",
+     "author": "Orange Open Movie Team",
+     "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+     "licence": "CC BY 2.5",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+     "file": "/media/films/elephants-dream/still-3.webp",
+     "kind": "still",
+     "title": "Elephants Dream (2006).webm",
+     "author": "Orange Open Movie Team",
+     "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+     "licence": "CC BY 2.5",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+     "file": "/media/films/elephants-dream/still-4.webp",
+     "kind": "still",
+     "title": "Elephants Dream (2006).webm",
+     "author": "Orange Open Movie Team",
+     "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+     "licence": "CC BY 2.5",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+     "file": "/media/films/elephants-dream/still-5.webp",
+     "kind": "still",
+     "title": "Elephants Dream (2006).webm",
+     "author": "Orange Open Movie Team",
+     "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+     "licence": "CC BY 2.5",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+     "file": "/media/films/elephants-dream/clip.mp4",
+     "kind": "clip",
+     "title": "Elephants Dream (2006).webm",
+     "author": "Orange Open Movie Team",
+     "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+     "licence": "CC BY 2.5",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
+   ]
+  },
+  {
+   "slug": "sita-sings-the-blues",
+   "title": "Sita Sings the Blues",
+   "year": 2008,
+   "minutes": 82,
+   "director": "Nina Paley",
+   "source": "https://www.sitasingstheblues.com/",
+   "files": [
+    {
+     "file": "/media/films/sita-sings-the-blues/poster.webp",
+     "kind": "poster",
+     "title": "Sita STB Poster Agni A2.png",
+     "author": "Nina Paley",
+     "source": "https://commons.wikimedia.org/wiki/File:Sita_STB_Poster_Agni_A2.png",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "file": "/media/films/sita-sings-the-blues/still.webp",
+     "kind": "still",
+     "title": "Sita Sings the Blues.webm",
+     "author": "Nina Paley",
+     "source": "https://commons.wikimedia.org/wiki/File:Sita_Sings_the_Blues.webm",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "file": "/media/films/sita-sings-the-blues/still-1.webp",
+     "kind": "still",
+     "title": "Sita Sings the Blues.webm",
+     "author": "Nina Paley",
+     "source": "https://commons.wikimedia.org/wiki/File:Sita_Sings_the_Blues.webm",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "file": "/media/films/sita-sings-the-blues/still-2.webp",
+     "kind": "still",
+     "title": "Sita Sings the Blues.webm",
+     "author": "Nina Paley",
+     "source": "https://commons.wikimedia.org/wiki/File:Sita_Sings_the_Blues.webm",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "file": "/media/films/sita-sings-the-blues/still-3.webp",
+     "kind": "still",
+     "title": "Sita Sings the Blues.webm",
+     "author": "Nina Paley",
+     "source": "https://commons.wikimedia.org/wiki/File:Sita_Sings_the_Blues.webm",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "file": "/media/films/sita-sings-the-blues/still-4.webp",
+     "kind": "still",
+     "title": "Sita Sings the Blues.webm",
+     "author": "Nina Paley",
+     "source": "https://commons.wikimedia.org/wiki/File:Sita_Sings_the_Blues.webm",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "file": "/media/films/sita-sings-the-blues/clip-silent.mp4",
+     "kind": "clip",
+     "title": "Sita Sings the Blues.webm",
+     "author": "Nina Paley",
+     "source": "https://commons.wikimedia.org/wiki/File:Sita_Sings_the_Blues.webm",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ]
+  },
+  {
+   "slug": "nosferatu",
+   "title": "Nosferatu",
+   "year": 1922,
+   "minutes": 94,
+   "director": "F. W. Murnau",
+   "source": "https://en.wikipedia.org/wiki/Nosferatu",
+   "files": [
+    {
+     "file": "/media/films/nosferatu/poster.webp",
+     "kind": "poster",
+     "title": "Film Nosferatu (van F, SFA008003709.jpg",
+     "author": "unknown",
+     "source": "https://commons.wikimedia.org/wiki/File:Film_Nosferatu_%28van_F,_SFA008003709.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/nosferatu/still.webp",
+     "kind": "still",
+     "title": "Nosferatu (1922) - Count Orlok Standing In A Wooden Doorway (Greyscale).png",
+     "author": "F. W. Murnau / Henrik Galeen",
+     "source": "https://commons.wikimedia.org/wiki/File:Nosferatu_%281922%29_-_Count_Orlok_Standing_In_A_Wooden_Doorway_%28Greyscale%29.png",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/nosferatu/still-1.webp",
+     "kind": "still",
+     "title": "Nosferatu (1922).webm",
+     "author": "F. W. Murnau / Henrik Galeen",
+     "source": "https://commons.wikimedia.org/wiki/File:Nosferatu_(1922).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/nosferatu/still-2.webp",
+     "kind": "still",
+     "title": "Nosferatu (1922).webm",
+     "author": "F. W. Murnau / Henrik Galeen",
+     "source": "https://commons.wikimedia.org/wiki/File:Nosferatu_(1922).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/nosferatu/still-3.webp",
+     "kind": "still",
+     "title": "Nosferatu (1922).webm",
+     "author": "F. W. Murnau / Henrik Galeen",
+     "source": "https://commons.wikimedia.org/wiki/File:Nosferatu_(1922).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/nosferatu/clip-silent.mp4",
+     "kind": "clip",
+     "title": "Nosferatu (1922).webm",
+     "author": "F. W. Murnau / Henrik Galeen",
+     "source": "https://commons.wikimedia.org/wiki/File:Nosferatu_(1922).webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "the-general",
+   "title": "The General",
+   "year": 1926,
+   "minutes": 79,
+   "director": "Buster Keaton, Clyde Bruckman",
+   "source": "https://en.wikipedia.org/wiki/The_General_%281926_film%29",
+   "files": [
+    {
+     "file": "/media/films/the-general/poster.webp",
+     "kind": "poster",
+     "title": "The General (1926) - Movie Poster 2.png",
+     "author": "United Artists Corporation",
+     "source": "https://commons.wikimedia.org/wiki/File:The_General_%281926%29_-_Movie_Poster_2.png",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-general/still.webp",
+     "kind": "still",
+     "title": "Buster Keaton on the cow-catcher in The General.jpg",
+     "author": "Buster Keaton Productions",
+     "source": "https://commons.wikimedia.org/wiki/File:Buster_Keaton_on_the_cow-catcher_in_The_General.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-general/still-1.webp",
+     "kind": "still",
+     "title": "The General (1926).webm",
+     "author": "Clyde Bruckman, Buster Keaton",
+     "source": "https://commons.wikimedia.org/wiki/File:The_General_(1926).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-general/still-2.webp",
+     "kind": "still",
+     "title": "The General (1926).webm",
+     "author": "Clyde Bruckman, Buster Keaton",
+     "source": "https://commons.wikimedia.org/wiki/File:The_General_(1926).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-general/still-3.webp",
+     "kind": "still",
+     "title": "The General (1926).webm",
+     "author": "Clyde Bruckman, Buster Keaton",
+     "source": "https://commons.wikimedia.org/wiki/File:The_General_(1926).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-general/clip-silent.mp4",
+     "kind": "clip",
+     "title": "The General (1926).webm",
+     "author": "Clyde Bruckman, Buster Keaton",
+     "source": "https://commons.wikimedia.org/wiki/File:The_General_(1926).webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "sherlock-jr",
+   "title": "Sherlock Jr.",
+   "year": 1924,
+   "minutes": 45,
+   "director": "Buster Keaton",
+   "source": "https://en.wikipedia.org/wiki/Sherlock_Jr.",
+   "files": [
+    {
+     "file": "/media/films/sherlock-jr/poster.webp",
+     "kind": "poster",
+     "title": "Sherlock jr poster.jpg",
+     "author": "unknown",
+     "source": "https://commons.wikimedia.org/wiki/File:Sherlock_jr_poster.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/sherlock-jr/still.webp",
+     "kind": "still",
+     "title": "Silent film theater in Sherlock Jr., 1924, with Buster Keaton.png",
+     "author": "unknown",
+     "source": "https://commons.wikimedia.org/wiki/File:Silent_film_theater_in_Sherlock_Jr.,_1924,_with_Buster_Keaton.png",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/sherlock-jr/still-1.webp",
+     "kind": "still",
+     "title": "Sherlock Jr. (1924).webm",
+     "author": "Buster Keaton",
+     "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Jr._(1924).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/sherlock-jr/still-2.webp",
+     "kind": "still",
+     "title": "Sherlock Jr. (1924).webm",
+     "author": "Buster Keaton",
+     "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Jr._(1924).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/sherlock-jr/still-3.webp",
+     "kind": "still",
+     "title": "Sherlock Jr. (1924).webm",
+     "author": "Buster Keaton",
+     "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Jr._(1924).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/sherlock-jr/clip-silent.mp4",
+     "kind": "clip",
+     "title": "Sherlock Jr. (1924).webm",
+     "author": "Buster Keaton",
+     "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Jr._(1924).webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "steamboat-bill-jr",
+   "title": "Steamboat Bill, Jr.",
+   "year": 1928,
+   "minutes": 70,
+   "director": "Charles Reisner, Buster Keaton",
+   "source": "https://en.wikipedia.org/wiki/Steamboat_Bill,_Jr.",
+   "files": [
+    {
+     "file": "/media/films/steamboat-bill-jr/poster.webp",
+     "kind": "poster",
+     "title": "Steamboat bill poster.jpg",
+     "author": "unknown",
+     "source": "https://commons.wikimedia.org/wiki/File:Steamboat_bill_poster.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/steamboat-bill-jr/still.webp",
+     "kind": "still",
+     "title": "Steamboat Bill Jr. (1928) by Charles Riesner.webm",
+     "author": "Charles Riesner",
+     "source": "https://commons.wikimedia.org/wiki/File:Steamboat_Bill_Jr._(1928)_by_Charles_Riesner.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/steamboat-bill-jr/still-1.webp",
+     "kind": "still",
+     "title": "Steamboat Bill Jr. (1928) by Charles Riesner.webm",
+     "author": "Charles Riesner",
+     "source": "https://commons.wikimedia.org/wiki/File:Steamboat_Bill_Jr._(1928)_by_Charles_Riesner.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/steamboat-bill-jr/still-2.webp",
+     "kind": "still",
+     "title": "Steamboat Bill Jr. (1928) by Charles Riesner.webm",
+     "author": "Charles Riesner",
+     "source": "https://commons.wikimedia.org/wiki/File:Steamboat_Bill_Jr._(1928)_by_Charles_Riesner.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/steamboat-bill-jr/still-3.webp",
+     "kind": "still",
+     "title": "Keaton Steamboat Bill Jr 1928.jpg",
+     "author": "United Artists",
+     "source": "https://commons.wikimedia.org/wiki/File:Keaton_Steamboat_Bill_Jr_1928.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/steamboat-bill-jr/clip-silent.mp4",
+     "kind": "clip",
+     "title": "Steamboat Bill Jr. (1928) by Charles Riesner.webm",
+     "author": "Charles Riesner",
+     "source": "https://commons.wikimedia.org/wiki/File:Steamboat_Bill_Jr._(1928)_by_Charles_Riesner.webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "a-trip-to-the-moon",
+   "title": "A Trip to the Moon",
+   "year": 1902,
+   "minutes": 14,
+   "director": "Georges Méliès",
+   "source": "https://en.wikipedia.org/wiki/A_Trip_to_the_Moon",
+   "files": [
+    {
+     "file": "/media/films/a-trip-to-the-moon/poster.webp",
+     "kind": "poster",
+     "title": "Voyage dans la Lune affiche.jpg",
+     "author": "Georges Méliès",
+     "source": "https://commons.wikimedia.org/wiki/File:Voyage_dans_la_Lune_affiche.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/a-trip-to-the-moon/still.webp",
+     "kind": "still",
+     "title": "A Trip to the Moon (Le Voyage dans la Lune).jpg",
+     "author": "Breve Storia del Cinema",
+     "source": "https://commons.wikimedia.org/wiki/File:A_Trip_to_the_Moon_%28Le_Voyage_dans_la_Lune%29.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/a-trip-to-the-moon/still-1.webp",
+     "kind": "still",
+     "title": "Le Voyage dans la Lune (1902).webm",
+     "author": "Georges Méliès",
+     "source": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/a-trip-to-the-moon/still-2.webp",
+     "kind": "still",
+     "title": "Le Voyage dans la Lune (1902).webm",
+     "author": "Georges Méliès",
+     "source": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/a-trip-to-the-moon/still-3.webp",
+     "kind": "still",
+     "title": "Le Voyage dans la Lune (1902).webm",
+     "author": "Georges Méliès",
+     "source": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/a-trip-to-the-moon/clip-silent.mp4",
+     "kind": "clip",
+     "title": "Le Voyage dans la Lune (1902).webm",
+     "author": "Georges Méliès",
+     "source": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "the-phantom-of-the-opera",
+   "title": "The Phantom of the Opera",
+   "year": 1925,
+   "minutes": 107,
+   "director": "Rupert Julian",
+   "source": "https://en.wikipedia.org/wiki/The_Phantom_of_the_Opera_%281925_film%29",
+   "files": [
+    {
+     "file": "/media/films/the-phantom-of-the-opera/poster.webp",
+     "kind": "poster",
+     "title": "Phantom of the opera 1925 poster.jpg",
+     "author": "Universal Pictures",
+     "source": "https://commons.wikimedia.org/wiki/File:Phantom_of_the_opera_1925_poster.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-phantom-of-the-opera/still.webp",
+     "kind": "still",
+     "title": "The Phantom of the Opera (SAYRE 14381).jpg",
+     "author": "unknown",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_%28SAYRE_14381%29.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-phantom-of-the-opera/still-1.webp",
+     "kind": "still",
+     "title": "The Phantom of the Opera (1925).webm",
+     "author": "Rupert Julian",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-phantom-of-the-opera/still-2.webp",
+     "kind": "still",
+     "title": "The Phantom of the Opera (1925).webm",
+     "author": "Rupert Julian",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-phantom-of-the-opera/still-3.webp",
+     "kind": "still",
+     "title": "The Phantom of the Opera (1925).webm",
+     "author": "Rupert Julian",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-phantom-of-the-opera/clip-silent.mp4",
+     "kind": "clip",
+     "title": "The Phantom of the Opera (1925).webm",
+     "author": "Rupert Julian",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "the-cabinet-of-dr-caligari",
+   "title": "The Cabinet of Dr. Caligari",
+   "year": 1920,
+   "minutes": 74,
+   "director": "Robert Wiene",
+   "source": "https://en.wikipedia.org/wiki/The_Cabinet_of_Dr._Caligari",
+   "files": [
+    {
+     "file": "/media/films/the-cabinet-of-dr-caligari/poster.webp",
+     "kind": "poster",
+     "title": "Das Cabinet des Dr. Caligari.JPG",
+     "author": "Rudolf Ledl / Fritz Bernhard",
+     "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.JPG",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-cabinet-of-dr-caligari/still.webp",
+     "kind": "still",
+     "title": "The Cabinet of Dr Caligari Holstenwall.jpg",
+     "author": "Robert Wiene",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Cabinet_of_Dr_Caligari_Holstenwall.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-cabinet-of-dr-caligari/still-1.webp",
+     "kind": "still",
+     "title": "Das Cabinet des Dr. Caligari.webm",
+     "author": "Robert Wiene / Carl Mayer / Hans Janowitz",
+     "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-cabinet-of-dr-caligari/still-2.webp",
+     "kind": "still",
+     "title": "Das Cabinet des Dr. Caligari.webm",
+     "author": "Robert Wiene / Carl Mayer / Hans Janowitz",
+     "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-cabinet-of-dr-caligari/still-3.webp",
+     "kind": "still",
+     "title": "Das Cabinet des Dr. Caligari.webm",
+     "author": "Robert Wiene / Carl Mayer / Hans Janowitz",
+     "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-cabinet-of-dr-caligari/clip-silent.mp4",
+     "kind": "clip",
+     "title": "Das Cabinet des Dr. Caligari.webm",
+     "author": "Robert Wiene / Carl Mayer / Hans Janowitz",
+     "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "safety-last",
+   "title": "Safety Last!",
+   "year": 1923,
+   "minutes": 73,
+   "director": "Fred C. Newmeyer, Sam Taylor",
+   "source": "https://en.wikipedia.org/wiki/Safety_Last!",
+   "files": [
+    {
+     "file": "/media/films/safety-last/poster.webp",
+     "kind": "poster",
+     "title": "Safety last poster.jpg",
+     "author": "unknown",
+     "source": "https://commons.wikimedia.org/wiki/File:Safety_last_poster.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/safety-last/still.webp",
+     "kind": "still",
+     "title": "De Amerikaanse komiek Harold Lloyd (1893-1971) in een beroemde scène uit zijn film Safety Last, SFA002014420.jpg",
+     "author": "unknown",
+     "source": "https://commons.wikimedia.org/wiki/File:De_Amerikaanse_komiek_Harold_Lloyd_%281893-1971%29_in_een_beroemde_sc%C3%A8ne_uit_zijn_film_Safety_Last,_SFA002014420.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/safety-last/still-1.webp",
+     "kind": "still",
+     "title": "Safety Last! (1923) by Fred C. Newmeyer.webm",
+     "author": "Fred C. Newmeyer / Sam Taylor",
+     "source": "https://commons.wikimedia.org/wiki/File:Safety_Last!_(1923)_by_Fred_C._Newmeyer.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/safety-last/still-2.webp",
+     "kind": "still",
+     "title": "Safety Last! (1923) by Fred C. Newmeyer.webm",
+     "author": "Fred C. Newmeyer / Sam Taylor",
+     "source": "https://commons.wikimedia.org/wiki/File:Safety_Last!_(1923)_by_Fred_C._Newmeyer.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/safety-last/still-3.webp",
+     "kind": "still",
+     "title": "Safety Last! (1923) by Fred C. Newmeyer.webm",
+     "author": "Fred C. Newmeyer / Sam Taylor",
+     "source": "https://commons.wikimedia.org/wiki/File:Safety_Last!_(1923)_by_Fred_C._Newmeyer.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/safety-last/clip-silent.mp4",
+     "kind": "clip",
+     "title": "Safety Last! (1923) by Fred C. Newmeyer.webm",
+     "author": "Fred C. Newmeyer / Sam Taylor",
+     "source": "https://commons.wikimedia.org/wiki/File:Safety_Last!_(1923)_by_Fred_C._Newmeyer.webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "night-of-the-living-dead",
+   "title": "Night of the Living Dead",
+   "year": 1968,
+   "minutes": 96,
+   "director": "George A. Romero",
+   "source": "https://en.wikipedia.org/wiki/Night_of_the_Living_Dead",
+   "files": [
+    {
+     "file": "/media/films/night-of-the-living-dead/poster.webp",
+     "kind": "poster",
+     "title": "Night Of The Living Dead (1968) - Poster.jpg",
+     "author": "unknown",
+     "source": "https://commons.wikimedia.org/wiki/File:Night_Of_The_Living_Dead_%281968%29_-_Poster.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/night-of-the-living-dead/still.webp",
+     "kind": "still",
+     "title": "Zombies NightoftheLivingDead.jpg",
+     "author": "George A. Romero",
+     "source": "https://commons.wikimedia.org/wiki/File:Zombies_NightoftheLivingDead.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/night-of-the-living-dead/still-1.webp",
+     "kind": "still",
+     "title": "Night of the Living Dead (1968).webm",
+     "author": "George A. Romero",
+     "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_(1968).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/night-of-the-living-dead/still-2.webp",
+     "kind": "still",
+     "title": "Night of the Living Dead (1968).webm",
+     "author": "George A. Romero",
+     "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_(1968).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/night-of-the-living-dead/still-3.webp",
+     "kind": "still",
+     "title": "Night of the Living Dead (1968).webm",
+     "author": "George A. Romero",
+     "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_(1968).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/night-of-the-living-dead/clip.mp4",
+     "kind": "clip",
+     "title": "Night of the Living Dead (1968).webm",
+     "author": "George A. Romero",
+     "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_(1968).webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "charade",
+   "title": "Charade",
+   "year": 1963,
+   "minutes": 113,
+   "director": "Stanley Donen",
+   "source": "https://en.wikipedia.org/wiki/Charade_%281963_film%29",
+   "files": [
+    {
+     "file": "/media/films/charade/poster.webp",
+     "kind": "poster",
+     "title": "Charade (1963 poster).jpg",
+     "author": "Universal Pictures Co.",
+     "source": "https://commons.wikimedia.org/wiki/File:Charade_%281963_poster%29.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/charade/still.webp",
+     "kind": "still",
+     "title": "Cary Grant and Audrey Hepburn in Charade 2.jpg",
+     "author": "Stanley Donen",
+     "source": "https://commons.wikimedia.org/wiki/File:Cary_Grant_and_Audrey_Hepburn_in_Charade_2.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/charade/still-1.webp",
+     "kind": "still",
+     "title": "Charade (Stanley Donen, 1963).webm",
+     "author": "Stanley Donen",
+     "source": "https://commons.wikimedia.org/wiki/File:Charade_(Stanley_Donen,_1963).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/charade/still-2.webp",
+     "kind": "still",
+     "title": "Charade (Stanley Donen, 1963).webm",
+     "author": "Stanley Donen",
+     "source": "https://commons.wikimedia.org/wiki/File:Charade_(Stanley_Donen,_1963).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/charade/still-3.webp",
+     "kind": "still",
+     "title": "Charade (Stanley Donen, 1963).webm",
+     "author": "Stanley Donen",
+     "source": "https://commons.wikimedia.org/wiki/File:Charade_(Stanley_Donen,_1963).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/charade/clip.mp4",
+     "kind": "clip",
+     "title": "Charade (Stanley Donen, 1963).webm",
+     "author": "Stanley Donen",
+     "source": "https://commons.wikimedia.org/wiki/File:Charade_(Stanley_Donen,_1963).webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "his-girl-friday",
+   "title": "His Girl Friday",
+   "year": 1940,
+   "minutes": 92,
+   "director": "Howard Hawks",
+   "source": "https://en.wikipedia.org/wiki/His_Girl_Friday",
+   "files": [
+    {
+     "file": "/media/films/his-girl-friday/poster.webp",
+     "kind": "poster",
+     "title": "His Girl Friday (1940 poster) crop.jpg",
+     "author": "Columbia Pictures Corp",
+     "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_%281940_poster%29_crop.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/his-girl-friday/still.webp",
+     "kind": "still",
+     "title": "His-Girl-Friday-Grant-Russell.jpg",
+     "author": "Columbia Pictures",
+     "source": "https://commons.wikimedia.org/wiki/File:His-Girl-Friday-Grant-Russell.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/his-girl-friday/still-1.webp",
+     "kind": "still",
+     "title": "His Girl Friday (1940, SDR).webm",
+     "author": "Howard Hawks",
+     "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_(1940,_SDR).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/his-girl-friday/still-2.webp",
+     "kind": "still",
+     "title": "His Girl Friday (1940, SDR).webm",
+     "author": "Howard Hawks",
+     "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_(1940,_SDR).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/his-girl-friday/still-3.webp",
+     "kind": "still",
+     "title": "His Girl Friday (1940, SDR).webm",
+     "author": "Howard Hawks",
+     "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_(1940,_SDR).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/his-girl-friday/clip.mp4",
+     "kind": "clip",
+     "title": "His Girl Friday (1940, SDR).webm",
+     "author": "Howard Hawks",
+     "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_(1940,_SDR).webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "the-little-shop-of-horrors",
+   "title": "The Little Shop of Horrors",
+   "year": 1960,
+   "minutes": 72,
+   "director": "Roger Corman",
+   "source": "https://en.wikipedia.org/wiki/The_Little_Shop_of_Horrors",
+   "files": [
+    {
+     "file": "/media/films/the-little-shop-of-horrors/poster.webp",
+     "kind": "poster",
+     "title": "The Little Shop of Horrors (1960) - Half-Sheet poster.webp",
+     "author": "International Screen Service Corp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_%281960%29_-_Half-Sheet_poster.webp",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-little-shop-of-horrors/still.webp",
+     "kind": "still",
+     "title": "Jonathan Haze as Seymour Krelboyne.png",
+     "author": "Roger Corman",
+     "source": "https://commons.wikimedia.org/wiki/File:Jonathan_Haze_as_Seymour_Krelboyne.png",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-little-shop-of-horrors/still-1.webp",
+     "kind": "still",
+     "title": "The Little Shop of Horrors (1960) by Roger Corman.webm",
+     "author": "Roger Corman, Charles B. Griffith",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_(1960)_by_Roger_Corman.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-little-shop-of-horrors/still-2.webp",
+     "kind": "still",
+     "title": "The Little Shop of Horrors (1960) by Roger Corman.webm",
+     "author": "Roger Corman, Charles B. Griffith",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_(1960)_by_Roger_Corman.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-little-shop-of-horrors/still-3.webp",
+     "kind": "still",
+     "title": "The Little Shop of Horrors (1960) by Roger Corman.webm",
+     "author": "Roger Corman, Charles B. Griffith",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_(1960)_by_Roger_Corman.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/the-little-shop-of-horrors/clip.mp4",
+     "kind": "clip",
+     "title": "The Little Shop of Horrors (1960) by Roger Corman.webm",
+     "author": "Roger Corman, Charles B. Griffith",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_(1960)_by_Roger_Corman.webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "carnival-of-souls",
+   "title": "Carnival of Souls",
+   "year": 1962,
+   "minutes": 80,
+   "director": "Herk Harvey",
+   "source": "https://en.wikipedia.org/wiki/Carnival_of_Souls",
+   "files": [
+    {
+     "file": "/media/films/carnival-of-souls/poster.webp",
+     "kind": "poster",
+     "title": "Carnival of Souls (1962 pressbook cover).jpg",
+     "author": "Illustration by F. Germain. Published by Herts-Lion International Corp",
+     "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_%281962_pressbook_cover%29.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/carnival-of-souls/still.webp",
+     "kind": "still",
+     "title": "COS 05.JPG",
+     "author": "unknown",
+     "source": "https://commons.wikimedia.org/wiki/File:COS_05.JPG",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/carnival-of-souls/still-1.webp",
+     "kind": "still",
+     "title": "Carnival of Souls (1962) by Herk Harvey.webm",
+     "author": "Herk Harvey",
+     "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962)_by_Herk_Harvey.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/carnival-of-souls/still-2.webp",
+     "kind": "still",
+     "title": "Carnival of Souls (1962) by Herk Harvey.webm",
+     "author": "Herk Harvey",
+     "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962)_by_Herk_Harvey.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/carnival-of-souls/still-3.webp",
+     "kind": "still",
+     "title": "Carnival of Souls (1962) by Herk Harvey.webm",
+     "author": "Herk Harvey",
+     "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962)_by_Herk_Harvey.webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/carnival-of-souls/clip.mp4",
+     "kind": "clip",
+     "title": "Carnival of Souls (1962) by Herk Harvey.webm",
+     "author": "Herk Harvey",
+     "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962)_by_Herk_Harvey.webm",
+     "licence": "public domain"
+    }
+   ]
+  },
+  {
+   "slug": "gullivers-travels",
+   "title": "Gulliver's Travels",
+   "year": 1939,
+   "minutes": 76,
+   "director": "Dave Fleischer",
+   "source": "https://en.wikipedia.org/wiki/Gulliver's_Travels_%281939_film%29",
+   "files": [
+    {
+     "file": "/media/films/gullivers-travels/poster.webp",
+     "kind": "poster",
+     "title": "Gullivers travel poster 1.jpg",
+     "author": "Paramount Pictures",
+     "source": "https://commons.wikimedia.org/wiki/File:Gullivers_travel_poster_1.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/gullivers-travels/still.webp",
+     "kind": "still",
+     "title": "GulliversTravelsFleisherStudios001.jpg",
+     "author": "Fleischer Studios",
+     "source": "https://commons.wikimedia.org/wiki/File:GulliversTravelsFleisherStudios001.jpg",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/gullivers-travels/still-1.webp",
+     "kind": "still",
+     "title": "Gulliver's Travels (1939).webm",
+     "author": "Max Fleischer / Dave Fleischer",
+     "source": "https://commons.wikimedia.org/wiki/File:Gulliver%27s_Travels_(1939).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/gullivers-travels/still-2.webp",
+     "kind": "still",
+     "title": "Gulliver's Travels (1939).webm",
+     "author": "Max Fleischer / Dave Fleischer",
+     "source": "https://commons.wikimedia.org/wiki/File:Gulliver%27s_Travels_(1939).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/gullivers-travels/still-3.webp",
+     "kind": "still",
+     "title": "Gulliver's Travels (1939).webm",
+     "author": "Max Fleischer / Dave Fleischer",
+     "source": "https://commons.wikimedia.org/wiki/File:Gulliver%27s_Travels_(1939).webm",
+     "licence": "public domain"
+    },
+    {
+     "file": "/media/films/gullivers-travels/clip-silent.mp4",
+     "kind": "clip",
+     "title": "Gulliver's Travels (1939).webm",
+     "author": "Max Fleischer / Dave Fleischer",
+     "source": "https://commons.wikimedia.org/wiki/File:Gulliver%27s_Travels_(1939).webm",
+     "licence": "public domain"
+    }
+   ]
+  }
+ ]
+}
