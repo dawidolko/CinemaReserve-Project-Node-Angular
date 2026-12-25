@@ -19,8 +19,11 @@ FROM base
 COPY --from=packages /app/node_modules node_modules
 COPY backend/package.json ./
 COPY backend/src src
+COPY frontend/src/i18n i18n
 COPY --from=frontend /app/dist/frontend/browser public
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 --start-period=60s CMD wget -q -O /dev/null http://127.0.0.1:3000/api/health
-CMD ["node", "src/server.js"]
+# The young part of the heap stays small: garbage is collected more often and building the sample data stays far below
+# the memory of compose.yaml.
+CMD ["node", "--max-semi-space-size=2", "src/server.js"]

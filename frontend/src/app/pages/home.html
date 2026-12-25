@@ -1,0 +1,150 @@
+@if (failed() && !first()) {
+  <div class="page section">
+    <h1>{{ 'state.failed_title' | t }}</h1>
+    <p class="mb-5 mt-3">{{ 'state.failed' | t }}</p>
+    <button type="button" class="btn btn-main" (click)="reload()">{{ 'state.again' | t }}</button>
+  </div>
+}
+@for (section of sections(); track section.id) {
+  @switch (section.sectionKey) {
+    @case ('hero') {
+      <section class="hero" [attr.aria-label]="'home.hero' | t">
+        @if (hero(); as day) {
+          <div class="photo"><img [src]="day.movie.stillUrl" alt="" fetchpriority="high" width="1920" height="820" /></div>
+          <div class="page">
+            <div class="ticket pass">
+              <div class="main">
+                <h1>{{ day.movie | pick: 'title' }}</h1>
+                <p class="facts">{{ 'genre.' + day.movie.genre | t }}, {{ day.movie.releaseDate.slice(0, 4) }}, {{ day.movie.duration | length }}. {{ 'film.by' | t: { name: day.movie.director } }}</p>
+                <p class="about">{{ day.movie | pick: 'description' }}</p>
+                <div class="acts">
+                  @if (day.movie.trailerUrl) { <button type="button" class="btn dark" (click)="player().play(day.movie)"><app-icon name="play" [size]="18" />{{ 'film.play' | t }}</button> }
+                  <a class="link" [routerLink]="['/film', day.movie.slug]">{{ 'film.more' | t }}</a>
+                </div>
+              </div>
+              <div class="tear" aria-hidden="true"></div>
+              <div class="times">
+                <p class="where"><b>{{ first()!.date | day: programme()?.today }}</b><button type="button" class="link" (click)="picker.open()">{{ cinemas.chosen()?.name }}</button></p>
+                <app-showtimes [shows]="day.screenings.slice(0, 6)" [film]="day.movie | pick: 'title'" />
+              </div>
+            </div>
+            @if (first()!.films.length > 1) {
+              <div class="others" role="group" [attr.aria-label]="'home.others' | t">
+                @for (other of first()!.films; track other.movie.id; let i = $index) {
+                  <button type="button" [attr.aria-pressed]="i === index()" (click)="index.set(i)">{{ other.movie | pick: 'title' }}</button>
+                }
+              </div>
+            }
+          </div>
+        } @else { <div class="photo"></div><div class="page"><div class="ticket pass blank"></div></div> }
+      </section>
+    }
+    @case ('today') {
+      <section class="page section" aria-labelledby="today-title">
+        <div class="head"><h2 id="today-title">{{ i18n.content(texts(), 'hero_title') }}</h2><p>{{ i18n.content(texts(), 'hero_subtitle') }}</p></div>
+        @if (programme(); as list) {
+          <app-day-strip [days]="list.days" [today]="list.today" [value]="date()" (pick)="pick($event)" />
+          @for (row of rows(); track row.movie.id) { <app-film-row [movie]="row.movie" [shows]="row.screenings" /> }
+          @empty { <p class="py-8">{{ 'programme.none' | t }}</p> }
+          <a class="btn btn-main mt-5" routerLink="/programme" [queryParams]="{ date: date() }">{{ 'home.whole_day' | t: { count: list.films.length } }}</a>
+        }
+      </section>
+    }
+    @case ('now_showing') {
+      <section class="page section" aria-labelledby="now-title">
+        <div class="head"><h2 id="now-title">{{ 'home.now' | t }}</h2><p>{{ 'home.now_text' | t }}</p></div>
+        <div class="mosaic">
+          @for (film of showing(); track film.id) {
+            <a class="still" [routerLink]="['/film', film.slug]">
+              <img [src]="film.stillUrl" alt="" loading="lazy" width="960" height="410" />
+              <span class="on-photo"><b>{{ film | pick: 'title' }}</b><span>{{ 'genre.' + film.genre | t }}, {{ film.duration | length }}</span></span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+    @case ('classics') {
+      <section class="page section" aria-labelledby="classics-title">
+        <div class="head"><h2 id="classics-title">{{ 'home.classics' | t }}</h2><p>{{ 'home.classics_text' | t }} @if (series(); as event) { <a class="link" [routerLink]="['/events', event.slug]">{{ 'home.classics_link' | t }}</a> }</p></div>
+        <div class="posters scroll-x">
+          @for (film of classics(); track film.id) {
+            <a [routerLink]="['/film', film.slug]">
+              <span class="still"><img [src]="film.posterUrl" alt="" loading="lazy" width="320" height="480" /></span>
+              <b>{{ film | pick: 'title' }}</b><span>{{ film.director }}, {{ film.releaseDate.slice(0, 4) }}</span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+    @case ('events') {
+      <section class="page section" aria-labelledby="events-title">
+        <div class="head"><h2 id="events-title">{{ 'home.events' | t }}</h2><a class="link" routerLink="/events">{{ 'home.events_all' | t }}</a></div>
+        <div class="events">
+          @for (event of events().slice(0, 3); track event.id) {
+            <a [routerLink]="['/events', event.slug]" class="event">
+              <span class="still"><img [src]="event.imageUrl" alt="" loading="lazy" width="960" height="540" /></span>
+              <span class="words"><b>{{ event | pick: 'title' }}</b><span class="line">{{ event | pick: 'text' }}</span>@if (event.next) { <span>{{ 'event.next' | t: { day: i18n.day(i18n.dayOf(event.next.startTime)), city: event.next.cinema.city } }}</span> }</span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+    @case ('coming_soon') {
+      @if (soon().length) {
+        <section class="page section" aria-labelledby="soon-title">
+          <div class="head"><h2 id="soon-title">{{ 'home.soon' | t }}</h2><a class="link" routerLink="/coming-soon">{{ 'home.soon_all' | t }}</a></div>
+          <div class="soon">
+            @for (film of soon().slice(0, 4); track film.id) {
+              <article>
+                <a class="still" [routerLink]="['/film', film.slug]" tabindex="-1" aria-hidden="true"><img [src]="film.stillUrl" alt="" loading="lazy" width="640" height="360" /></a>
+                <p class="day"><b>{{ i18n.date(film.premiereDate! + 'T12:00:00Z', { day: 'numeric' }) }}</b> {{ i18n.month(film.premiereDate!) }}</p>
+                <h3><a [routerLink]="['/film', film.slug]">{{ film | pick: 'title' }}</a></h3>
+                <app-watch [id]="film.id" [name]="film | pick: 'title'" look="btn-line btn-small" />
+              </article>
+            }
+          </div>
+        </section>
+      }
+    }
+    @case ('promo') {
+      @if (offers().length) {
+        <section class="page section offers" aria-labelledby="offers-title">
+          <div><h2 id="offers-title">{{ i18n.content(texts(), 'promo_title') }}</h2><p class="mt-3 mb-5">{{ i18n.content(texts(), 'promo_text') }}</p><a class="btn btn-main" routerLink="/offers">{{ 'home.offers_all' | t }}</a></div>
+          <ul>
+            @for (offer of offers().slice(0, 5); track offer.id) {
+              <li><b class="value">{{ value(offer) }}</b><span><strong>{{ offer | pick: 'name' }}</strong><span>{{ when(offer) }}</span></span></li>
+            }
+          </ul>
+        </section>
+      }
+    }
+    @case ('club') {
+      @if (rules(); as facts) {
+        <section class="page section" aria-labelledby="club-title">
+          <div class="ticket club">
+            <div><h2 id="club-title">{{ 'club.title' | t }}</h2><p class="mt-3">{{ 'club.text' | t }}</p></div>
+            <ol>
+              @for (level of facts.levels; track level.key) {
+                <li><b>{{ 'club.level_' + level.key | t }}</b><span>{{ 'club.from' | t: { count: level.from } }}</span><span>{{ level.bar ? ('club.bar' | t: { percent: level.bar }) : ('club.start' | t) }}</span></li>
+              }
+            </ol>
+          </div>
+        </section>
+      }
+    }
+    @case ('cinemas') {
+      <section class="page section" aria-labelledby="cinemas-title">
+        <div class="head"><h2 id="cinemas-title">{{ 'home.cinemas' | t }}</h2><p>{{ 'home.cinemas_text' | t }}</p></div>
+        <div class="cities">
+          @for (cinema of cinemas.all(); track cinema.id) {
+            <a class="still" [routerLink]="['/cinemas', cinema.slug]" [attr.data-paper]="cinema.paper">
+              <img [src]="cinema.photoUrl" alt="" loading="lazy" width="640" height="480" />
+              <span class="tag"><b>{{ cinema.city }}</b>{{ 'cinema.halls' | t: { count: cinema.halls.length } }}</span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+  }
+}
+<app-player />

@@ -1,0 +1,67 @@
+@if (film(); as film) {
+  <div class="top">
+    <div class="photo"><img [src]="film.stillUrl" alt="" fetchpriority="high" width="1920" height="820" /></div>
+    @if (film.trailerUrl) { <button type="button" class="btn btn-paper play" (click)="player.play(film)"><app-icon name="play" [size]="20" />{{ 'film.play' | t }}</button> }
+  </div>
+  <div class="page sheet-of">
+    <div class="poster"><img [src]="film.posterUrl" [alt]="'film.poster' | t: { film: (film | pick: 'title') }" width="640" height="960" /></div>
+    <div class="words">
+      <h1>{{ film | pick: 'title' }}</h1>
+      @if (film.originalTitle && film.originalTitle !== (film | pick: 'title')) { <p class="note">{{ 'film.original' | t: { title: film.originalTitle } }}</p> }
+      <p class="lead">{{ film | pick: 'description' }}</p>
+      @if (film.companions.length) { <p class="set">{{ 'film.set_text' | t: { length: i18n.length(together()) } }} @for (other of film.companions; track other.id; let last = $last) {<a class="link" [routerLink]="['/film', other.slug]">{{ other | pick: 'title' }}</a>{{ last ? '.' : ', ' }}}</p> }
+      <div class="chips"><app-watch [id]="film.id" [name]="film | pick: 'title'" />@if (soon()) { <button type="button" class="btn btn-line" (click)="calendar(film)"><app-icon name="calendar" [size]="20" />{{ 'soon.calendar' | t }}</button> }</div>
+    </div>
+    <dl>
+      <div><dt>{{ 'film.director' | t }}</dt><dd>{{ film.director }}</dd></div>
+      @if (film.cast) { <div><dt>{{ 'film.cast' | t }}</dt><dd>{{ film.cast }}</dd></div> }
+      <div><dt>{{ 'film.year' | t }}</dt><dd>{{ film.releaseDate.slice(0, 4) }}@if (film.country) {, {{ 'country.' + film.country | t }}}</dd></div>
+      <div><dt>{{ 'film.length' | t }}</dt><dd>{{ film.duration | length }}</dd></div>
+      <div><dt>{{ 'film.genre' | t }}</dt><dd>{{ 'genre.' + film.genre | t }}</dd></div>
+      <div><dt>{{ 'film.shown' | t }}</dt><dd>{{ formats() }}, {{ versions() }}</dd></div>
+      <div><dt>{{ 'film.for' | t }}</dt><dd>{{ (film.ageFrom ? 'film.age' : 'film.age_all') | t: { age: film.ageFrom } }}</dd></div>
+    </dl>
+  </div>
+
+  <section class="page section" aria-labelledby="times-title">
+    <div class="head"><h2 id="times-title">{{ 'film.times' | t }}</h2>@if (days().length) { <p>{{ 'film.times_text' | t }}</p> }</div>
+    @if (days().length) {
+      <app-day-strip [days]="days()" [today]="today" [value]="date()" (pick)="date.set($event)" />
+      @for (place of places(); track place.cinema.id) {
+        <div class="place" [attr.data-paper]="place.cinema.paper"><h3><a [routerLink]="['/cinemas', place.cinema.slug]">{{ place.cinema.city }}</a><span>{{ place.cinema.name }}</span></h3><app-showtimes [shows]="place.shows" [film]="film | pick: 'title'" /></div>
+      }
+    } @else if (soon()) { <p class="lead">{{ 'film.from' | t: { day: (film.premiereDate! | day) } }}</p> }
+    @else { <p class="lead">{{ 'film.no_times' | t }}</p><a class="btn btn-main mt-4" routerLink="/programme">{{ 'nav.programme' | t }}</a> }
+  </section>
+
+  <section class="page section" aria-labelledby="stills-title">
+    <h2 id="stills-title" class="mb-5">{{ 'film.stills' | t }}</h2>
+    <div class="stills">
+      @for (still of film.stills; track still; let i = $index) {
+        <button type="button" class="still" [attr.aria-label]="'film.still_open' | t: { number: i + 1, count: film.stills.length }" (click)="open(i)"><img [src]="still" alt="" loading="lazy" width="960" height="540" /></button>
+      }
+    </div>
+    <p class="note mt-3">{{ (film.series === 'open' ? 'film.rights_open' : 'film.rights_classic') | t }} <a class="link" routerLink="/credits" [fragment]="film.slug">{{ 'film.rights_link' | t }}</a></p>
+  </section>
+
+  @if (film.Events.length) {
+    <section class="page section" aria-labelledby="part-title">
+      <h2 id="part-title" class="mb-4">{{ 'film.part_of' | t }}</h2>
+      @for (event of film.Events; track event.id) { <p class="part"><a class="link" [routerLink]="['/events', event.slug]">{{ event | pick: 'title' }}</a><span>{{ event | pick: 'text' }}</span></p> }
+    </section>
+  }
+
+  <dialog #box class="sheet big" [attr.aria-label]="'film.stills' | t" (close)="still.set(-1)" (click)="$event.target === box && box.close()" (keydown.arrowleft)="move(-1)" (keydown.arrowright)="move(1)">
+    @if (still() >= 0) {
+      <img [src]="film.stills[still()]" [alt]="'film.still' | t: { number: still() + 1, film: (film | pick: 'title') }" />
+      <div class="bar">
+        <button type="button" class="icon-btn" [attr.aria-label]="'film.before' | t" (click)="move(-1)"><app-icon name="left" /></button>
+        <span aria-live="polite">{{ 'film.count' | t: { number: still() + 1, count: film.stills.length } }}</span>
+        <button type="button" class="icon-btn" [attr.aria-label]="'film.after' | t" (click)="move(1)"><app-icon name="right" /></button>
+        <button type="button" class="icon-btn close" [attr.aria-label]="'player.close' | t" (click)="box.close()"><app-icon name="close" /></button>
+      </div>
+    }
+  </dialog>
+} @else if (missing()) { <app-not-found /> }
+@else { <p class="page section" role="status">{{ (failed() ? 'state.failed' : 'state.loading') | t }}</p> }
+<app-player #player />

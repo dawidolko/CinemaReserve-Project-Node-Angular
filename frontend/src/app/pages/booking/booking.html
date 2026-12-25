@@ -1,0 +1,106 @@
+@if (gone()) {
+  <div class="page section"><h1>{{ 'booking.gone' | t }}</h1><p class="my-4">{{ gone() }}</p><a class="btn btn-main" [routerLink]="plan() ? ['/film', plan()!.movie.slug] : ['/programme']">{{ 'booking.other_times' | t }}</a></div>
+} @else if (plan(); as plan) {
+  <div class="page wrap" [attr.data-paper]="plan.cinema.paper">
+    <nav class="steps" [attr.aria-label]="'booking.steps' | t">
+      <ol>
+        @for (name of steps; track name; let i = $index) {
+          <li><button type="button" [disabled]="!reached(name)" [attr.aria-current]="name === step() ? 'step' : null" (click)="go(name)"><b>{{ i + 1 }}</b><span>{{ 'booking.step_' + name | t }}</span></button></li>
+        }
+      </ol>
+    </nav>
+
+    <div class="work">
+      <h1 id="step-title" tabindex="-1">{{ 'booking.title_' + step() | t }}</h1>
+      @if (message()) { <p class="alert" role="alert">{{ message() }}</p> }
+
+      @switch (step()) {
+        @case ('seats') {
+          <div class="best">
+            <app-select [label]="'booking.group' | t" [options]="groups" [ngModel]="group()" (ngModelChange)="group.set($event)" />
+            <button type="button" class="btn btn-line" (click)="best()">{{ 'booking.best' | t }}</button>
+            @if (chosen().length) { <button type="button" class="link clear" (click)="clear()">{{ 'booking.clear' | t }}</button> }
+          </div>
+          <app-seat-map [seats]="plan.seats" [taken]="taken()" [chosen]="ids()" [marked]="marked()" [picture]="plan.movie.stillUrl" (pick)="toggle($event)" />
+          <ul class="legend">
+            @for (kind of kinds(); track kind) { <li><span [class]="'key ' + kind">@if (kind === 'wheelchair') { <app-icon name="wheelchair" [size]="15" /> }</span>{{ 'seat.' + kind | t }}, {{ price(kind, 'normal') | money: true }}</li> }
+            <li><span class="key off"></span>{{ 'map.taken' | t }}</li><li><span class="key on"></span>{{ 'map.chosen' | t }}</li>
+          </ul>
+        }
+        @case ('tickets') {
+          @if (booking(); as booking) {
+            <div class="chips quick" role="group" [attr.aria-label]="'booking.all_as' | t"><span>{{ 'booking.all_as' | t }}</span>@for (type of ['normal', 'reduced', 'senior', 'family']; track type) { <button type="button" class="chip" (click)="setAll($any(type))">{{ 'ticket.' + type | t }}</button> }</div>
+            <ul class="lines">
+              @for (seat of booking.seats; track seat.id) {
+                <li><span><b>{{ 'booking.place' | t: { row: seat.row, number: seat.number } }}</b><small>{{ 'seat.' + seat.seatType | t }}</small></span>
+                  <app-select [label]="'booking.ticket_for' | t: { row: seat.row, number: seat.number }" [options]="types(seat)" [ngModel]="seat.ticketType" (ngModelChange)="setType(seat.id, $event)" />
+                  <span class="nums cost">{{ seat.price | money }}</span></li>
+              }
+            </ul>
+            <dl class="who">@for (type of ['reduced', 'senior', 'family']; track type) { <div><dt>{{ 'ticket.' + type | t }}</dt><dd>{{ 'ticket.' + type + '_who' | t: { min: plan.prices.familyMin } }}</dd></div> }</dl>
+          }
+        }
+        @case ('bar') {
+          <p class="lead">{{ 'booking.bar_text' | t }}</p>
+          <div class="bar">
+            @for (item of bar(); track item.id) {
+              <article [class.wide]="item.category === 'set'">
+                <div class="still"><img [src]="item.imageUrl" alt="" width="420" height="420" /></div>
+                <h2>{{ item | pick: 'name' }}</h2><p>{{ item | pick: 'text' }}</p>
+                <div class="buy"><span class="nums">{{ item.price | money }}</span>
+                  @if (count(item)) {
+                    <span class="stepper"><button type="button" class="icon-btn" [attr.aria-label]="'booking.less' | t: { name: (item | pick: 'name') }" (click)="setBar(item, count(item) - 1)"><app-icon name="minus" [size]="18" /></button><b aria-live="polite">{{ count(item) }}</b><button type="button" class="icon-btn" [disabled]="count(item) >= 10" [attr.aria-label]="'booking.more' | t: { name: (item | pick: 'name') }" (click)="setBar(item, count(item) + 1)"><app-icon name="plus" [size]="18" /></button></span>
+                  } @else { <button type="button" class="btn btn-line btn-small" [attr.aria-label]="'booking.add_name' | t: { name: (item | pick: 'name') }" (click)="setBar(item, 1)">{{ 'booking.add' | t }}</button> }
+                </div>
+              </article>
+            }
+          </div>
+        }
+        @case ('summary') {
+          @if (booking(); as booking) {
+            <table class="table bill">
+              <tbody>
+                @for (seat of booking.seats; track seat.id) { <tr><td>{{ 'ticket.' + seat.ticketType | t }}<br /><small>{{ 'booking.place' | t: { row: seat.row, number: seat.number } }}, {{ 'seat.' + seat.seatType | t }}</small></td><td class="num">{{ seat.price | money }}</td></tr> }
+                @for (line of booking.bar; track line.id) { <tr><td>{{ line | pick: 'name' }}@if (line.quantity > 1) { x {{ line.quantity }} }</td><td class="num">{{ line.price * line.quantity | money }}</td></tr> }
+                @if (booking.club) { <tr><td>{{ 'booking.club' | t }}</td><td class="num">-{{ booking.club | money }}</td></tr> }
+                @if (booking.offer) { <tr><td>{{ booking.offer | pick: 'name' }}</td><td class="num">-{{ booking.discount | money }}</td></tr> }
+              </tbody>
+              <tfoot><tr><th scope="row">{{ 'booking.total' | t }}</th><td class="num">{{ booking.total | money }}</td></tr></tfoot>
+            </table>
+            @if (booking.offers.length) {
+              <fieldset class="offers"><legend>{{ 'booking.offer' | t }}</legend>
+                @for (offer of booking.offers; track offer.key) { <label class="pick"><input type="radio" name="offer" [checked]="booking.offer?.key === offer.key" (change)="setOffer(offer.key)" /><span>{{ offer | pick: 'name' }}</span><b class="nums">-{{ offer.saving | money }}</b></label> }
+                <label class="pick"><input type="radio" name="offer" [checked]="!booking.offer" (change)="setOffer('none')" /><span>{{ 'booking.no_offer' | t }}</span></label>
+              </fieldset>
+            }
+            <section class="pay" aria-labelledby="pay-title">
+              <h2 id="pay-title">{{ 'booking.pay_title' | t }}</h2>
+              <p>{{ 'booking.pay_text' | t }}</p>
+              @if (!auth.signedIn()) { <p>{{ 'booking.guest' | t }}</p> } @else { <p>{{ 'booking.points' | t: { count: booking.points } }}</p> }
+            </section>
+          }
+        }
+      }
+    </div>
+
+    <aside class="ticket side" [attr.aria-label]="'booking.your' | t">
+      <div class="film"><img [src]="plan.movie.posterUrl" alt="" width="120" height="180" /><div><h2>{{ title() }}</h2><p>{{ plan.format }}, {{ 'version.' + plan.version | t }}</p></div></div>
+      <p class="when"><b>{{ plan.startTime | clock }}</b><span>{{ plan.startTime | day }}<br />{{ 'booking.ends' | t: { time: (plan.endTime | clock) } }}</span></p>
+      <p>{{ plan.cinema.name }}<br />{{ plan.hall.name }}</p>
+      <div class="fold" style="--behind: var(--ground)"></div>
+      <div class="seats">
+        @if (chosen().length) { @for (seat of chosen(); track seat.id) { <span>{{ 'booking.short' | t: { row: seat.row, number: seat.number } }}</span> } } @else { <p>{{ 'booking.none' | t }}</p> }
+      </div>
+      @if (booking()) { <p class="timer"><app-icon name="clock" [size]="20" /><span>{{ 'booking.held' | t }} <b class="nums">{{ clock() }}</b></span></p> }
+      <p class="sum"><span>{{ 'booking.total' | t }}</span><b class="nums">{{ sum() | money }}</b></p>
+      @if (booking()?.problem) { <p class="problem" role="status">{{ 'error.' + booking()!.problem | t: { min: plan.prices.familyMin } }}</p> }
+      @if (step() === 'summary') {
+        <button type="button" class="btn dark" [disabled]="busy() || !!booking()?.problem" (click)="pay()">{{ 'booking.pay' | t: { sum: (sum() | money) } }}</button>
+      } @else {
+        <button type="button" class="btn dark" [disabled]="busy() || !chosen().length || !!booking()?.problem" (click)="next()">{{ (step() === 'bar' && !booking()?.bar?.length ? 'booking.skip_bar' : 'booking.next_' + step()) | t }}</button>
+      }
+      @if (booking()) { <button type="button" class="link quit" (click)="quit()"><span class="long">{{ 'booking.quit' | t }}</span><span class="short">{{ 'booking.quit_short' | t }}</span></button> }
+    </aside>
+    <p class="sr" role="status">@if (booking() && (left() === 120 || left() === 60)) { {{ 'booking.time_left' | t: { count: left() / 60 } }} }</p>
+  </div>
+} @else { <p class="page section" role="status">{{ 'state.loading' | t }}</p> }

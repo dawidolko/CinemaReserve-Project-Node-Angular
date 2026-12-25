@@ -13,6 +13,8 @@ services:
     env_file:
       - path: ${DEMO_ENV:-/etc/demos/cinema.env}
         required: true
+    environment:
+      SITE_URL: https://cinema.dawidolko.pl
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     pids_limit: 64

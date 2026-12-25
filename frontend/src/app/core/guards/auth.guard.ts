@@ -1,15 +1,7 @@
+/* Sends a guest to the login page and remembers where they wanted to go. */
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { Auth } from '../services/auth';
 
-export const authGuard: CanActivateFn = () => {
-  const authService = inject(AuthService);
-  const router = inject(Router);
-
-  if (authService.isLoggedIn()) {
-    return true;
-  }
-
-  router.navigate(['/login']);
-  return false;
-};
+export const authGuard: CanActivateFn = (_, state) =>
+  inject(Auth).signedIn() || inject(Router).createUrlTree(['/login'], { queryParams: { next: state.url } });
