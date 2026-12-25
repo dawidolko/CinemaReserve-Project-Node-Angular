@@ -6,6 +6,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ### Added
 - `deploy/`: a public demo in one small container, reset to the sample data every night.
+- A shared link of the demo shows a picture of the films above a band with the logo, the name and the address.
 - Demo mode: a one-click sample account, no registration, and no visitor's text is stored.
 - The backend can run on SQLite, and it has tests.
 - Sign-in is limited to five tries a minute for one account. An e-mail or a password that is not text is refused.
