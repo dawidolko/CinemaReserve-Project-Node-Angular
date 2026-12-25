@@ -84,7 +84,7 @@ test('every film has a cover of this project', async () => {
 
 test('an e-mail that is not text is refused, and spaces do not open a new counter', async () => {
   const address = '203.0.113.77';
-  for (const email of [['admin@example.com'], { eq: 'admin@example.com' }, 7, undefined]) {
+  for (const email of [['admin@example.com'], { eq: 'admin@example.com' }, 7, undefined, 'ádmin@example.com', 'ａdmin@example.com', 'ad\u200bmin@example.com', ' ']) {
     assert.equal((await login(email, PASSWORD, address)).status, 400);
   }
   for (const email of ['maria.wojcik@example.com', ' maria.wojcik@example.com', 'maria.wojcik@example.com ', 'Maria.Wojcik@example.com', '  maria.wojcik@example.com']) {
