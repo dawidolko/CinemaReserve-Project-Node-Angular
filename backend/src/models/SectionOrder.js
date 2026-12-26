@@ -1,3 +1,4 @@
+/* The place and visibility of one section of the home page. */
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 

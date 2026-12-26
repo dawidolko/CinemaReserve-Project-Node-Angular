@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const { quietly } = require('./helpers');
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cinema-old-'));
@@ -73,4 +74,9 @@ test('texts of the owner stay, new ones are added, and a second run changes noth
   assert.ok(await models.SiteContent.findOne({ where: { sectionKey: 'hero_title_pl' } }));
   await quietly(require('../src/migrate'));
   assert.deepEqual(await count(), earlier);
+});
+
+test('the sample data stays out of a database that holds accounts', () => {
+  const { stdout } = spawnSync(process.execPath, [path.join(__dirname, '../src/seeders/seed.js'), '--if-empty'], { env: process.env, encoding: 'utf8' });
+  assert.match(stdout, /holds data already/);
 });

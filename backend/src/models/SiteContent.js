@@ -1,3 +1,4 @@
+/* One text of the site that the panel can change. */
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 

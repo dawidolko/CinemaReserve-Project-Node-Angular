@@ -1,5 +1,5 @@
 /*
- * Fills an empty database with the sample data; it deletes what was there. In the public demo the administrators get
+ * Fills the database with the sample data; it deletes what was there, unless it runs with --if-empty. In the public demo the administrators get
  * DEMO_ADMIN_PASSWORD (or a random one nobody knows). The films, cinemas, offers and programme are the same in every
  * installation; their pictures lie in frontend/public/media.
  */
@@ -150,9 +150,19 @@ async function seed() {
   console.log('User:  jan.wisniewski@example.com / User123!');
 }
 
+/* A database with accounts in it belongs to somebody. */
+const isEmpty = async () => {
+  const tables = (await sequelize.getQueryInterface().showAllTables()).map((table) => String(table.tableName ?? table).toLowerCase());
+  return !tables.includes(User.tableName.toLowerCase()) || (await User.count()) === 0;
+};
+
 module.exports = seed;
 if (require.main === module) {
-  seed().then(() => process.exit(0), (error) => {
+  const start = async () => {
+    if (process.argv.includes('--if-empty') && !(await isEmpty())) console.log('The database holds data already, so the sample data stays out.');
+    else await seed();
+  };
+  start().then(() => process.exit(0), (error) => {
     console.error('Seeder error:', error);
     process.exit(1);
   });

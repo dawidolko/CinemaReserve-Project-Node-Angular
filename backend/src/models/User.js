@@ -1,3 +1,4 @@
+/* An account. The password is hashed before it is saved and never leaves in an answer. */
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 const bcrypt = require('bcryptjs');
