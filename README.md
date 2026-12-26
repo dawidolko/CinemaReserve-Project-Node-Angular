@@ -21,7 +21,7 @@ The project demonstrates **Angular 20** with standalone components and signals, 
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Demo](https://cinema.dawidolko.pl)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
+**[Live demo](https://cinema.dawidolko.pl)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
 ## Features
 
@@ -108,6 +108,8 @@ The public demo is one Node process: Express sends the pages, the media and the 
 | `cinema-db` | Relational store with a health-checked startup gate | MySQL 8.0 |
 
 ## Demo
+
+The site runs at [cinema.dawidolko.pl](https://cinema.dawidolko.pl): seats can be booked, the panel can be looked at, and the data is reset every night. The video shows version 1, before the site was rebuilt.
 
 [![Watch the demo on YouTube](https://img.youtube.com/vi/7ygXIAm0sFc/hqdefault.jpg)](https://youtu.be/7ygXIAm0sFc)
 
@@ -295,6 +297,10 @@ CinemaReserve-Project-Node-Angular/
 ## Accessibility
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
+
+## Support
+
+If CinemaReserve was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
 ## License
 

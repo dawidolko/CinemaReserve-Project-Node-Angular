@@ -1,6 +1,6 @@
 {
   "name": "cinema-reserve-backend",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "CinemaReserve API - Node.js Express backend",
   "main": "src/server.js",
   "scripts": {

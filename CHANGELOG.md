@@ -2,7 +2,7 @@
 
 What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
 
-## Unreleased
+## 2.0.0 (2026-12-26)
 
 ### Highlights
 - A new site for a chain of five made-up cinemas, in Polish and English, with a light and a dark theme.
@@ -41,6 +41,10 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ### Removed
 - Film titles and posters of the studios.
+
+**Live demo:** https://cinema.dawidolko.pl
+
+**Full changelog:** https://github.com/dawidolko/CinemaReserve-Project-Node-Angular/compare/ver1.1...v2.0.0
 
 ## 1.1 (2026-12-07)
 
