@@ -1,14 +1,16 @@
 <p align="center">
-  <a href="https://github.com/dawidolko/CinemaReserve-Project-Node-Angular"><img src="docs/readme/banner.webp" alt="CinemaReserve: fullstack platform. Full-Stack Cinema Seat Reservation Platform - Book cinema seats in real time with a complete CMS-driven admin panel" width="100%"></a>
+  <a href="https://cinema.dawidolko.pl/"><img src="docs/readme/share-banner.jpg" alt="CinemaReserve: the home page of a made-up cinema chain with a film still, the times of today and the address cinema.dawidolko.pl" width="100%"></a>
 </p>
 
 # CinemaReserve
 
-> **Full-Stack Cinema Seat Reservation Platform** - Book cinema seats in real time with a complete CMS-driven admin panel
+> **The website of a cinema chain** - pick a cinema and a time, hold the seats, add popcorn, get a ticket with a QR code
 
-**CinemaReserve** is a full-stack cinema booking application inspired by real-world systems such as Multikino and Helios. Visitors browse the "Now Showing" catalogue, pick a screening, choose seats on an interactive colour-coded seat map, and manage their own reservations. Administrators get a Berry-inspired panel covering movies, screenings, halls, users, reservations and CMS content.
+**CinemaReserve** is what a visitor of a big cinema chain expects, rebuilt from the start: a network of five made-up cinemas, a programme for fourteen days, a booking that holds the seats on the server while you choose, offers that change the price, tickets you can return, a club with points, and a panel where the staff plan the halls. The site speaks Polish and English and has a light and a dark theme.
 
-The project demonstrates a modern **Angular 20** standalone-component frontend, a **Node.js / Express** REST API backed by **Sequelize** and **MySQL 8**, JWT-based authentication, and a fully containerized deployment where **Nginx** serves the SPA and reverse-proxies API traffic.
+The films are real and may be shown by anybody: open films made with Blender and classics that are out of copyright, with their own posters, stills and clips. The cinemas, prices and customers are sample data.
+
+The project demonstrates **Angular 20** with standalone components and signals, a **Node.js / Express** REST API on **Sequelize**, **MySQL 8** in the ordinary installation and **SQLite** in the public demo, JWT sign-in, and pages whose texts and structured data are in the HTML the server sends.
 
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031?logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
@@ -19,51 +21,63 @@ The project demonstrates a modern **Angular 20** standalone-component frontend, 
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Video](https://youtu.be/7ygXIAm0sFc)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
+**[Demo](https://cinema.dawidolko.pl)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
 ## Features
 
 ### Public Pages
 
-- **Home**: Hero banner, "Now Showing" movie grid with hover effects, "Coming Soon" section and promo banner
-- **Movie Detail**: Full-width backdrop with the screening schedule grouped by date tabs
-- **Seat Selection**: Interactive seat map (colour-coded: free / taken / selected / VIP) with a live booking summary sidebar
-- **My Reservations**: Card-based reservation list with status badges and a cancel option
-- **Auth**: Split-screen login and register pages backed by JWT authentication
+- **Home**: a film with its times of today in your cinema, bookable at once, the programme of the day, films with clips, classics, events, coming films, offers and the five cinemas
+- **Programme**: your cinema, a strip of 14 days, filters for genre, format, language, age and time of day, and time buttons grouped by format; past times are off, nearly full and sold out ones are marked
+- **Film**: a clip that plays on the page, stills, facts, and the times in your cinema first and the others after it
+- **Coming soon, events, offers**: films to put on your list, a series, an evening of open films and school mornings, and offers that count themselves in while you book
+- **Cinemas**: opening hours worked out from the programme, halls with their size and formats, and the programme of the day
 
-### Admin Panel (Berry-inspired)
+### Booking
 
-- **Dashboard**: Four stat cards, recent reservations table and quick stats
-- **Movies**: Full CRUD with search, poster preview and inline editing
-- **Screenings**: Create and delete screenings using movie and hall selects
-- **Halls**: Card grid with seat statistics, create and delete
-- **Users**: User table with inline role changes (user / admin)
-- **Reservations**: All reservations with status, search and date filters
-- **CMS Content**: Edit hero titles, footer text and promo content
-- **Sections**: Reorder and toggle the visibility of home page sections
+- **Seats**: a map of the hall with aisles, VIP seats, seats for two and wheelchair places; it can be zoomed on a phone, proposes the best seats and explains kindly why one empty seat should not stay alone
+- **Held for you**: the seats are kept on the server for 8 minutes with a visible clock, and one seat can never be sold twice
+- **Tickets, bar, summary**: normal, reduced, senior and family tickets, snacks and sets, one offer, and a payment step that is marked as a demo and asks for no card
+- **Ticket**: a QR code made in the browser, a calendar file and a page for printing
+- **My tickets**: upcoming and past ones, a return up to 60 minutes before the start, the points of the cinema club and the films you want to see
+
+### Admin Panel
+
+- **Dashboard**: income by day, occupancy by day and hour, and tables by film and cinema, counted from the bookings
+- **Planner**: the day of a cinema as a timeline with a lane for every hall; a showing that would overlap with another one, its advertisements and the cleaning is refused
+- **Halls**: an editor that paints the seats, aisles and special places
+- **Films, cinemas, offers, bar**: add, change, switch off
+- **Bookings and accounts**: filters by state and day, roles
+- **Site texts and home page order**: in both languages
+- In the public demo the panel can be opened with one click and looked at; every change is refused by the server
 
 ### Across the App
 
-- **Fully Responsive**: Tested from 375px to 1440px
-- **Collapsible Admin Sidebar**: With a mobile drawer
-- **CMS-Driven Content**: Hero text, footer and promotions editable without a redeploy
-- **Real Catalogue Data**: 20 real movies with TMDB poster images
+- **Two languages**: Polish under `/`, English under `/en`, with equal dictionaries checked by a test
+- **Two themes**, a layout from 320 px up, WCAG 2.2 AA as the target, reduced motion respected
+- **Search engines**: titles, descriptions, canonical and hreflang links, a sitemap and JSON-LD (`Movie`, `ScreeningEvent`, `MovieTheater`) in the HTML of the server
+- **An app**: a manifest and an install button in the footer
+- **Nothing from outside**: fonts, pictures and clips are served from the project, and nobody is tracked
 
 ## Screenshots
 
-| Home — hero & now showing | Movie detail — screening schedule |
+| Home | Programme |
 |---|---|
-| [<img src="docs/screenshots/home.webp" alt="CinemaReserve home page with hero banner and a genre-filtered Now Showing grid"/>](docs/screenshots/home.webp) | [<img src="docs/screenshots/movie-detail.webp" alt="Movie detail page with backdrop and screening times grouped by date"/>](docs/screenshots/movie-detail.webp) |
+| [<img src="docs/screenshots/home.webp" alt="Home page: a wide film still, the title, a button for the clip and the times of today on a sheet of pink ticket paper"/>](docs/screenshots/home.webp) | [<img src="docs/screenshots/programme.webp" alt="Programme of one cinema: a strip of days, filters, and films in rows with posters and time buttons"/>](docs/screenshots/programme.webp) |
 
-| Seat selection — interactive map | My reservations |
+| Film | Seats |
 |---|---|
-| [<img src="docs/screenshots/seat-selection.webp" alt="Interactive seat map with colour-coded available, taken and VIP seats plus a booking summary sidebar"/>](docs/screenshots/seat-selection.webp) | [<img src="docs/screenshots/my-reservations.webp" alt="Reservation list with status badges and cancel options"/>](docs/screenshots/my-reservations.webp) |
+| [<img src="docs/screenshots/movie-detail.webp" alt="Page of the film Sintel with its poster, facts and the times in five cinemas, each in its own colour"/>](docs/screenshots/movie-detail.webp) | [<img src="docs/screenshots/seat-selection.webp" alt="Map of a hall with VIP seats, seats for two and wheelchair places, two chosen seats and the price beside it"/>](docs/screenshots/seat-selection.webp) |
 
-| Admin dashboard | Admin — movie management |
+| Ticket | My tickets in the dark theme |
 |---|---|
-| [<img src="docs/screenshots/admin-dashboard.webp" alt="Admin dashboard with stat cards, recent reservations table and quick stats"/>](docs/screenshots/admin-dashboard.webp) | [<img src="docs/screenshots/admin-movies.webp" alt="Admin movie management with search, poster previews and inline editing"/>](docs/screenshots/admin-movies.webp) |
+| [<img src="docs/screenshots/ticket.webp" alt="Paid ticket with a QR code, the hall, the seats and buttons for the calendar and printing"/>](docs/screenshots/ticket.webp) | [<img src="docs/screenshots/my-reservations.webp" alt="Upcoming tickets with film stills and the points of the cinema club in the dark theme"/>](docs/screenshots/my-reservations.webp) |
 
-> Captured from the running Docker stack with the bundled seed data (20 movies, 12 users, 3 halls, 490 screenings) plus a few sample reservations.
+| Panel: numbers | Panel: planner |
+|---|---|
+| [<img src="docs/screenshots/admin-dashboard.webp" alt="Dashboard with the income of the week, columns for every day and hour, and tables by film and cinema"/>](docs/screenshots/admin-dashboard.webp) | [<img src="docs/screenshots/admin-planner.webp" alt="Timeline of one day with a lane for every hall and blocks with stills for the showings"/>](docs/screenshots/admin-planner.webp) |
+
+> Taken from the running application with its sample data. The films are real, the cinemas, prices and customers are made up.
 
 ## Architecture
 
@@ -83,12 +97,14 @@ Browser → Nginx (port 80)
             └── /api/* → Express (port 3000) → MySQL (port 3306)
 ```
 
+The public demo is one Node process: Express sends the pages, the media and the API, and SQLite is a file in memory. See [deploy/README.md](deploy/README.md).
+
 ## Modules / Services
 
 | Service | Description | Stack |
 |---|---|---|
 | `cinema-frontend` | Angular SPA built to static assets, served by Nginx which also proxies `/api/*` | Angular 20, Tailwind CSS 3, Nginx |
-| `cinema-backend` | REST API, JWT auth, reservations, CMS content and admin endpoints | Node.js, Express 4, Sequelize 6 |
+| `cinema-backend` | REST API: programme, held seats, bookings, prices, offers, reports and the panel | Node.js, Express 4, Sequelize 6 |
 | `cinema-db` | Relational store with a health-checked startup gate | MySQL 8.0 |
 
 ## Demo
@@ -99,11 +115,10 @@ Browser → Nginx (port 80)
 
 ### Frontend
 
-- **Angular 20**: standalone components, router, reactive forms
+- **Angular 20**: standalone components, signals, lazy routes
 - **TypeScript 5.8**
-- **Tailwind CSS 3**: utility-first styling with a custom dark cinema theme
-- **RxJS 7**: reactive data flow
-- **Karma** + **Jasmine** — unit test runner
+- **Tailwind CSS 3**: utilities on top of the project's own colours
+- **uqr**: the QR code of a ticket, made in the browser
 
 ### Backend
 
@@ -113,13 +128,13 @@ Browser → Nginx (port 80)
 - Node's own test runner
 - **jsonwebtoken**: JWT issuing and verification
 - **bcryptjs**: password hashing
-- **cors**, **dotenv** — CORS handling and environment configuration
+- **cors**, **dotenv**: CORS handling and environment configuration
 - **nodemon**: development auto-reload
 
 ### Infrastructure
 
 - **MySQL 8.0**: relational database with a Docker healthcheck
-- **Docker** & **Docker Compose** — multi-service orchestration
+- **Docker** & **Docker Compose**: multi-service orchestration
 - **Nginx**: static asset serving and API reverse proxy
 
 ## Getting Started
@@ -160,13 +175,13 @@ The app is available at **http://localhost** (port 80). The API is exposed on **
 Running locally without Docker:
 
 ```bash
-# Terminal 1 — Backend
+# Terminal 1: backend
 cd backend
 npm install
 npm run seed    # seed the database (requires MySQL running)
 npm start       # http://localhost:3000
 
-# Terminal 2 — Frontend
+# Terminal 2: frontend
 cd frontend
 npm install
 npx ng serve    # http://localhost:4200
@@ -174,7 +189,13 @@ npx ng serve    # http://localhost:4200
 
 Backend environment variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `PORT`. With `DB_DIALECT=sqlite` and `DB_STORAGE=<file>` the backend runs without MySQL.
 
-Tests of the backend (SQLite, nothing to install or start): `cd backend && npm test`.
+Tests: `npm test` in `backend/` (SQLite, nothing to install or start) and in `frontend/` (the two dictionaries).
+
+### Moving From Version 1
+
+Make a copy of the database, then start the new version. The server adds the missing tables and columns itself, or run `npm run migrate` in `backend/`. Your films, halls, showings, accounts and reservations stay: the halls go to a first cinema called CinemaReserve, and every old reservation becomes a booking. Rename the cinema, set its city and address and give the films their pictures in the panel. Nothing is deleted, and the step may run again.
+
+With Docker the sample data is written only when the database is empty.
 
 The public demo, one small container with SQLite that is reset every night, is described in [deploy/README.md](deploy/README.md).
 
@@ -190,55 +211,46 @@ The public demo, one small container with SQLite that is reset every night, is d
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| POST | `/api/auth/register` | - | Register new user |
-| POST | `/api/auth/login` | - | Login, returns JWT |
-| GET | `/api/movies` | - | List all movies |
-| GET | `/api/movies/:id` | - | Movie detail with screenings |
-| POST | `/api/movies` | Admin | Create movie |
-| PUT | `/api/movies/:id` | Admin | Update movie |
-| DELETE | `/api/movies/:id` | Admin | Delete movie |
-| GET | `/api/halls` | - | List all halls |
-| POST | `/api/halls` | Admin | Create hall with seats |
-| DELETE | `/api/halls/:id` | Admin | Delete hall |
-| GET | `/api/screenings` | - | List all screenings |
-| GET | `/api/screenings/:id` | - | Screening with seat availability |
-| POST | `/api/screenings` | Admin | Create screening |
-| DELETE | `/api/screenings/:id` | Admin | Delete screening |
-| GET | `/api/reservations/my` | User | User's reservations |
-| POST | `/api/reservations` | User | Create reservation |
-| PATCH | `/api/reservations/:id/cancel` | User | Cancel reservation |
-| GET | `/api/demo` | - | Whether this is the public demo |
-| POST | `/api/demo/login` | - | One-click login, only in the demo |
-| GET | `/api/content` | - | CMS content (key-value) |
-| PUT | `/api/content/:key` | Admin | Update CMS content |
-| GET | `/api/content/sections` | - | Home page sections order |
-| PUT | `/api/content/sections` | Admin | Update section order |
-| GET | `/api/admin/stats` | Admin | Dashboard statistics |
-| GET | `/api/admin/reservations` | Admin | All reservations |
-| GET | `/api/admin/users` | Admin | User list |
+| POST | `/api/auth/register`, `/api/auth/login` | - | Register, log in, returns JWT |
+| GET, PUT | `/api/auth/me`, `/api/auth/profile` | User | The account |
+| GET | `/api/cinemas`, `/api/cinemas/:slug` | - | The network, one cinema with halls and hours |
+| GET | `/api/cinemas/:slug/programme` | - | The films and times of a day |
+| GET | `/api/movies`, `/api/movies/:slug` | - | Films, one film with its times |
+| GET | `/api/events`, `/api/events/:slug` | - | Special showings |
+| GET | `/api/offers`, `/api/bar`, `/api/rules` | - | Offers, the bar, prices and limits |
+| GET | `/api/screenings/:id` | - | A showing with its hall and taken seats |
+| POST | `/api/bookings` | - | Hold seats |
+| GET, PUT, DELETE | `/api/bookings/:code` | Code | Read, choose tickets, bar and offer, give the seats back |
+| POST | `/api/bookings/:code/pay`, `/cancel` | Code | Demo payment, return |
+| GET | `/api/bookings/:code/calendar.ics` | Code | Calendar file |
+| GET | `/api/bookings/my` | User | Tickets and points of the club |
+| GET, PUT, DELETE | `/api/watchlist`, `/api/watchlist/:movieId` | User | Films to see |
+| GET | `/api/content`, `/api/content/sections` | - | Texts and order of the home page |
+| GET, POST | `/api/demo`, `/api/demo/login`, `/api/demo/panel` | - | One-click accounts, only in the demo |
+| POST, PUT, DELETE | `/api/movies`, `/api/cinemas`, `/api/screenings`, `/api/halls`, `/api/offers`, `/api/bar` | Admin | Manage the data |
+| PUT | `/api/content/:key`, `/api/content/sections` | Admin | Texts and order of the home page |
+| GET | `/api/admin/stats`, `/report`, `/planner`, `/reservations`, `/users` | Admin | Numbers and lists of the panel |
 | PUT | `/api/admin/users/:id/role` | Admin | Change user role |
+
+A code is a random word of 17 characters that only the buyer gets. A booking of an account also needs that account.
 
 ## Seed Data
 
-Running `npm run seed` (also executed for the Docker setup) populates the database with:
+Running `npm run seed` (also executed for the Docker setup when the database is empty) deletes what is there and writes:
 
-- **20 movies** with real titles, descriptions, directors and TMDB poster images (Inception, Interstellar, The Dark Knight, Dune: Part Two, Oppenheimer, and more)
-- **12 users** (2 admins, 10 regular users)
-- **3 halls** (Sala 1: 12x14 seats, Sala 2: 10x12, Sala VIP: 8x10 with VIP rows)
-- **490 screenings** spread across 7 days
-- **CMS content** (hero title, hero subtitle, footer text, promo text)
-- **4 home sections** (hero, now_showing, coming_soon, promo)
+- **24 films** with posters, stills and clips, see [CREDITS.md](CREDITS.md)
+- **5 made-up cinemas** with **17 halls** in Warszawa, Kraków, Gdańsk, Wrocław and Rzeszów
+- a programme for the past week and the coming two, with sold tickets for the charts
+- **12 users** (2 admins, 10 customers), 5 offers, 9 things at the bar and 3 events
+- the texts and the order of the home page
 
 ## Styling
 
-The app uses **Tailwind CSS 3** with a custom dark cinema theme:
+Every cinema prints its tickets on paper of its own colour, and that paper is the only accent of the interface: pink in Warszawa, yellow in Kraków, blue in Gdańsk, green in Wrocław, orange in Rzeszów. The rest is black print on white, or white on graphite in the dark theme.
 
-- Background: `#0b0e17` (dark navy)
-- Primary: `#e50914` (cinema red)
-- Accent: `#d4a843` (gold for VIP/premium)
-- Typography: Inter, served from the project
-
-Global component classes (`.btn`, `.badge`, `.card`, `.form-group`, `.admin-table`) are defined in `styles.scss` using `@layer components` with `@apply`.
+- Colours are CSS variables in `styles.scss` (`--ground`, `--ink`, `--paper`, `--print` and a few more), used through Tailwind
+- Typefaces: Special Gothic Expanded One and Special Gothic, served from the project
+- `.btn`, `.stub` (a time as a torn ticket), `.ticket`, `.chip`, `.table` and `.field` are the shared classes
 
 ## Project Structure
 
@@ -252,28 +264,31 @@ CinemaReserve-Project-Node-Angular/
 │   └── 📖 README.md               # Docker setup instructions
 ├── 📁 backend/
 │   ├── src/
-│   │   ├── config/                # Sequelize database connection
-│   │   ├── middleware/            # JWT auth & admin guard
-│   │   ├── models/                # User, Movie, Hall, Seat, Screening,
-│   │   │                          # Reservation, SiteContent, SectionOrder
-│   │   ├── routes/                # auth, movies, halls, screenings,
-│   │   │                          # reservations, content, admin
-│   │   ├── seeders/               # Database seed script
-│   │   ├── app.js                 # Express app setup
+│   │   ├── config/                # Database, the rules of the public demo
+│   │   ├── lib/                   # Prices, bookings, programme, seats, reports
+│   │   ├── middleware/            # Sign-in, request limits, demo, pages
+│   │   ├── models/                # Cinema, Hall, Seat, Movie, Screening, Booking, ...
+│   │   ├── routes/                # One file for each part of the API
+│   │   ├── seeders/               # Sample data
+│   │   ├── migrate.js             # Brings an older database up to date
+│   │   ├── seo.js                 # Titles, JSON-LD and the sitemap
 │   │   └── server.js              # Server entry point
+│   ├── test/                      # Prices, holds, double booking, demo, migration
 │   └── 📦 package.json
+├── 📁 deploy/                     # The public demo in one container
 ├── 📁 frontend/
+│   ├── public/media/              # Films and photographs with credits.json
 │   ├── src/
 │   │   ├── app/
-│   │   │   ├── core/              # Services, guards, interceptors
-│   │   │   ├── shared/components/ # Navbar, footer
-│   │   │   └── pages/             # home, movie-detail, seat-select, login,
-│   │   │                          # register, profile, my-reservations, admin/*
-│   │   ├── 🎨 styles.scss         # Global styles with Tailwind directives
+│   │   │   ├── core/              # Services, guards, languages
+│   │   │   ├── shared/components/ # Navbar, seat map, selects, player
+│   │   │   └── pages/             # Public pages, booking/*, admin/*
+│   │   ├── i18n/                  # pl.json, en.json
+│   │   ├── 🎨 styles.scss         # Colours, type and shared classes
 │   │   └── index.html
-│   ├── ⚙️ tailwind.config.js      # Custom cinema theme
+│   ├── test/                      # The dictionaries have equal keys
 │   └── 📦 package.json
-├── 📁 docs/diagrams/              # Architecture diagrams (SVG)
+├── 📁 docs/                       # Diagrams, screenshots
 └── 📖 README.md                   # Project documentation
 ```
 
@@ -283,9 +298,7 @@ An accessibility panel in the corner of every page changes text size, contrast, 
 
 ## License
 
-[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). The MIT licence covers the project's code only. Posters belong to their owners, see [CREDITS.md](CREDITS.md).
-
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). The MIT licence covers the project's code only. Films, photographs and typefaces keep their own licences, see [CREDITS.md](CREDITS.md).
 
 ## Author
 

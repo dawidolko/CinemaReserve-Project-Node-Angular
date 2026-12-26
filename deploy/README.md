@@ -39,8 +39,9 @@ sudo deploy/release.sh origin/main
 `DEMO_MODE=true` turns on `backend/src/middleware/demo.js` (settings in `backend/src/config/demo.js`):
 
 - Registration is off. One button on the login page signs in as a sample customer.
-- Only the writes named in `config/demo.js` pass: signing in, booking and cancelling. Profile data and every change in the admin panel are refused, so no text of a visitor is stored.
-- Films have the covers of this project (`frontend/public/covers`) instead of the studio posters hosted by TMDB.
+- Only the writes named in `config/demo.js` pass, each with its reason: signing in, the steps of a booking, and the list of films to see. They take ids and words from fixed lists. Profile data and every change in the panel are refused, so no text of a visitor is stored.
+- A second button opens the panel for looking. Its token reads the panel and changes nothing (`look` in `backend/src/middleware/auth.js`), and it sees only the sample customers.
+- `SITE_URL` in `compose.yaml` is the address in canonical links, the sitemap and structured data.
 - Search engines are kept out until `DEMO_INDEX=true`.
 
 The administrators are the first two accounts in `backend/src/seeders/seed.js`; their password on the server is `DEMO_ADMIN_PASSWORD` in `/etc/demos/cinema.env`, readable by root only.

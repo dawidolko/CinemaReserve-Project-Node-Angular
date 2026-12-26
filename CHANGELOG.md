@@ -4,26 +4,42 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+### Highlights
+- A new site for a chain of five made-up cinemas, in Polish and English, with a light and a dark theme.
+- Films that anybody may show, with their real posters, stills and clips: open films made with Blender and classics out of copyright.
+- A booking from the seat map to a ticket with a QR code. The seats are held on the server while you choose.
+
 ### Added
+- Five cinemas with 17 halls, formats and opening hours worked out from the programme. The site remembers your cinema.
+- A programme for 14 days with filters by genre, format, language, age and time of day.
+- Seats for two and wheelchair places, a map that can be zoomed, a proposal of the best seats, and a word when one empty seat would stay alone.
+- Normal, reduced, senior and family tickets, the bar, offers that change the price, and a payment step marked as a demo.
+- Booking without an account, a calendar file and a page for printing.
+- My tickets with returns, the cinema club with points, and a list of films to see.
+- Events, coming films, an offers page and a page with the sources of every picture and clip.
+- Panel: a planner with a lane for every hall that refuses overlaps, a seat map editor, income and occupancy in charts, cinemas, offers and the bar. In the demo it can be looked at but not changed.
+- Titles, descriptions and structured data in the HTML of the server, a sitemap, a manifest and an install button.
 - `deploy/`: a public demo in one small container, reset to the sample data every night.
-- A shared link of the demo shows a picture of the films above a band with the logo, the name and the address.
 - Demo mode: a one-click sample account, no registration, and no visitor's text is stored.
-- The backend can run on SQLite, and it has tests.
+- The backend can run on SQLite, and both parts have tests.
 - Sign-in is limited to five tries a minute for one account. An e-mail or a password that is not text is refused.
 
 ### Changed
-- The font is served from the project instead of Google, and trailers play from youtube-nocookie.com.
+- A database of version 1 is brought up to date at the start or with `npm run migrate`. Make a copy first.
+- With Docker the sample data is written only into an empty database, so a restart keeps your data.
+- `/api/reservations` is gone. `/api/bookings` takes its place.
+- The fonts are served from the project instead of Google.
 - Sample accounts use example.com addresses.
 - The Docker stack passes the visitor's address to the API and opens port 3000 only on this computer.
-- Lighter grey and red texts, dark numbers on selected and VIP seats, names for the menu and the seats in screen readers, and a skip link.
 - An expired session leads to the login page.
 
 ### Fixed
-- Two visitors who confirmed the same seat in the same moment could both get it. A booking is now saved whole or not at all.
+- Two visitors who confirmed the same seat in the same moment could both get it.
 - The order and visibility of the home page sections can be saved again.
-- On a phone the menu of the admin panel no longer covers the page when it opens.
-- The seat map no longer makes the whole page scroll sideways on a phone.
-- A trailer that YouTube no longer has is gone.
+- On a phone the menu of the admin panel no longer covers the page when it opens, and no page scrolls sideways.
+
+### Removed
+- Film titles and posters of the studios.
 
 ## 1.1 (2026-12-07)
 

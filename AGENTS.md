@@ -5,20 +5,26 @@ emerge — do not pad sections with content that is not established yet.
 
 ## What this project is
 
-A cinema seat reservation platform: Angular 20 standalone components on the
+The website of a made-up cinema chain: Angular 20 standalone components on the
 frontend, Node/Express with Sequelize on the backend, MySQL for persistence and
 Nginx in front, all orchestrated with Docker Compose. The public demo in `deploy/`
-is one Node process with SQLite; a write it allows is listed in
-`backend/src/config/demo.js`.
+is one Node process with SQLite; a write it allows is listed with its reason in
+`backend/src/config/demo.js`, and everything else is refused.
 
 Read [README.md](README.md) first — it documents the architecture and the
 commands used day to day.
 
 ## Language
 
-**UI copy and code comments are English.** Labels, buttons, validation messages,
-page titles, empty states and error text are all English. User-supplied data is
-rendered exactly as entered and never normalised.
+**Code, comments, docs and commits are English. The site speaks Polish and
+English.** Every visible text lives in `frontend/src/i18n/pl.json` and `en.json`
+with the same keys; `cd frontend && npm test` compares them. Data that visitors
+see has a field for each language (`titlePl`, `nameEn`). An API error carries a
+`code`, and the frontend translates `error.<code>`. Polish lies under `/`,
+English under `/en`, and `backend/src/seo.js` reads the same dictionaries.
+User-supplied data is rendered exactly as entered and never normalised.
+
+No long dash in visible texts.
 
 ## Comments
 
@@ -49,20 +55,36 @@ The container stack is the supported way to run this project end to end. Keep
 `README.md` and the compose file in step: if you add a service, an environment
 variable or a port, document it in the same commit.
 
-## Reservations
+## Bookings
 
-Seat booking is the part that must not regress. A reservation writes one row per
-seat, and a seat that is already taken for a screening can never be booked
-twice — check availability inside the same transaction that writes the rows,
-never before it.
+Seat booking is the part that must not regress.
+
+- A booking holds its seats for a few minutes, one `Reservation` row per seat. The
+  unique `lockKey` (showing and seat) makes a second sale impossible; it is freed
+  when a booking ends. Check and write inside one `inTransaction`
+  (`backend/src/lib/transaction.js`), never before it.
+- Prices are whole grosze and are computed in `backend/src/lib/prices.js` only.
+  The frontend shows what the server answers.
+- A showing takes its hall for advertisements, film and cleaning. The planner
+  refuses an overlap inside the transaction that writes.
+- `backend/test/booking.test.js` sells the same seat in parallel. Keep it green.
+
+## Films and pictures
+
+Only films that anyone may show. A film in the programme needs a poster, a wide
+still, at least three more stills and a clip; a test checks it. Every file in
+`frontend/public/media` has an entry in `credits.json` and a line in
+[CREDITS.md](CREDITS.md). After a change of a file run `npm run media` in
+`backend/`, which renews the versions in the addresses. A photograph of a real
+place never pretends to be one of the made-up cinemas.
 
 ## Before finishing
 
 - [ ] The stack boots: `docker compose -f .tools/docker/docker-compose.yml up --build`.
-- [ ] Seeding produces a usable database (movies, halls, screenings, users).
-- [ ] `cd backend && npm test` passes.
+- [ ] Seeding produces a usable database (films, cinemas, showings, users).
+- [ ] `npm test` passes in `backend/` and in `frontend/`.
 - [ ] No secrets committed.
-- [ ] Copy is English.
+- [ ] Every visible text exists in Polish and English.
 
 <!-- standard:start -->
 ## Shared rules
