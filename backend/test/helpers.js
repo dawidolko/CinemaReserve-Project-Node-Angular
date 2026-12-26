@@ -1,4 +1,7 @@
-/* Starts the real application on a free port with a fresh SQLite file, so a test speaks HTTP like the frontend does. */
+/* Starts the real application on a free port with a fresh SQLite file, so a test speaks HTTP like the frontend does.
+   calls: Every call comes from another address unless a test names one, so the limits stay out of the way.
+   halls: A showing with an empty hall `days` from now, made for one test, so the sold seats of the sample
+   data do not matter. `map` draws the hall as in seeders/cinemas.js. The hour is local time of the cinema. */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -25,7 +28,6 @@ const start = async (env = {}) => {
   const server = require('../src/app').listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));
 
-  /* Every call comes from another address unless a test names one, so the limits stay out of the way. */
   let calls = 0;
   const call = async (method, url, { token, body, headers } = {}) => {
     calls += 1;
@@ -47,10 +49,6 @@ const start = async (env = {}) => {
 
   const tokenOf = async (email) => jwt.sign({ id: (await models.User.findOne({ where: { email } })).id }, process.env.JWT_SECRET);
 
-  /*
-   * A showing with an empty hall `days` from now, made for one test, so the sold seats of the sample data do not matter.
-   * `map` draws the hall as in seeders/cinemas.js. The hour is local time of the cinema.
-   */
   let halls = 0;
   const showing = async ({ map = ['ssssssss', 'ssssssss'], days = 3, price = 20, film = 'nosferatu', hour = 18, startTime } = {}) => {
     const { seatsOf } = require('../src/seeders/cinemas');

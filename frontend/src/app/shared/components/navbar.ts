@@ -1,4 +1,5 @@
-/* The fixed bar: the mark, the chosen cinema, the pages, the language, the theme and the account. On a phone it opens as a sheet. */
+/* The fixed bar: the mark, the chosen cinema, the pages, the language, the theme and the account. On a phone it opens as a sheet.
+   language: The address is read at the click, because the page may have changed since the bar was drawn. */
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, inject, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
@@ -127,7 +128,6 @@ export class NavbarComponent {
     });
   }
 
-  /* The address is read at the click, because the page may have changed since the bar was drawn. */
   language(event: MouseEvent) {
     remember('lang', this.other);
     (event.currentTarget as HTMLAnchorElement).href = this.i18n.otherAddress();

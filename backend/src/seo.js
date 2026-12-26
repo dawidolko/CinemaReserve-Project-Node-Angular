@@ -2,6 +2,13 @@
  * What a search engine and a shared link see: title, description, canonical address, language links, og tags, structured
  * data and a plain version of the page inside <noscript>. The texts come from the dictionaries of the frontend, so both
  * sides say the same. An address that is no page answers with 404.
+ * folder: The dictionaries lie beside this folder in the image of the demo and in frontend/ in the
+ * repository.
+ * BUILD: Each returns what differs from the texts of the dictionary: { title, text, image, data, html }, or
+ * null for 404.
+ * pageOf: Finds the page of an address: its key in the dictionary, whether it may be indexed, and the slug it
+ * carries.
+ * output: A still of the film instead of the picture of the site, so its size and description go too.
  */
 const fs = require('fs');
 const path = require('path');
@@ -15,7 +22,6 @@ const PAGES = { '/': 'home', '/programme': 'programme', '/films': 'films', '/com
 const PRIVATE = [[/^\/login$/, 'login'], [/^\/register$/, 'register'], [/^\/profile$/, 'profile'], [/^\/my-tickets$/, 'tickets'], [/^\/watchlist$/, 'watchlist'],
   [/^\/book\/\d+$/, 'book'], [/^\/ticket\/[A-Z2-9]{17}$/, 'ticket'], [/^\/admin(\/[a-z]+)?$/, 'panel'], [/^\/(movie\/[\w-]+|screening\/\d+\/seats|my-reservations)$/, 'tickets']];
 
-/* The dictionaries lie beside this folder in the image of the demo and in frontend/ in the repository. */
 const folder = ['../i18n', '../../frontend/src/i18n'].map((name) => path.join(__dirname, name)).find((name) => fs.existsSync(name));
 const words = Object.fromEntries(LANGS.map((lang) => [lang, folder ? JSON.parse(fs.readFileSync(path.join(folder, `${lang}.json`), 'utf8')).meta : {}]));
 
@@ -50,7 +56,6 @@ const films = (where) => Movie.findAll({ attributes: [...programme.FILM_BRIEF, '
 const opening = (later) => ({ premiereDate: later ? { [Op.gt]: dayOf() } : { [Op.or]: [null, { [Op.lte]: dayOf() }] } });
 const by = (model, slug, options) => (/^[a-z0-9-]{1,80}$/.test(slug) ? model.findOne({ where: { slug }, ...options }) : null);
 
-/* Each returns what differs from the texts of the dictionary: { title, text, image, data, html }, or null for 404. */
 const BUILD = {
   async home(lang, site) {
     const [now, cinemas] = await Promise.all([films(opening(false)), Cinema.findAll({ order: ['position'], limit: 50 })]);
@@ -102,7 +107,6 @@ const BUILD = {
   },
 };
 
-/* Finds the page of an address: its key in the dictionary, whether it may be indexed, and the slug it carries. */
 const pageOf = (address) => {
   if (PAGES[address]) return { key: PAGES[address], open: true };
   const [, kind, slug] = /^\/(film|events|cinemas)\/([^/]+)$/.exec(address) || [];
@@ -142,7 +146,6 @@ const render = async (template, url, site) => {
   output = tag(output, /(<meta property="og:url" content=")[^"]*">/, own);
   output = tag(output, /(<meta property="og:locale" content=")[^"]*">/, lang === 'pl' ? 'pl_PL' : 'en_GB');
   if (image) {
-    /* A still of the film instead of the picture of the site, so its size and description go too. */
     output = output.replace(/\s*<meta property="og:image:(type|width|height|alt)"[^>]*>/g, '');
     output = tag(output, /(<meta property="og:image" content=")[^"]*">/, new URL(image, site).href);
   } else {

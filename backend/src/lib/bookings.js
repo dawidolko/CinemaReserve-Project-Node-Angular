@@ -5,6 +5,16 @@
  *
  * A hold ends by itself after HOLD_MINUTES. The seats come back when the next visitor asks for the showing, or within a
  * minute by the timer of the server.
+ * ALPHABET: 80 random bits, written without letters that look alike.
+ * drop: A hold that was given up leaves nothing behind; only a cancelled ticket stays in the history of its
+ * owner.
+ * releaseExpired: Runs in a transaction of its own when it gets none: a hold that is being paid at this
+ * moment must not disappear.
+ * lastSweep: The same, at most once in ten seconds, for requests that only read.
+ * pointsOfUser: One point for every whole zloty of the bookings paid in the last twelve months.
+ * allow: A booking of an account opens only for that account; a guest's booking opens for whoever has the
+ * code.
+ * choose: Saves the ticket types, the bar and the offer of a hold. They are ids and fixed words only.
  */
 const crypto = require('crypto');
 const { Op } = require('sequelize');
@@ -24,11 +34,9 @@ const CANCEL_MINUTES = 60;
 const MAX_BOOKINGS_IN_DEMO = 4000;
 const STARTED = new Date();
 
-/* 80 random bits, written without letters that look alike. */
 const ALPHABET = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
 const newCode = () => Array.from({ length: 17 }, () => ALPHABET[crypto.randomInt(ALPHABET.length)]).join('');
 
-/* A hold that was given up leaves nothing behind; only a cancelled ticket stays in the history of its owner. */
 const drop = async (bookingIds, transaction) => {
   if (!bookingIds.length) return;
   await Reservation.destroy({ where: { bookingId: bookingIds }, transaction });
@@ -36,7 +44,6 @@ const drop = async (bookingIds, transaction) => {
   await Booking.destroy({ where: { id: bookingIds }, transaction });
 };
 
-/* Runs in a transaction of its own when it gets none: a hold that is being paid at this moment must not disappear. */
 const releaseExpired = async (transaction) => {
   if (!transaction) return inTransaction(releaseExpired);
   const old = await Booking.findAll({
@@ -45,7 +52,6 @@ const releaseExpired = async (transaction) => {
   await drop(old.map((booking) => booking.id), transaction);
 };
 
-/* The same, at most once in ten seconds, for requests that only read. */
 let lastSweep = 0;
 const sweep = async () => {
   if (Date.now() - lastSweep < 10000) return;
@@ -53,7 +59,6 @@ const sweep = async () => {
   await releaseExpired();
 };
 
-/* One point for every whole zloty of the bookings paid in the last twelve months. */
 const pointsOfUser = async (userId, transaction) => {
   if (!userId) return 0;
   const [row] = await Booking.findAll({
@@ -77,7 +82,6 @@ const find = async (code, transaction, lock) => {
   return booking;
 };
 
-/* A booking of an account opens only for that account; a guest's booking opens for whoever has the code. */
 const allow = (booking, user) => {
   if (booking.userId && booking.userId !== user?.id) throw new ApiError(404, 'no_booking', 'There is no such booking.');
   return booking;
@@ -139,7 +143,6 @@ const openHold = async (code, user, transaction) => {
   return booking;
 };
 
-/* Saves the ticket types, the bar and the offer of a hold. They are ids and fixed words only. */
 const choose = ({ code, user, tickets, bar, offerKey }) => inTransaction(async (transaction) => {
   const booking = await openHold(code, user, transaction);
 

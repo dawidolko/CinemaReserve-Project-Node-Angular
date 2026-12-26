@@ -1,4 +1,5 @@
-/* The bar, the offers and the prices around them. Everybody reads, an administrator changes. */
+/* The bar, the offers and the prices around them. Everybody reads, an administrator changes.
+   rules: The rules a visitor reads on the page of offers, taken from the code that applies them. */
 const express = require('express');
 const { BarItem, BookingItem, Offer } = require('../models');
 const { authenticate, requireAdmin } = require('../middleware/auth');
@@ -72,7 +73,6 @@ const crud = (model, fields, { extra = () => ({}), inUse } = {}) => {
 const bar = crud(BarItem, barFields, { inUse: (row) => BookingItem.count({ where: { barItemId: row.id } }) });
 const offers = crud(Offer, offerFields, { extra: (values) => ({ key: slugOf(values.nameEn).slice(0, 34) + '-' + Date.now().toString(36).slice(-5) }) });
 
-/* The rules a visitor reads on the page of offers, taken from the code that applies them. */
 const rules = express.Router();
 rules.get('/', (req, res) => {
   res.json({

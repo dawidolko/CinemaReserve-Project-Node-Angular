@@ -10,7 +10,6 @@ const { quietly } = require('./helpers');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cinema-old-'));
 Object.assign(process.env, { DB_DIALECT: 'sqlite', DB_STORAGE: path.join(dir, 'old.sqlite'), JWT_SECRET: 'only-for-tests', DEMO_MODE: 'false' });
 
-/* The tables as version 1.0.0 made them. */
 const OLD = `
 CREATE TABLE Users (id INTEGER PRIMARY KEY AUTOINCREMENT, email VARCHAR(255) NOT NULL UNIQUE, password VARCHAR(255) NOT NULL, firstName VARCHAR(255) NOT NULL, lastName VARCHAR(255) NOT NULL, role TEXT DEFAULT 'user', avatarUrl VARCHAR(255), createdAt DATETIME NOT NULL, updatedAt DATETIME NOT NULL);
 CREATE TABLE Movies (id INTEGER PRIMARY KEY AUTOINCREMENT, title VARCHAR(255) NOT NULL, description TEXT NOT NULL, posterUrl VARCHAR(255), duration INTEGER NOT NULL, genre VARCHAR(255) NOT NULL, director VARCHAR(255) NOT NULL, releaseDate DATE NOT NULL, trailerUrl VARCHAR(255), createdAt DATETIME NOT NULL, updatedAt DATETIME NOT NULL);

@@ -39,9 +39,7 @@ export class ColumnsComponent {
   name = input.required<string>();
   columns = input.required<Column[]>();
   format = input<(value: number) => string>(String);
-  /* Short numbers on the side leave more room for the columns. */
   narrow = input(false);
-  /* A fixed top, such as 100 per cent. */
   max = input(0);
   on = signal(-1);
   best = computed(() => { const values = this.columns().map((column) => column.value); return values.indexOf(Math.max(...values)); });

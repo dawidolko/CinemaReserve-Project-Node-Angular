@@ -1,4 +1,7 @@
-/* Halls and their seat maps, for the panel. A map is a list of seats: row, column in the grid, printed number and type. */
+/* Halls and their seat maps, for the panel. A map is a list of seats: row, column in the grid, printed number and type.
+   A new hall is a plain block of seats with one aisle at most; the editor shapes it afterwards.
+   Name, formats and the whole map. Seats that stay keep their id, so tickets of the past still point at them.
+   A seat with a ticket for a showing to come cannot be taken away. */
 const express = require('express');
 const { Op } = require('sequelize');
 const { Cinema, Hall, Seat, Screening, Reservation } = require('../models');
@@ -45,7 +48,6 @@ router.get('/:id', route(async (req, res) => {
   res.json(await find(req.params.id));
 }));
 
-/* A new hall is a plain block of seats with one aisle at most; the editor shapes it afterwards. */
 router.post('/', route(async (req, res) => {
   const { name, rows, seatsPerRow, vipRows = [], aisleAfter, cinemaId, large } = req.body || {};
   const height = whole(rows, 'rows', { max: MAX_ROWS });
@@ -69,10 +71,6 @@ router.post('/', route(async (req, res) => {
   res.status(201).json(await find(id));
 }));
 
-/*
- * Name, formats and the whole map. Seats that stay keep their id, so tickets of the past still point at them. A seat
- * with a ticket for a showing to come cannot be taken away.
- */
 router.put('/:id', route(async (req, res) => {
   const hall = await find(req.params.id);
   const { name, large } = req.body || {};

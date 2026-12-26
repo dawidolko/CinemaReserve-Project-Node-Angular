@@ -70,7 +70,6 @@
   .cap { display: block; }
   .cap::first-letter { text-transform: uppercase; }
 
-  /* Heading on the left, a sentence or a link on the right. */
   .head { @apply flex flex-wrap items-end justify-between gap-x-10 gap-y-2 mb-5; }
   .head > p { @apply text-soft; max-width: 46ch; }
 
@@ -115,14 +114,12 @@
   .check input:checked { background: var(--ink); border-color: var(--ink); }
   .check input:checked::after { content: ''; width: 6px; height: 12px; margin-top: -3px; border: solid var(--ground); border-width: 0 3px 3px 0; transform: rotate(45deg); }
 
-  /* A choice of a few words side by side. */
   .chips { @apply flex flex-wrap gap-2; }
   .chip { @apply inline-flex items-center gap-2 px-3.5 cursor-pointer bg-transparent text-ink; min-height: 44px; border: 1.5px solid var(--edge); border-radius: 4px; }
   .chip:hover { border-color: var(--ink); }
   .chip[aria-pressed='true'], .chip[aria-selected='true'], .chip[aria-current='true'], .chip.on { background: var(--paper); color: var(--print); border-color: var(--print); box-shadow: 0 0 0 1px var(--print); font-weight: 600; }
   [data-theme='dark'] .chip:is([aria-pressed='true'], [aria-selected='true'], [aria-current='true'], .on) { border-color: var(--paper); box-shadow: none; }
 
-  /* A time: a stub of the ticket with a notch on each side. */
   .stub {
     @apply relative inline-flex flex-col items-center justify-center no-underline cursor-pointer border-0;
     min-width: 84px; min-height: 52px; padding: 5px 16px 6px; background: var(--paper); color: var(--print); border-radius: 3px; line-height: 1.1;
@@ -137,7 +134,6 @@
   .stub-wrap:focus-within:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
   .stub:focus-visible { outline: none; }
 
-  /* A sheet of ticket paper with notches where the stub folds. */
   .ticket { background: var(--paper); color: var(--print); .soft { color: #2c2d29; } .link:hover { color: inherit; } }
   .fold { @apply relative; border-top: 3px dotted var(--print); margin-inline: 14px;
     &::before, &::after { content: ''; position: absolute; top: -13px; width: 22px; height: 22px; border-radius: 50%; background: var(--behind, var(--ground)); }

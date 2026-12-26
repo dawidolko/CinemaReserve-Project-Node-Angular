@@ -1,4 +1,5 @@
-/* Tickets to come, tickets of the past and the loyalty club. A guest sees the tickets this browser remembers. */
+/* Tickets to come, tickets of the past and the loyalty club. A guest sees the tickets this browser remembers.
+   guest: Codes this browser remembers stay on the page after signing in: those tickets belong to no account. */
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ClockPipe, DayPipe, I18n, MoneyPipe, PickPipe, TPipe } from '../core/i18n/i18n';
@@ -104,7 +105,6 @@ export class MyTicketsComponent {
 
   private async load(signedIn: boolean) {
     try {
-      /* Codes this browser remembers stay on the page after signing in: those tickets belong to no account. */
       const guest = await Promise.all(this.lists.codes().map((code) => this.api.get<Booking>(`bookings/${code}`).catch((error: ApiError) => {
         if (error.status === 404) this.lists.drop(code);
         return null;

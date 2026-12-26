@@ -1,4 +1,7 @@
-/* The public demo: one-click login, a whole purchase works, the panel can be read, and nothing a visitor types is stored. */
+/* The public demo: one-click login, a whole purchase works, the panel can be read, and nothing a visitor types is stored.
+   routes: Every route of the application as [method, path], read from the router itself, so a new one cannot
+   be forgotten.
+   Behind the demo guard the token still opens GET only. */
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -19,7 +22,6 @@ after(() => app.stop());
 const login = (email, password, address = '203.0.113.1') =>
   app.call('POST', '/api/auth/login', { body: { email, password }, headers: { 'X-Forwarded-For': address } });
 
-/* Every route of the application as [method, path], read from the router itself, so a new one cannot be forgotten. */
 const routes = () => {
   const found = [];
   const walk = (stack, prefix) => stack.forEach((layer) => {
@@ -97,7 +99,6 @@ test('the panel token reads everything of the panel and changes nothing', async 
   const { body } = await app.call('GET', '/api/admin/reservations', { token });
   assert.ok(body.rows.length === 50 && body.rows.every((row) => !('code' in row)), 'the code would open and cancel the ticket of a guest');
 
-  /* Behind the demo guard the token still opens GET only. */
   const { requireAdmin } = require('../src/middleware/auth');
   for (const method of WRITES) {
     let answer;

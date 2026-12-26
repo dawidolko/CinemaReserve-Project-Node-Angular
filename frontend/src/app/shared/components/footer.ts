@@ -1,4 +1,6 @@
-/* The end of every page: the pages again, what is real and what is made up, the support links and the install button. */
+/* The end of every page: the pages again, what is real and what is made up, the support links and the install button.
+   add: Safari and Firefox never offer an installation themselves, so there the button explains the way
+   through the menu. */
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n, TPipe } from '../../core/i18n/i18n';
@@ -71,6 +73,5 @@ export class FooterComponent {
     inject(Api).get<Record<string, string>>('content').then((texts) => this.text.set(this.i18n.content(texts, 'footer_text')), () => {});
   }
 
-  /* Safari and Firefox never offer an installation themselves, so there the button explains the way through the menu. */
   add() { if (this.install.ready()) this.install.ask(); else this.hint.set(true); }
 }

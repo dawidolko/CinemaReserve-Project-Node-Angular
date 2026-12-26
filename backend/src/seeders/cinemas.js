@@ -1,11 +1,11 @@
 /*
  * The five made-up cinemas and the maps of their halls. A map is drawn with text: each line is a row from the screen
  * back, "s" a standard seat, "v" VIP, "c" half of a couch, "w" a wheelchair place, a space is an aisle or no seat.
+ * large: The biggest hall: two aisles, a wide middle and VIP seats in the rows with the best view.
  */
 const repeat = (rows, line) => Array(rows).fill(line);
 
 const MAPS = {
-  /* The biggest hall: two aisles, a wide middle and VIP seats in the rows with the best view. */
   large: [
     ' www ssssssssss www ', ...repeat(5, 'ssss ssssssssss ssss'), ...repeat(3, 'ssss vvvvvvvvvv ssss'), ...repeat(3, 'ssss ssssssssss ssss'), 'cccc cccccccccc cccc',
   ],
@@ -16,7 +16,6 @@ const MAPS = {
   studio: ['w sssss', ...repeat(3, 's sssss'), '  vvvvv', '  cccc '],
 };
 
-/* `map` is the name of a map above or the lines of another one. */
 const seatsOf = (map) => (MAPS[map] ?? map).flatMap((line, index) => {
   let number = 0;
   return [...line].flatMap((mark, col) => {

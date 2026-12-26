@@ -1,4 +1,5 @@
-/* The overview: income and occupancy of a period, counted from the bookings, by day, film, cinema and hour. */
+/* The overview: income and occupancy of a period, counted from the bookings, by day, film, cinema and hour.
+   fullTop: Both charts of occupancy share one scale, so their columns can be compared. */
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -88,7 +89,6 @@ export class AdminDashboardComponent {
   days = computed(() => (this.report()?.byDay ?? []).map((row) => this.column(row, this.day(row.date), this.i18n.day(row.date), row.income, this.whole(row.income), row.date > this.today)));
   full = computed(() => (this.report()?.byDay ?? []).map((row) => this.column(row, this.day(row.date), this.i18n.day(row.date), this.of(row), this.share(row), row.date > this.today)));
   hours = computed(() => (this.report()?.byHour ?? []).map((row) => this.column(row, String(row.hour), `${row.hour}:00`, this.of(row), this.share(row))));
-  /* Both charts of occupancy share one scale, so their columns can be compared. */
   fullTop = computed(() => Math.max(20, Math.ceil(Math.max(0, ...this.full().map((one) => one.value), ...this.hours().map((one) => one.value)) / 20) * 20));
 
   constructor() {

@@ -1,5 +1,7 @@
 /*
  * The Express application: the API under /api and, when STATIC_DIR is set, the built frontend beside it.
+ * A body that is no JSON, an address that cannot be decoded, a page that failed: a short answer without a
+ * stack.
  */
 const express = require('express');
 const cors = require('cors');
@@ -46,11 +48,9 @@ app.use('/api', (req, res) => {
 
 if (process.env.STATIC_DIR) app.use(site(process.env.STATIC_DIR));
 
-/* A body that is no JSON, an address that cannot be decoded, a page that failed: a short answer without a stack. */
 app.use((req, res) => {
   res.status(404).type('text/plain').send('Not found.');
 });
-/* Express recognises an error handler by its four arguments. */
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
   const status = error.status >= 400 && error.status < 500 ? error.status : 500;

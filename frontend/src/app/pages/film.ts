@@ -48,7 +48,6 @@ export class FilmComponent {
     const mine = this.cinemas.chosen()?.slug;
     return [...map.values()].sort((a, b) => Number(b.cinema.slug === mine) - Number(a.cinema.slug === mine) || a.cinema.id - b.cinema.id);
   });
-  /* The length of one showing: a short film is shown with others. */
   together = computed(() => (this.film()?.companions ?? []).reduce((sum, other) => sum + other.duration, this.film()?.duration ?? 0));
   versions = computed(() => (this.film()?.versions ?? '').split(',').map((name) => this.i18n.t(`version.${name}`)).join(', '));
   formats = computed(() => (this.film()?.formats ?? '').split(',').join(', '));

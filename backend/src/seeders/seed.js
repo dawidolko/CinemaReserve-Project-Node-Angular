@@ -2,6 +2,10 @@
  * Fills the database with the sample data; it deletes what was there, unless it runs with --if-empty. In the public demo the administrators get
  * DEMO_ADMIN_PASSWORD (or a random one nobody knows). The films, cinemas, offers and programme are the same in every
  * installation; their pictures lie in frontend/public/media.
+ * insert: Rows go in without models: thousands of them have to be ready in a few seconds in a small
+ * container.
+ * clip: Clips of silent films have a name of their own, so the player can say that the silence is no fault.
+ * seedCustomer: The sample customer: two tickets to come, a few of the past, one returned, a list of films.
  */
 const crypto = require('crypto');
 const demo = require('../config/demo');
@@ -29,7 +33,6 @@ const USERS = () => [
   ].map(([name, firstName, lastName]) => ({ email: `${name}@example.com`, password: 'User123!', firstName, lastName, role: 'user' })),
 ];
 
-/* Rows go in without models: thousands of them have to be ready in a few seconds in a small container. */
 const insert = async (model, rows) => {
   const names = Object.keys(rows[0] ?? {});
   for (let start = 0; start < rows.length; start += 250) {
@@ -39,7 +42,6 @@ const insert = async (model, rows) => {
 
 const seedFilms = async (today) => {
   const stills = (slug) => Object.keys(list).filter((name) => name.startsWith(`films/${slug}/still-`)).sort().map(media);
-  /* Clips of silent films have a name of their own, so the player can say that the silence is no fault. */
   const clip = (slug) => media(list[`films/${slug}/clip.mp4`] ? `films/${slug}/clip.mp4` : `films/${slug}/clip-silent.mp4`);
   await Movie.bulkCreate(films.map(({ opensIn, shownWith, ...film }) => ({
     ...film, shownWith: shownWith?.join(',') ?? null, premiereDate: opensIn ? addDays(today, opensIn) : null,
@@ -64,7 +66,6 @@ const seedHalls = async () => {
   return halls;
 };
 
-/* The sample customer: two tickets to come, a few of the past, one returned, a list of films. */
 const seedCustomer = async ({ user, rows, offers, bar, ids, now, taken }) => {
   const parts = { bookings: [], reservations: [], items: [] };
   const take = (row, count, options = {}) => {
@@ -150,7 +151,6 @@ async function seed() {
   console.log('User:  jan.wisniewski@example.com / User123!');
 }
 
-/* A database with accounts in it belongs to somebody. */
 const isEmpty = async () => {
   const tables = (await sequelize.getQueryInterface().showAllTables()).map((table) => String(table.tableName ?? table).toLowerCase());
   return !tables.includes(User.tableName.toLowerCase()) || (await User.count()) === 0;

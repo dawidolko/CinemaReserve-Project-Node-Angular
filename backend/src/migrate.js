@@ -2,6 +2,10 @@
  * Brings a database to the present tables. A new one is simply created. One from version 1 gets the missing columns,
  * a first cinema for its halls and a booking around every old reservation; nothing is deleted. It may run any number of
  * times. The server runs it at every start, `npm run migrate` runs it alone. Make a copy of the database first.
+ * addColumns: Adds the columns a table does not have. A unique column cannot be added to a filled table, so
+ * its index comes later.
+ * openEnums: Version 1 kept these two as ENUM, which refuses the new words. SQLite stores them as text and
+ * needs nothing.
  */
 const models = require('./models');
 const defaults = require('./seeders/defaults');
@@ -11,7 +15,6 @@ const { slugOf } = require('./lib/input');
 const { sequelize, Cinema, Hall, Seat, Movie, Screening, Reservation, Booking, SiteContent, SectionOrder } = models;
 const ORDER = ['User', 'Cinema', 'Movie', 'Hall', 'Seat', 'Event', 'EventMovie', 'Screening', 'Booking', 'BarItem', 'BookingItem', 'Reservation', 'Offer', 'Watch', 'SiteContent', 'SectionOrder'];
 
-/* Adds the columns a table does not have. A unique column cannot be added to a filled table, so its index comes later. */
 const addColumns = async (model, tables) => {
   const queries = sequelize.getQueryInterface();
   if (!tables.has(model.tableName.toLowerCase())) {
@@ -26,7 +29,6 @@ const addColumns = async (model, tables) => {
   }
 };
 
-/* Version 1 kept these two as ENUM, which refuses the new words. SQLite stores them as text and needs nothing. */
 const openEnums = async () => {
   if (sequelize.getDialect() !== 'mysql') return;
   const queries = sequelize.getQueryInterface();

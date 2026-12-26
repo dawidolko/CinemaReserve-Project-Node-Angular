@@ -1,4 +1,6 @@
-/* Where every picture, clip, font and code library comes from. The lists are the credits files that lie beside the media. */
+/* Where every picture, clip, font and code library comes from. The lists are the credits files that lie beside the media.
+   The list comes after the page, so the browser could not go to the film by itself.
+   lines: Frames and the clip of a film mostly come from one recording, so they share a line. */
 import { ChangeDetectionStrategy, Component, afterRenderEffect, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { I18n, TPipe } from '../core/i18n/i18n';
@@ -61,14 +63,12 @@ export class CreditsComponent {
     read('films').then(({ films }) => this.films.set(films.map((film: FilmSource) => ({ ...film, lines: this.lines(film.files) }))), () => this.failed.set(true));
     read('photos').then(({ photos }) => this.photos.set(photos), () => this.failed.set(true));
     const { fragment } = inject(ActivatedRoute).snapshot;
-    /* The list comes after the page, so the browser could not go to the film by itself. */
     afterRenderEffect(() => { if (fragment && this.films().length) document.getElementById(fragment)?.scrollIntoView(); });
   }
 
   known = (text: string) => ({ unknown: this.i18n.t('credits.unknown'), 'public domain': this.i18n.t('credits.public') })[text] ?? text;
   kinds = (line: Line) => line.kinds.map((kind) => this.i18n.t(`credits.kind_${kind}`)).join(', ');
 
-  /* Frames and the clip of a film mostly come from one recording, so they share a line. */
   private lines(files: Source[]) {
     const lines = new Map<string, Line>();
     for (const file of files) {

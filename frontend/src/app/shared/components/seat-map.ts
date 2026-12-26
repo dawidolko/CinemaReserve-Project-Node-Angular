@@ -102,7 +102,6 @@ export class SeatMapComponent {
     setTimeout(() => { view.scrollLeft = middle * view.scrollWidth - view.clientWidth / 2; });
   }
 
-  /* Two fingers on the map: the distance between them sets the size of a seat. */
   private fingers = new Map<number, { x: number; y: number }>();
   private pinch = 0;
   private from = 0;

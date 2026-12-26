@@ -1,6 +1,8 @@
 /*
  * Helpers of the seat map that only advise: rows as lines of neighbours and the best places for a group. Whether a
  * choice is allowed is decided by the server (backend/src/lib/seats.js).
+ * bestSeats: Best view: the middle of the row, about two thirds from the screen. Leaving one empty seat
+ * beside the group costs.
  */
 import { Seat } from '../core/types';
 
@@ -14,7 +16,6 @@ export const lines = (seats: Seat[]) => {
   return found;
 };
 
-/* Best view: the middle of the row, about two thirds from the screen. Leaving one empty seat beside the group costs. */
 export const bestSeats = (seats: Seat[], taken: Set<number>, count: number): Seat[] => {
   const middle = (Math.max(...seats.map((seat) => seat.col)) + Math.min(...seats.map((seat) => seat.col))) / 2;
   const depth = Math.max(...seats.map((seat) => seat.row)) * 0.64;

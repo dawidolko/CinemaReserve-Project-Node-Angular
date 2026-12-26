@@ -82,7 +82,6 @@ type Cell = SeatType | '';
   `],
 })
 export class AdminHallsComponent {
-  /* From the list of cinemas: ?cinema=3. */
   wanted = input<string | undefined>(undefined, { alias: 'cinema' });
   auth = inject(Auth);
   private api = inject(Api);
@@ -130,7 +129,6 @@ export class AdminHallsComponent {
     } catch (error) { this.error.set((error as ApiError).message); }
   }
 
-  /* 0 opens the first hall of the cinema. */
   pick(id: number) {
     const hall = this.halls().find((one) => one.id === id) ?? this.own()[0];
     this.id.set(hall?.id ?? 0);

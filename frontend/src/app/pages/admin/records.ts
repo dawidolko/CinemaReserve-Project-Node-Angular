@@ -1,6 +1,7 @@
 /*
  * What the lists of the panel share: reading the records, the form in a dialog, saving, deleting and the messages. A page
  * names its address in the API and its fields, and draws its own table.
+ * read: The form edits a flat copy; a page may turn values into what the API takes.
  */
 import { Directive, computed, inject, signal } from '@angular/core';
 import { I18n } from '../../core/i18n/i18n';
@@ -31,7 +32,6 @@ export abstract class Records<T extends { id: number }> {
 
   words(row: T) { return Object.values(row).filter((value) => typeof value === 'string').join(' '); }
   abstract name(row: Partial<T>): string;
-  /* The form edits a flat copy; a page may turn values into what the API takes. */
   read(row: Partial<T>): Record<string, unknown> { return { ...row }; }
   write(values: Record<string, unknown>): Record<string, unknown> { return values; }
 

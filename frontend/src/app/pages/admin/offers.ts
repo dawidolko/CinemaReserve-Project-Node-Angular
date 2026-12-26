@@ -51,7 +51,6 @@ export class AdminOffersComponent extends Records<Offer> {
   constructor() { super(); this.load(); }
 
   name(offer: Partial<Offer>) { return this.i18n.pick(offer, 'name'); }
-  /* A fixed price is kept in grosze and typed in zloty. */
   override read(offer: Partial<Offer>) { return { ...offer, value: offer.kind === 'ticketPrice' ? (offer.value ?? 0) / 100 : offer.value, weekday: offer.weekday ?? '', series: offer.series ?? '', seatType: offer.seatType ?? '' }; }
   override write(values: Record<string, unknown>) { return { ...values, value: values['kind'] === 'ticketPrice' ? Math.round(Number(values['value']) * 100) : values['value'] }; }
 }

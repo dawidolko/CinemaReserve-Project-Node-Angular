@@ -1,4 +1,7 @@
-/* The two dictionaries say the same things: equal keys, equal values to fill in, and every key the code asks for. */
+/* The two dictionaries say the same things: equal keys, equal values to fill in, and every key the code asks for.
+   FORMS: Polish has more plural forms than English, so a counted text is compared by its name without the
+   form.
+   missing: A name that ends with an underscore or a dot is the beginning of a key put together in the code. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -7,7 +10,6 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const flat = (tree, prefix = '') => Object.entries(tree).flatMap(([key, value]) => (typeof value === 'object' ? flat(value, `${prefix}${key}.`) : [[prefix + key, value]]));
 const words = Object.fromEntries(['pl', 'en'].map((lang) => [lang, new Map(flat(JSON.parse(read(`../src/i18n/${lang}.json`))))]));
 
-/* Polish has more plural forms than English, so a counted text is compared by its name without the form. */
 const FORMS = { pl: ['one', 'few', 'many', 'other'], en: ['one', 'other'] };
 const base = (key) => key.replace(/_(one|few|many|other)$/, '');
 const counted = (lang) => new Set([...words[lang].keys()].filter((key) => key !== base(key)).map(base));
@@ -41,7 +43,6 @@ const groups = new Set([...words.en.keys()].map((key) => key.split('.')[0]));
 test('every key named in the code is in the dictionary', () => {
   const asked = [...code.matchAll(/'([a-z_]+)\.([a-z0-9_]+(?:\.[a-z0-9_]+)*)'/g)].filter(([, group]) => groups.has(group)).map(([, group, rest]) => `${group}.${rest}`);
   const known = new Set([...words.en.keys()].flatMap((key) => [key, base(key)]));
-  /* A name that ends with an underscore or a dot is the beginning of a key put together in the code. */
   const missing = [...new Set(asked)].filter((key) => !known.has(key) && !(key.endsWith('_') && [...known].some((other) => other.startsWith(key))));
   assert.deepEqual(missing, []);
 });

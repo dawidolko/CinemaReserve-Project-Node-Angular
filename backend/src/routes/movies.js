@@ -1,4 +1,7 @@
-/* Films: the list, one film with its showings, and the changes an administrator makes. */
+/* Films: the list, one film with its showings, and the changes an administrator makes.
+   FIELDS: Only known fields are taken from a request, each one checked. A field that is missing keeps its
+   value.
+   Deleting a film deletes its showings, so sold tickets of the future stand in the way. */
 const express = require('express');
 const { Op } = require('sequelize');
 const { Movie, Event, Reservation, Screening } = require('../models');
@@ -23,7 +26,6 @@ const day = (value, name) => {
   return value;
 };
 
-/* Only known fields are taken from a request, each one checked. A field that is missing keeps its value. */
 const FIELDS = {
   title: (value) => text(value, 'title'),
   titlePl: (value) => text(value, 'titlePl', { optional: true }),
@@ -82,7 +84,6 @@ router.put('/:id', authenticate, requireAdmin, route(async (req, res) => {
   res.json(await (await find(req.params.id)).update(fieldsOf(req.body)));
 }));
 
-/* Deleting a film deletes its showings, so sold tickets of the future stand in the way. */
 router.delete('/:id', authenticate, requireAdmin, route(async (req, res) => {
   const movie = await find(req.params.id);
   const sold = await Reservation.count({

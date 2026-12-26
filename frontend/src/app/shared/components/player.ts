@@ -1,4 +1,6 @@
-/* Plays the clip of a film in a dialog. Nothing is loaded before it opens and the picture stops when it closes. */
+/* Plays the clip of a film in a dialog. Nothing is loaded before it opens and the picture stops when it closes.
+   embed: An administrator may give a film a YouTube address outside the demo; only that player is let into a
+   frame. */
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { PickPipe, TPipe } from '../../core/i18n/i18n';
@@ -33,7 +35,6 @@ export class PlayerComponent {
   private box = viewChild.required<ElementRef<HTMLDialogElement>>('box');
   film = signal<Film | null>(null);
   silent = computed(() => this.film()?.trailerUrl?.includes('/clip-silent.') ?? false);
-  /* An administrator may give a film a YouTube address outside the demo; only that player is let into a frame. */
   embed = computed(() => {
     const address = this.film()?.trailerUrl ?? '';
     return /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]+$/.test(address) ? this.sanitizer.bypassSecurityTrustResourceUrl(address) : null;

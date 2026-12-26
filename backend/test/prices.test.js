@@ -1,4 +1,5 @@
-/* The price of a booking and the rules of a hall map, without a server. */
+/* The price of a booking and the rules of a hall map, without a server.
+   at: 4 January 2027 is a Monday, 6 January a Wednesday. Hours are UTC, one less than in the cinema. */
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { quote, ticketPrice, levelOf, pointsOf } = require('../src/lib/prices');
@@ -7,7 +8,6 @@ const { seatsOf } = require('../src/seeders/cinemas');
 const { offers } = require('../src/seeders/shop');
 
 const every = offers.map((offer) => ({ active: true, ...offer }));
-/* 4 January 2027 is a Monday, 6 January a Wednesday. Hours are UTC, one less than in the cinema. */
 const at = (day, hour) => ({ price: '27.00', startTime: new Date(Date.UTC(2027, 0, day, hour)) });
 const seats = (...types) => types.map(([seatType, ticketType = 'normal'], index) => ({ id: index + 1, seatType, ticketType }));
 const priceOf = (screening, chosen, more = {}) => quote({ screening, movie: { series: 'open' }, seats: chosen, bar: [], offers: every, ...more });

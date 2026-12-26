@@ -1,6 +1,13 @@
 /*
  * What is on: showings of a day with the number of free seats, the days that have showings and the opening hours, which
  * follow from the programme. Read by the routes, by the pages the server renders and by the planner of the panel.
+ * freeFrom: When the hall is free again: the film, the adverts before it and the cleaning after it.
+ * screenings: Showings with everything a time button needs. `where` always names a range of time, so the list
+ * stays short.
+ * day: Films of one day in one cinema, each with its showings; the film whose next showing comes first stands
+ * first.
+ * hours: First start and last end of every day of the next two weeks, for one cinema.
+ * conflicts: Showings of the same hall that would meet a new one of this length at this time.
  */
 const { Op, fn, col } = require('sequelize');
 const { Screening, Movie, Hall, Cinema, Event, Reservation, Seat } = require('../models');
@@ -17,7 +24,6 @@ const FILM_BRIEF = [
 const dayRange = (day, days = 1) => ({ [Op.gte]: at(day), [Op.lt]: at(addDays(day, days)) });
 const endOf = (screening, movie) => new Date(new Date(screening.startTime).getTime()
   + ((screening.minutes || movie?.duration || 0) + ADS) * MINUTE);
-/* When the hall is free again: the film, the adverts before it and the cleaning after it. */
 const freeFrom = (screening, movie) => new Date(endOf(screening, movie).getTime() + CLEANING * MINUTE);
 
 const countBy = async (model, field, where) => {
@@ -25,7 +31,6 @@ const countBy = async (model, field, where) => {
   return new Map(rows.map((row) => [row[field], Number(row.count)]));
 };
 
-/* Showings with everything a time button needs. `where` always names a range of time, so the list stays short. */
 const screenings = async (where, { cinemaId, order = [['startTime', 'ASC'], ['id', 'ASC']], limit = 600 } = {}) => {
   const rows = await Screening.findAll({
     where, order, limit,
@@ -60,7 +65,6 @@ const screenings = async (where, { cinemaId, order = [['startTime', 'ASC'], ['id
 
 const withoutMovie = ({ movie, ...rest }) => rest;
 
-/* Films of one day in one cinema, each with its showings; the film whose next showing comes first stands first. */
 const day = async (cinema, date) => {
   const films = new Map();
   for (const showing of await screenings({ startTime: dayRange(date) }, { cinemaId: cinema.id })) {
@@ -70,7 +74,6 @@ const day = async (cinema, date) => {
   return [...films.values()];
 };
 
-/* First start and last end of every day of the next two weeks, for one cinema. */
 const hours = async (cinemaId, days = 7) => {
   const today = dayOf();
   const rows = await Screening.findAll({
@@ -90,7 +93,6 @@ const hours = async (cinemaId, days = 7) => {
 
 const upcoming = (days = DAYS) => ({ [Op.gt]: new Date(), [Op.lt]: at(addDays(dayOf(), days)) });
 
-/* Showings of the same hall that would meet a new one of this length at this time. */
 const conflicts = async ({ hallId, startTime, minutes, ignoreId }, transaction) => {
   const start = new Date(startTime);
   const near = await Screening.findAll({

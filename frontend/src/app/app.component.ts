@@ -1,4 +1,5 @@
-/* The frame of every page: skip link, bar, the note of the demo, the page and the footer. The panel has a frame of its own. */
+/* The frame of every page: skip link, bar, the note of the demo, the page and the footer. The panel has a frame of its own.
+   skip: A plain #main-content link would go through <base href="/"> and leave the page. */
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
@@ -34,7 +35,6 @@ export class AppComponent {
     inject(Router).events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => this.panel.set(event.urlAfterRedirects.startsWith('/admin')));
   }
 
-  /* A plain #main-content link would go through <base href="/"> and leave the page. */
   skip(event: Event, main: HTMLElement) {
     event.preventDefault();
     main.focus();

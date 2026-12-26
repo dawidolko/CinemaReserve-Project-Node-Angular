@@ -1,4 +1,5 @@
-/* The panel outside the demo: the planner keeps showings apart, halls keep sold seats, and only an administrator gets in. */
+/* The panel outside the demo: the planner keeps showings apart, halls keep sold seats, and only an administrator gets in.
+   early: Nosferatu takes 94 minutes, with 10 of adverts and 15 of cleaning the hall is free after 119. */
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { start } = require('./helpers');
@@ -41,7 +42,6 @@ test('a showing needs the adverts, the film and the cleaning before it', async (
   const movie = await app.models.Movie.findOne({ where: { slug: 'spring' } });
   const add = (startTime, more = {}) => ask('POST', '/api/screenings', { movieId: movie.id, hallId: show.hall.id, startTime, price: 20, ...more });
 
-  /* Nosferatu takes 94 minutes, with 10 of adverts and 15 of cleaning the hall is free after 119. */
   const early = await add(later(show, 118));
   assert.deepEqual([early.status, early.body.code, early.body.conflicts.length], [409, 'conflict', 1]);
   const { status, body } = await add(later(show, 119));

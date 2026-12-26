@@ -2,6 +2,9 @@
  * Buying tickets, step by step: seats, ticket types, the bar, the summary with a demo payment. The seats are held on
  * the server from the second step on, and the clock on the ticket shows how long. All prices come from the server after
  * each change. The code of the hold stays in the tab, so a reload continues where the visitor was.
+ * sum: Before the hold the sum is only what the seats cost at the normal price, from the prices the server
+ * sent.
+ * reached: A finished step can be opened again, the ones ahead only with the button below.
  */
 import { ChangeDetectionStrategy, Component, OnDestroy, computed, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -54,7 +57,6 @@ export class BookingComponent implements OnDestroy {
   taken = computed(() => new Set((this.plan()?.takenSeatIds ?? []).filter((id) => !this.booking()?.seats.some((seat) => seat.id === id))));
   ids = computed(() => new Set(this.chosen().map((seat) => seat.id)));
   kinds = computed(() => (['standard', 'vip', 'couple', 'wheelchair'] as SeatType[]).filter((type) => this.plan()?.seats.some((seat) => seat.seatType === type)));
-  /* Before the hold the sum is only what the seats cost at the normal price, from the prices the server sent. */
   sum = computed(() => this.booking()?.total ?? this.chosen().reduce((sum, seat) => sum + this.price(seat.seatType, 'normal'), 0));
   clock = computed(() => `${Math.floor(this.left() / 60)}:${String(this.left() % 60).padStart(2, '0')}`);
   groups = Array.from({ length: 8 }, (_, i) => ({ value: i + 1, label: this.i18n.t('booking.people', { count: i + 1 }) }));
@@ -195,7 +197,6 @@ export class BookingComponent implements OnDestroy {
     setTimeout(() => document.getElementById('step-title')?.focus({ preventScroll: true }));
   }
 
-  /* A finished step can be opened again, the ones ahead only with the button below. */
   reached(step: Step) { return STEPS.indexOf(step) < STEPS.indexOf(this.step()) || (!!this.booking() && step !== 'summary' && STEPS.indexOf(step) <= STEPS.indexOf(this.step())); }
 
   private change(body: object) { return this.work(async () => { this.take(await this.api.put<Booking>(`bookings/${this.booking()!.code}`, body)); }); }

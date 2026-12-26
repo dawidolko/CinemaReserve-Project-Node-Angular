@@ -1,4 +1,5 @@
-/* One set of line icons, drawn on a 24 px grid (Tabler Icons, MIT). They are decoration: the text or label is on the control. */
+/* One set of line icons, drawn on a 24 px grid (Tabler Icons, MIT). They are decoration: the text or label is on the control.
+   path: The paths above are the only source, so they may pass the sanitizer. */
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
@@ -52,6 +53,5 @@ export class IconComponent {
   private sanitizer = inject(DomSanitizer);
   name = input.required<string>();
   size = input(22);
-  /* The paths above are the only source, so they may pass the sanitizer. */
   path = computed(() => this.sanitizer.bypassSecurityTrustHtml(PATHS[this.name()] ?? ''));
 }

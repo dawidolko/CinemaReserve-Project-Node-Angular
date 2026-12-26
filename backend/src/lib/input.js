@@ -25,7 +25,6 @@ const text = (value, name, { max = 255, optional = false } = {}) => {
 const slugOf = (title) => String(title).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/gi, 'l')
   .toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) || 'film';
 
-/* A picture or a clip: a file of this site or an https address. */
 const link = (value, name) => {
   const address = text(value, name, { optional: true });
   if (address && !/^(\/(?!\/)|https:\/\/)[^\s"'<>]+$/.test(address)) throw new ApiError(400, 'invalid', `The value of "${name}" is not valid.`);

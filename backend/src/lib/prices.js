@@ -3,6 +3,10 @@
  *
  * A ticket costs the price of the showing times the share of its type, plus the seat; every share is rounded to 10 grosze. One offer
  * counts at a time: the one the visitor chose, or the best one. The level of the loyalty club takes a share off the bar.
+ * quote: `seats`: [{ id, seatType, ticketType }], `bar`: [{ item, quantity }], `offers`: every offer,
+ * `offerKey`: the chosen one, "none" for no offer at all, or nothing for the best. `problem` names what has
+ * to change before the booking can be paid; the choice may pass through such a state while tickets are
+ * changed one by one.
  */
 const { clockOf, dayOf, weekdayOf } = require('./time');
 
@@ -33,7 +37,6 @@ const meets = (offer, { screening, movie, tickets }) => {
     && seats.length > 0;
 };
 
-/* What the offer takes off. `bar` is what the bar costs. */
 const saving = (offer, tickets, bar) => {
   if (offer.kind === 'barPercent') return share(bar, offer.value);
   const seats = offer.seatType ? tickets.filter((ticket) => ticket.seatType === offer.seatType) : tickets;
@@ -42,11 +45,6 @@ const saving = (offer, tickets, bar) => {
     : share(ticket.price, offer.value)), 0);
 };
 
-/*
- * `seats`: [{ id, seatType, ticketType }], `bar`: [{ item, quantity }], `offers`: every offer, `offerKey`: the chosen
- * one, "none" for no offer at all, or nothing for the best. `problem` names what has to change before the booking can be
- * paid; the choice may pass through such a state while tickets are changed one by one.
- */
 const quote = ({ screening, movie, seats, bar, offers, offerKey, points = 0 }) => {
   const family = seats.filter((seat) => seat.ticketType === 'family').length;
   const problem = family && family < FAMILY_MIN ? 'family_min' : null;

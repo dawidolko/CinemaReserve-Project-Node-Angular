@@ -76,7 +76,6 @@ import { IconComponent } from '../shared/components/icon';
 })
 export class TicketComponent {
   code = input.required<string>();
-  /* Set as ?new=1 right after the payment. */
   new = input<string>();
   private api = inject(Api);
   private i18n = inject(I18n);

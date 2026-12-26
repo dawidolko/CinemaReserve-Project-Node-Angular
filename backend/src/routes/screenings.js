@@ -1,6 +1,7 @@
 /*
  * Showings: the seat map a visitor chooses from, and the changes of the planner. The server refuses a showing that does
  * not fit between its neighbours in the hall or that the hall cannot project.
+ * Whoever has a ticket came for this film, hour and hall, so only the price may change once a seat is sold.
  */
 const express = require('express');
 const { Op } = require('sequelize');
@@ -96,7 +97,6 @@ router.post('/', authenticate, requireAdmin, route(async (req, res) => {
   res.status(201).json(await save(await read(req.body)));
 }));
 
-/* Whoever has a ticket came for this film, hour and hall, so only the price may change once a seat is sold. */
 router.put('/:id', authenticate, requireAdmin, route(async (req, res) => {
   const screening = await find(req.params.id);
   const fields = await read(req.body, screening);

@@ -42,7 +42,6 @@ export class AdminBarComponent extends Records<BarItem> {
   constructor() { super(); this.load(); }
 
   name(item: Partial<BarItem>) { return this.i18n.pick(item, 'name'); }
-  /* Kept in grosze, typed in zloty. */
   override read(item: Partial<BarItem>) { return { ...item, price: (item.price ?? 0) / 100 }; }
   override write(values: Record<string, unknown>) { return { ...values, price: Math.round(Number(values['price']) * 100) }; }
 }

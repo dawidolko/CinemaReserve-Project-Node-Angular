@@ -1,4 +1,5 @@
-/* The films a visitor saved, with the next showing in the chosen cinema or the first day. */
+/* The films a visitor saved, with the next showing in the chosen cinema or the first day.
+   ideas: A short list shows what is coming, so there is something to add. */
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DayPipe, I18n, LengthPipe, PickPipe, TPipe } from '../core/i18n/i18n';
@@ -68,7 +69,6 @@ export class WatchlistComponent {
   loaded = signal(false);
   films = computed(() => this.all().filter((film) => this.lists.has(film.id)));
 
-  /* A short list shows what is coming, so there is something to add. */
   ideas = computed(() => this.all().filter((film) => this.soon(film) && !this.lists.has(film.id)).sort((a, b) => a.premiereDate!.localeCompare(b.premiereDate!)).slice(0, 4));
 
   constructor() {

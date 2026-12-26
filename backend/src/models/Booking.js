@@ -2,11 +2,11 @@
  * One order: seats of one showing, the bar and the price. It starts as "held" and frees its seats at `expiresAt` unless
  * it is paid first. `code` is long and random, because whoever has it can open the ticket without an account. Amounts
  * are whole grosze and are always computed by lib/prices.js, never taken from a request.
+ * money: A function, because Sequelize writes the name of the column into the object it gets.
  */
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-/* A function, because Sequelize writes the name of the column into the object it gets. */
 const money = () => ({ type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 });
 
 const Booking = sequelize.define('Booking', {

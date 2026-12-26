@@ -3,6 +3,12 @@
  * headers, keeps files whose address changes with their content for a year and asks again for all others, and sends
  * index.html with the texts of the page in it (seo.js) for every address of the Angular router.
  * Component styles are inline <style> elements, hence 'unsafe-inline' for styles; scripts come from files only.
+ * other: An ordinary installation may link pictures and trailers of other sites. The demo loads nothing from
+ * anywhere else.
+ * MINUTE: Pages are made from the database, so each one is kept for a minute and the number of kept pages has
+ * an end.
+ * origin: SITE_URL is the public address. Without it the address of the request is used, which is right for
+ * one host only.
  */
 const fs = require('fs');
 const path = require('path');
@@ -10,7 +16,6 @@ const express = require('express');
 const demo = require('../config/demo');
 const { render, sitemap } = require('../seo');
 
-/* An ordinary installation may link pictures and trailers of other sites. The demo loads nothing from anywhere else. */
 const other = demo.enabled ? '' : ' https:';
 const POLICY = [
   "default-src 'self'",
@@ -40,7 +45,6 @@ const securityHeaders = (req, res, next) => {
   next();
 };
 
-/* Pages are made from the database, so each one is kept for a minute and the number of kept pages has an end. */
 const MINUTE = 60 * 1000;
 const KEPT = 200;
 const keep = (make) => {
@@ -60,7 +64,6 @@ const site = (dir) => {
   const root = path.resolve(dir);
   const template = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const router = express.Router();
-  /* SITE_URL is the public address. Without it the address of the request is used, which is right for one host only. */
   const origin = (req) => (process.env.SITE_URL || `${req.protocol}://${/^[\w.:-]+$/.test(req.headers.host || '') ? req.headers.host : 'localhost'}`).replace(/\/$/, '');
   const page = keep((key, url, address) => render(template, url, address));
   const map = keep((address) => sitemap(address));

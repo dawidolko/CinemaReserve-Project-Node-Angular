@@ -1,6 +1,8 @@
 /*
  * The front page. The first screen is one film of today with its times in the chosen cinema, bookable at once. The other
  * sections follow the order and the visibility an administrator set in the panel.
+ * first: The first screen keeps its own day, so looking at another day below does not change it.
+ * start: Today, or tomorrow once the last film of today has begun.
  */
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -41,7 +43,6 @@ export class HomeComponent {
   programme = signal<Programme | null>(null);
   failed = signal(false);
   date = signal('');
-  /* The first screen keeps its own day, so looking at another day below does not change it. */
   first = signal<{ date: string; films: FilmDay[] } | null>(null);
   index = signal(0);
 
@@ -74,7 +75,6 @@ export class HomeComponent {
     });
   }
 
-  /* Today, or tomorrow once the last film of today has begun. */
   private async start(slug: string) {
     try {
       let programme = await this.api.get<Programme>(`cinemas/${slug}/programme`);
@@ -83,7 +83,6 @@ export class HomeComponent {
         .filter((film) => film.screenings.some((show) => show.free > 0));
       if (!next(programme).length) programme = await this.api.get<Programme>(`cinemas/${slug}/programme?date=${programme.days[1]}`);
       const films = next(programme).filter((film) => film.movie.stillUrl);
-      /* The open film most people have a ticket for comes first. */
       const sold = (film: FilmDay) => film.screenings.reduce((sum, show) => sum + show.seats - show.free, 0);
       const best = [...films].sort((a, b) => Number(b.movie.series === 'open') - Number(a.movie.series === 'open') || sold(b) - sold(a)).slice(0, 5);
       this.index.set(0);

@@ -61,7 +61,6 @@ export class RecordFormComponent implements OnInit {
   save = output<Record<string, unknown>>();
   close = output<void>();
   private box = viewChild.required<ElementRef<HTMLDialogElement>>('box');
-  /* The type of each value follows from its field. */
   data: Record<string, any> = {};
 
   constructor() {

@@ -4,7 +4,6 @@ const { endOf } = require('./programme');
 const stamp = (date) => new Date(date).toISOString().replace(/[-:]|\.\d{3}/g, '');
 const escape = (text) => String(text).replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
 
-/* Lines longer than 75 bytes continue on the next one after a space. */
 const fold = (line) => {
   const out = [];
   let part = '';

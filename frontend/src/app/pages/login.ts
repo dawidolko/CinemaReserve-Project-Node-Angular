@@ -1,4 +1,5 @@
-/* Signing in. The public demo offers one click as the sample customer and a look at the panel; its form is for the owner. */
+/* Signing in. The public demo offers one click as the sample customer and a look at the panel; its form is for the owner.
+   own: Only addresses of this site, and never the panel for a customer who may not see it. */
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -64,7 +65,6 @@ export class LoginComponent {
       else await this.auth.login({ email: this.email, password: this.password });
       const wanted = this.next() ?? '';
       const fallback = way === 'panel' || (way === 'form' && this.auth.panel()) ? '/admin' : '/my-tickets';
-      /* Only addresses of this site, and never the panel for a customer who may not see it. */
       const own = /^\/(?![/\\])/.test(wanted) && (this.auth.panel() || !wanted.startsWith('/admin'));
       await this.router.navigateByUrl(own ? wanted : fallback);
     } catch (error) { this.error.set((error as ApiError).message); }

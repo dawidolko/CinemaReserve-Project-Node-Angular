@@ -1,4 +1,5 @@
-/* A film with its times in one line: poster, name, facts and the stubs. Used wherever the programme is read. */
+/* A film with its times in one line: poster, name, facts and the stubs. Used wherever the programme is read.
+   set: A short film is shown with others, so the showing is longer than the film. A marathon says so itself. */
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n, LengthPipe, PickPipe, TPipe } from '../../core/i18n/i18n';
@@ -36,7 +37,6 @@ export class FilmRowComponent {
   movie = input.required<Film>();
   shows = input.required<Showing[]>();
   private i18n = inject(I18n);
-  /* A short film is shown with others, so the showing is longer than the film. A marathon says so itself. */
   set = computed(() => {
     const show = this.shows().find((one) => one.event?.kind !== 'marathon');
     return show && show.minutes > this.movie().duration ? show.minutes : 0;

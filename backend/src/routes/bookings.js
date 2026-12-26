@@ -1,6 +1,10 @@
 /*
  * Buying tickets. A guest may do all of it: the code of the booking is the key to it. The steps are: hold seats, choose
  * ticket types and the bar, pay (no money moves, there is no payment provider), and later cancel.
+ * view: What a visitor sees of a booking. A paid one shows the amounts it was paid with, an open one today's
+ * prices.
+ * offerKey: Null means "the best one". Only the shape is checked here; lib/bookings refuses a key that is no
+ * offer.
  */
 const express = require('express');
 const { Op } = require('sequelize');
@@ -16,7 +20,6 @@ const programme = require('../lib/programme');
 
 const router = express.Router();
 
-/* What a visitor sees of a booking. A paid one shows the amounts it was paid with, an open one today's prices. */
 const view = async (booking) => {
   const { Screening: screening, Reservations: lines } = booking;
   const sum = booking.status === 'held' ? await bookings.price(booking) : null;
@@ -69,7 +72,6 @@ router.post('/', holdLimit, identify, route(async (req, res) => {
   await show(req, res, 201);
 }));
 
-/* The bookings of the signed-in customer, the newest showing first. */
 router.get('/my', authenticate, route(async (req, res) => {
   const [rows, points] = await Promise.all([
     Booking.findAll({
@@ -107,7 +109,6 @@ router.put('/:code', bookingLimit, identify, route(async (req, res) => {
   await show(req, res);
 }));
 
-/* Null means "the best one". Only the shape is checked here; lib/bookings refuses a key that is no offer. */
 const offerKey = (value) => {
   if (value === null) return null;
   return oneOf(typeof value === 'string' && /^[a-z0-9-]{1,40}$/.test(value), 'offer', [true]) && value;

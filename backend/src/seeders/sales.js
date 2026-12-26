@@ -1,16 +1,20 @@
 /*
  * Sold tickets of the sample data. Groups sit side by side, start near the middle and never leave one seat alone, so
  * the maps look like real ones and keep the rule of lib/seats.js. The prices come from lib/prices.js.
+ * POPULAR: What people want to see most; every other film counts as 1.
+ * demand: How full a showing is by the film, the hour, the day of the week and the days left until it.
+ * stretches: Free stretches of a hall in the order people take them: the middle of the hall first, the front
+ * row last.
+ * sell: Builds the rows of one showing. `users` are the ids of the sample customers; most people buy as
+ * guests.
  */
 const { newCode } = require('../lib/bookings');
 const { lines } = require('../lib/seats');
 const prices = require('../lib/prices');
 const { MINUTE } = require('../lib/time');
 
-/* What people want to see most; every other film counts as 1. */
 const POPULAR = { 'big-buck-bunny': 1.5, sintel: 1.8, 'sprite-fright': 1.5, 'sita-sings-the-blues': 1.3, charade: 1.7, nosferatu: 1.5, 'the-general': 1.3, 'the-little-shop-of-horrors': 0.8 };
 
-/* How full a showing is by the film, the hour, the day of the week and the days left until it. */
 const demand = (row, chance) => {
   const hour = row.minute / 60;
   const byHour = hour < 12 ? 0.1 : hour < 16 ? 0.14 : hour < 18 ? 0.22 : hour < 21 ? 0.34 : 0.16;
@@ -23,7 +27,6 @@ const demand = (row, chance) => {
 
 const SIZES = [1, 2, 2, 2, 2, 2, 3, 3, 4, 4, 5];
 
-/* Free stretches of a hall in the order people take them: the middle of the hall first, the front row last. */
 const stretches = (seats) => {
   const depth = Math.max(...seats.map((seat) => seat.row)) * 0.66;
   const middle = Math.max(...seats.map((seat) => seat.col)) / 2;
@@ -51,7 +54,6 @@ const seatGroups = (hall, count, chance) => {
     }
     groups.push(row.line.slice(row.from, row.from + size));
     left -= size;
-    /* Now and then a gap of two seats, wide enough for the next pair. */
     row.from += size + (!couple && chance() < 0.3 && rest > 4 ? 2 : 0);
     if (row.from >= row.line.length) open.splice(index, 1);
   }
@@ -64,7 +66,6 @@ const typesOf = (size, chance, school) => {
   return Array.from({ length: size }, () => { const roll = chance(); return roll < 0.66 ? 'normal' : roll < 0.92 ? 'reduced' : 'senior'; });
 };
 
-/* Builds the rows of one showing. `users` are the ids of the sample customers; most people buy as guests. */
 const sell = ({ row, chance, users, offers, bar, ids, now }) => {
   const out = { bookings: [], reservations: [], items: [] };
   const seats = Math.round(row.hall.seats.length * demand(row, chance));

@@ -1,4 +1,6 @@
-/* The network: its cinemas with their halls, opening hours and the programme of a day. */
+/* The network: its cinemas with their halls, opening hours and the programme of a day.
+   The programme of one day. The answer names the days on sale, so the strip of days needs no request of its
+   own. */
 const express = require('express');
 const { fn, col } = require('sequelize');
 const { Cinema, Hall, Seat } = require('../models');
@@ -46,7 +48,6 @@ router.get('/:key', route(async (req, res) => {
   res.json({ ...full, hours });
 }));
 
-/* The programme of one day. The answer names the days on sale, so the strip of days needs no request of its own. */
 router.get('/:key/programme', route(async (req, res) => {
   await sweep();
   const cinema = await find(req.params.key);

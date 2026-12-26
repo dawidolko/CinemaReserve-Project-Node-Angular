@@ -1,6 +1,7 @@
 /*
  * The programme of one cinema on one day. The day and the filters live in the address, so a view can be sent to a friend
  * and the back button works. Filters hide showings, and a film without any left goes with them.
+ * options: Only words that occur on this day are offered.
  */
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -77,7 +78,6 @@ export class ProgrammeComponent {
   filters = computed(() => Object.fromEntries(NAMES.map((name) => [name, this.params()?.get(name) ?? ''])) as Record<Name, string>);
   count = computed(() => NAMES.filter((name) => this.filters()[name]).length);
 
-  /* Only words that occur on this day are offered. */
   options = computed(() => {
     const days = this.programme()?.films ?? [];
     const shows = days.flatMap((film) => film.screenings);

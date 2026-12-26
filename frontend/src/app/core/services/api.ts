@@ -1,4 +1,5 @@
-/* The only way to the server. It adds the token, turns answers into promises and errors into a text in the visitor's language. */
+/* The only way to the server. It adds the token, turns answers into promises and errors into a text in the visitor's language.
+   file: A plain link would come without the token, so the file is read here and handed over to the browser. */
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
@@ -18,7 +19,6 @@ export class Api {
   put<T>(path: string, body: unknown = {}) { return this.ask(this.http.put<T>(`/api/${path}`, body)); }
   delete<T>(path: string) { return this.ask(this.http.delete<T>(`/api/${path}`)); }
 
-  /* A plain link would come without the token, so the file is read here and handed over to the browser. */
   async file(path: string, name: string) {
     const address = URL.createObjectURL(await this.ask(this.http.get(`/api/${path}`, { responseType: 'blob' })));
     Object.assign(document.createElement('a'), { href: address, download: name }).click();

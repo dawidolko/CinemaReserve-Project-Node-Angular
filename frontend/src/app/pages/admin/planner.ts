@@ -2,6 +2,10 @@
  * The programme of a day as a timeline, hall by hall. A block is the adverts, the film and the cleaning after it. The
  * form shows its showing on the timeline while it is filled in and says at once when the hall is busy; the server
  * checks the same rule again (backend/src/lib/programme.js).
+ * minute: Minutes since the start of the timeline.
+ * suit: Another film or hall may not know the chosen format or version.
+ * moment: The hour is that of the cinema. The offset of Warsaw on that day is read from the formatter, so
+ * summer time fits.
  */
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -131,7 +135,6 @@ export class AdminPlannerComponent {
   formatOptions = computed(() => (this.lane()?.formats ?? '2D').split(',').filter((format) => (this.movie()?.formats ?? '2D').includes(format)).map((value) => ({ value, label: value })));
   versionOptions = computed(() => (this.movie()?.versions ?? 'original').split(',').map((value) => ({ value, label: this.i18n.t(`version.${value}`) })));
 
-  /* Minutes since the start of the timeline. */
   private minute(value: string) {
     const [hour, minute] = this.i18n.time(value).split(':').map(Number);
     return (hour < FROM - 2 ? hour + 24 : hour) * 60 + minute - FROM * 60;
@@ -163,7 +166,6 @@ export class AdminPlannerComponent {
     event.stopPropagation();
     this.show(lane.id, { id: block.id, film: block.movie.id, time: this.i18n.time(block.startTime), price: block.price / 100, format: block.format, version: block.version });
   }
-  /* A click on an empty place starts a showing there, on the last five minutes. */
   add(event: MouseEvent, lane: Lane) {
     const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
     const minute = Math.max(0, Math.floor((((event.clientX - box.left) / box.width) * MINUTES) / 5) * 5) + FROM * 60;
@@ -186,13 +188,11 @@ export class AdminPlannerComponent {
   }
   shut() { this.hall.set(0); this.id.set(0); this.error.set(''); }
 
-  /* Another film or hall may not know the chosen format or version. */
   suit() {
     if (!this.formatOptions().some((option) => option.value === this.format())) this.format.set(this.formatOptions()[0]?.value ?? '2D');
     if (!this.versionOptions().some((option) => option.value === this.version())) this.version.set(this.versionOptions()[0].value);
   }
 
-  /* The hour is that of the cinema. The offset of Warsaw on that day is read from the formatter, so summer time fits. */
   private moment() {
     const guess = new Date(`${this.date()}T${this.time()}:00Z`);
     const shown = new Date(`${this.i18n.dayOf(guess)}T${this.i18n.time(guess)}:00Z`);

@@ -2,13 +2,13 @@
  * The programme of the sample data: seven days back, for the panel, and fourteen ahead. Each hall gets films one after
  * another with adverts and cleaning between them, so the rule of the planner holds here too. The same numbers come out
  * for the same day, because chance is a generator with a fixed start.
+ * evening: The evening of the large halls: the classic of the day, on Saturday all short films in one go.
  */
 const { ADS, CLEANING, DAYS } = require('../lib/programme');
 const { addDays, at, weekdayOf } = require('../lib/time');
 
 const DAYS_BACK = 7;
 
-/* mulberry32: small, quick and always the same. */
 const random = (seed) => {
   let state = seed;
   return () => {
@@ -21,7 +21,6 @@ const random = (seed) => {
 
 const minutesOf = (film, bySlug) => film.duration + (film.shownWith || '').split(',').filter(Boolean).reduce((sum, slug) => sum + bySlug.get(slug).duration, 0);
 
-/* A showing with adverts in front starts on a five. */
 const next = (minute) => Math.ceil(minute / 5) * 5;
 
 const plan = ({ halls, films, events, today }) => {
@@ -60,7 +59,6 @@ const plan = ({ halls, films, events, today }) => {
         const school = event.school.list[(dayNumber + hall.cinema) % event.school.list.length];
         minute = Math.max(minute, add(school, 9 * 60, { eventId: event.school.id, price: 14 }));
       }
-      /* The evening of the large halls: the classic of the day, on Saturday all short films in one go. */
       const evening = hall.second ? 19 * 60 + 15 : null;
       const long = first && weekday === 6 ? 19 * 60 : null;
       const pool = hall.small ? [...classic, ...classic, ...open] : [...open, ...open, ...classic];

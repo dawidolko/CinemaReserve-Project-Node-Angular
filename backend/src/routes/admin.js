@@ -1,4 +1,6 @@
-/* What the panel reads: the overview, the planner of a day, bookings and users. Roles are the only change made here. */
+/* What the panel reads: the overview, the planner of a day, bookings and users. Roles are the only change made here.
+   Bookings, the newest first, 50 on a page. The code stays hidden: it opens and cancels the ticket of a
+   guest. */
 const express = require('express');
 const { Op, fn, col } = require('sequelize');
 const { User, Movie, Screening, Booking, Reservation, Seat, Hall, Cinema } = require('../models');
@@ -31,14 +33,12 @@ router.get('/stats', route(async (req, res) => {
   res.json({ totalMovies, totalUsers, todayScreenings, todayReservations, totalReservations, totalRevenue: revenue || 0 });
 }));
 
-/* The last days up to today, or any range that starts at `from`. */
 router.get('/report', route(async (req, res) => {
   const days = req.query.days ? whole(req.query.days, 'days', { max: 31 }) : 7;
   const from = dayFrom(req.query.from, addDays(dayOf(), 1 - days));
   res.json(await report({ from, days, cinemaId: req.query.cinemaId && whole(req.query.cinemaId, 'cinemaId') }));
 }));
 
-/* One day of one cinema, hall by hall, for the timeline of the planner. */
 router.get('/planner', route(async (req, res) => {
   const cinemaId = whole(req.query.cinemaId, 'cinemaId');
   const date = dayFrom(req.query.date, dayOf());
@@ -58,7 +58,6 @@ router.get('/planner', route(async (req, res) => {
   });
 }));
 
-/* Bookings, the newest first, 50 on a page. The code stays hidden: it opens and cancels the ticket of a guest. */
 router.get('/reservations', route(async (req, res) => {
   const page = req.query.page ? whole(req.query.page, 'page', { max: 10000 }) : 1;
   const where = { status: req.query.status ? oneOf(req.query.status, 'status', ['confirmed', 'cancelled', 'held']) : { [Op.ne]: 'held' } };

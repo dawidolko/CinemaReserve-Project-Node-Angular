@@ -1,4 +1,5 @@
-/* Texts of the home page and the order of its sections. Everybody reads, an administrator changes. */
+/* Texts of the home page and the order of its sections. Everybody reads, an administrator changes.
+   After /sections, or this route would take those requests for a content key called "sections". */
 const express = require('express');
 const { SiteContent, SectionOrder } = require('../models');
 const { authenticate, requireAdmin } = require('../middleware/auth');
@@ -28,7 +29,6 @@ router.put('/sections', authenticate, requireAdmin, route(async (req, res) => {
   res.json(await sections());
 }));
 
-/* After /sections, or this route would take those requests for a content key called "sections". */
 router.put('/:key', authenticate, requireAdmin, route(async (req, res) => {
   if (!/^[a-z][a-z0-9_]{1,59}$/.test(req.params.key)) throw new ApiError(400, 'invalid', 'The key is not valid.');
   const content = text(req.body?.content, 'content', { max: 5000 });
