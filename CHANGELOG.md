@@ -34,6 +34,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - An expired session leads to the login page.
 
 ### Fixed
+- The buttons for support and accessibility stand above the summary of a booking on a phone and no longer cover it, and they stay off a printed ticket.
 - Two visitors who confirmed the same seat in the same moment could both get it.
 - The order and visibility of the home page sections can be saved again.
 - On a phone the menu of the admin panel no longer covers the page when it opens, and no page scrolls sideways.

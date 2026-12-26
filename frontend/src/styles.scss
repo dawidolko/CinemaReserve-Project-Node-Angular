@@ -171,12 +171,22 @@
 
 body:has(dialog[open]) { overflow: hidden; }
 
+@media (max-width: 999px) {
+  body:has(app-booking .side) {
+    --lift: 168px;
+    .a11yp { bottom: var(--lift); }
+    .supb--lifted { bottom: calc(var(--lift) + 60px); }
+    .a11yp__panel { max-height: calc(100vh - var(--lift) - 76px); }
+    .supb__panel { max-height: calc(100vh - var(--lift) - 136px); }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
 
 @media print {
-  app-navbar, app-footer, .no-print, [class*='a11yp-'], [class*='support-'] { display: none !important; }
+  app-navbar, app-footer, .no-print, .a11yp, .supb { display: none !important; }
   body { background: #fff; color: #000; --ground: #fff; --ink: #000; --soft: #444; }
 }
