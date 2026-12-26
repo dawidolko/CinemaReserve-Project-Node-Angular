@@ -57,7 +57,7 @@ import { offerValue, offerWhen } from '../shared/offers';
       }
     }`,
   styles: [`
-    .offers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 30px 20px; }
+    .offers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 20px; }
     article { grid-column: span 2; display: grid; align-content: start; gap: 8px; }
     article:nth-child(-n + 2) { grid-column: span 3; }
     article .still { height: 240px; }
@@ -69,8 +69,8 @@ import { offerValue, offerWhen } from '../shared/offers';
     .house { display: grid; grid-template-columns: 0.6fr 1.6fr; gap: 20px 60px; dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; } dt { font-weight: 700; font-size: 1.1rem; } dd { margin: 4px 0 0; color: var(--soft); } }
     .bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 14px; figure { margin: 0; } .still { aspect-ratio: 1; margin-bottom: 9px; } .wide { grid-column: span 2; .still { aspect-ratio: auto; height: calc(100% - 82px); min-height: 170px; } } figcaption { display: grid; line-height: 1.35; span { color: var(--soft); } b { font-weight: 600; } .nums { color: var(--ink); font-weight: 600; } } }
     @media (max-width: 899px) { article, article:nth-child(-n + 2) { grid-column: span 6; } .two, .house, .house dl { grid-template-columns: 1fr; } }
-    @media (min-width: 600px) and (max-width: 899px) { article, article:nth-child(-n + 2) { grid-column: span 3; } }
-    @media (max-width: 899px) { .bar { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); .wide .still { height: auto; aspect-ratio: 2; } } }
+    @media (min-width: 600px) and (max-width: 899px) { article:not(:first-child) { grid-column: span 3; } }
+    @media (max-width: 899px) { .bar { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); .wide .still { height: auto; min-height: 0; aspect-ratio: 2; } } }
   `],
 })
 export class OffersComponent {

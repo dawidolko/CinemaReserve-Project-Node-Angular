@@ -152,11 +152,12 @@
   .table { @apply w-full border-collapse; font-size: 0.98rem;
     th { @apply text-left font-semibold text-soft whitespace-nowrap; padding: 8px 14px 8px 0; border-bottom: 2px solid var(--ink); }
     td { @apply align-middle; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+    img { @apply max-w-none; }
     .num { @apply text-right; font-variant-numeric: tabular-nums; }
   }
   .acts { @apply whitespace-nowrap text-right; .btn, .icon-btn { @apply align-middle; } }
   .panel-title { font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.4rem); }
-  .scroll-x { @apply overflow-x-auto; scrollbar-width: thin; }
+  .scroll-x { @apply relative overflow-x-auto; scrollbar-width: thin; }
   .sr { @apply absolute overflow-hidden whitespace-nowrap; width: 1px; height: 1px; clip-path: inset(50%); }
   .nums { font-variant-numeric: tabular-nums; }
 
@@ -177,5 +178,5 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media print {
   app-navbar, app-footer, .no-print, [class*='a11yp-'], [class*='support-'] { display: none !important; }
-  body { background: #fff; color: #000; }
+  body { background: #fff; color: #000; --ground: #fff; --ink: #000; --soft: #444; }
 }

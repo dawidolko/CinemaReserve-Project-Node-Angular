@@ -146,7 +146,7 @@ const render = async (template, url, site) => {
     output = output.replace(/\s*<meta property="og:image:(type|width|height|alt)"[^>]*>/g, '');
     output = tag(output, /(<meta property="og:image" content=")[^"]*">/, new URL(image, site).href);
   } else {
-    output = tag(output, /(<meta property="og:image" content=")[^"]*">/, `${site}/og-image.jpg?v=2`);
+    output = tag(output, /(<meta property="og:image" content=")[^"]*">/, `${site}/og-image.jpg?v=3`);
   }
   return { status: found ? 200 : 404, html: output };
 };

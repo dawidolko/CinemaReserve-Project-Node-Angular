@@ -8,7 +8,7 @@ const content = {
   footer_text_pl: 'Zmyślona sieć kin, która gra filmy, które wolno grać każdemu.',
   about_text: 'CinemaReserve is a sample application: the films are real, the cinemas, prices and customers are made up.',
   about_text_pl: 'CinemaReserve to aplikacja pokazowa: filmy są prawdziwe, a kina, ceny i klienci zmyśleni.',
-  promo_title: 'Cheaper on purpose',
+  promo_title: 'When it costs less',
   promo_title_pl: 'Kiedy jest taniej',
   promo_text: 'Offers count themselves in while you book. You never need a code.',
   promo_text_pl: 'Promocje naliczają się same podczas rezerwacji. Nie potrzebujesz żadnego kodu.',

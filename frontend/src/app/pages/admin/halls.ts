@@ -59,7 +59,7 @@ type Cell = SeatType | '';
         <div class="chips"><button type="button" class="btn btn-line btn-small" [disabled]="grid().length >= 26" (click)="row(1)">{{ 'halls.add_row' | t }}</button><button type="button" class="btn btn-line btn-small" [disabled]="grid().length <= 1" (click)="row(-1)">{{ 'halls.cut_row' | t }}</button><button type="button" class="btn btn-line btn-small" [disabled]="cols() >= 32" (click)="col(1)">{{ 'halls.add_col' | t }}</button><button type="button" class="btn btn-line btn-small" [disabled]="cols() <= 1" (click)="col(-1)">{{ 'halls.cut_col' | t }}</button></div>
         <p><b>{{ 'cinema.seats' | t: { count: seats().length } }}</b>. {{ summary() }}</p>
         @if (auth.look()) { <p class="note">{{ 'panel.look' | t }}</p> }
-        <div class="chips"><button type="button" class="btn btn-main" [disabled]="auth.look() || busy() || !seats().length" (click)="save()">{{ 'halls.save' | t }}</button><button type="button" class="btn btn-line" (click)="pick(hall.id)">{{ 'halls.reset' | t }}</button><button type="button" class="btn btn-line" [disabled]="auth.look() || busy()" (click)="remove()">{{ 'panel.delete' | t }}</button></div>
+        <div class="chips"><button type="button" class="btn btn-main" [disabled]="auth.look() || busy() || !seats().length" (click)="save()">{{ 'halls.save' | t }}</button><button type="button" class="btn btn-line" [disabled]="state() === opened()" (click)="pick(hall.id)">{{ 'halls.reset' | t }}</button><button type="button" class="btn btn-line" [disabled]="auth.look() || busy()" (click)="remove()">{{ 'panel.delete' | t }}</button></div>
       </div>
     }`,
   styles: [`
@@ -115,6 +115,9 @@ export class AdminHallsComponent {
   summary = computed(() => this.kinds.filter(Boolean).map((kind) => [kind, this.seats().filter((seat) => seat.seatType === kind).length] as const).filter(([, count]) => count)
     .map(([kind, count]) => `${this.i18n.t(`seat.${kind}`)}: ${count}`).join(', '));
 
+  state = computed(() => JSON.stringify([this.name(), this.three(), this.large(), this.grid()]));
+  opened = signal('');
+
   constructor() {
     effect(() => { const id = Number(this.wanted()); if (id) untracked(() => { this.place.set(id); this.pick(0); }); });
     this.load();
@@ -139,6 +142,7 @@ export class AdminHallsComponent {
     const grid: Cell[][] = Array.from({ length: hall.rows }, () => Array(width).fill(''));
     for (const seat of hall.Seats) grid[seat.row - 1][seat.col - 1] = seat.seatType;
     this.grid.set(grid);
+    this.opened.set(this.state());
   }
 
   set(row: number, col: number) { this.grid.update((grid) => grid.map((line, y) => (y === row ? line.map((cell, x) => (x === col ? this.brush() : cell)) : line))); }

@@ -26,28 +26,28 @@ interface Stats { totalMovies: number; totalUsers: number; todayScreenings: numb
     @if (error()) { <p class="alert mt-4" role="alert">{{ error() }}</p> }
     @if (report(); as report) {
       <dl class="sums">
-        <div class="first"><dt>{{ 'dash.income' | t }}</dt><dd>{{ report.total.income | money: true }}</dd></div>
+        <div class="first"><dt>{{ 'dash.income' | t }}</dt><dd>{{ whole(report.total.income) }}</dd></div>
         <div><dt>{{ 'dash.sold' | t }}</dt><dd>{{ i18n.number(report.total.sold) }}</dd></div>
         <div><dt>{{ 'dash.full' | t }}</dt><dd>{{ share(report.total) }}</dd></div>
         <div><dt>{{ 'dash.average' | t }}</dt><dd>{{ (report.total.sold ? report.total.income / report.total.sold : 0) | money }}</dd></div>
-        <div><dt>{{ 'dash.bar' | t }}</dt><dd>{{ report.total.bar | money: true }}</dd></div>
+        <div><dt>{{ 'dash.bar' | t }}</dt><dd>{{ whole(report.total.bar) }}</dd></div>
       </dl>
       <section aria-labelledby="days">
         <h2 id="days">{{ 'dash.by_day' | t }}</h2>
-        <app-columns [name]="'dash.by_day' | t" [columns]="days()" [format]="thousands" />
+        <app-columns [name]="'dash.by_day' | t" [columns]="days()" [format]="whole" />
       </section>
       <div class="two">
-        <section aria-labelledby="full"><h2 id="full">{{ 'dash.by_day_full' | t }}</h2><app-columns [name]="'dash.by_day_full' | t" [columns]="full()" [format]="percent" [max]="fullTop()" /></section>
-        <section aria-labelledby="hours"><h2 id="hours">{{ 'dash.by_hour' | t }}</h2><app-columns [name]="'dash.by_hour' | t" [columns]="hours()" [format]="percent" [max]="fullTop()" /></section>
+        <section aria-labelledby="full"><h2 id="full">{{ 'dash.by_day_full' | t }}</h2><app-columns [name]="'dash.by_day_full' | t" [columns]="full()" [format]="percent" [narrow]="true" [max]="fullTop()" /></section>
+        <section aria-labelledby="hours"><h2 id="hours">{{ 'dash.by_hour' | t }}</h2><app-columns [name]="'dash.by_hour' | t" [columns]="hours()" [format]="percent" [narrow]="true" [max]="fullTop()" /></section>
       </div>
       <div class="two">
         <section aria-labelledby="films"><h2 id="films">{{ 'dash.by_film' | t }}</h2>
-          <table class="table"><thead><tr><th scope="col" colspan="2">{{ 'panel.film' | t }}</th><th scope="col" class="num">{{ 'dash.sold' | t }}</th><th scope="col" class="num">{{ 'dash.full_short' | t }}</th><th scope="col" class="num">{{ 'dash.income' | t }}</th></tr></thead>
-            <tbody>@for (film of report.byFilm.slice(0, 10); track film.id) { <tr><td class="w-12"><img [src]="film.posterUrl" alt="" loading="lazy" class="w-9 h-[54px] object-cover" /></td><td><b>{{ film | pick: 'title' }}</b><span class="line"><i [style.width.%]="film.income / report.byFilm[0].income * 100"></i></span></td><td class="num">{{ i18n.number(film.sold) }}</td><td class="num">{{ share(film) }}</td><td class="num">{{ film.income | money: true }}</td></tr> }</tbody></table>
+          <div class="scroll-x" tabindex="0" role="region" [attr.aria-label]="'panel.film' | t"><table class="table"><thead><tr><th scope="col" colspan="2">{{ 'panel.film' | t }}</th><th scope="col" class="num">{{ 'dash.sold' | t }}</th><th scope="col" class="num">{{ 'dash.full_short' | t }}</th><th scope="col" class="num">{{ 'dash.income' | t }}</th></tr></thead>
+            <tbody>@for (film of report.byFilm.slice(0, 10); track film.id) { <tr><td class="w-12"><img [src]="film.posterUrl" alt="" loading="lazy" class="w-9 h-[54px] object-cover" /></td><td><b>{{ film | pick: 'title' }}</b><span class="line"><i [style.width.%]="film.income / report.byFilm[0].income * 100"></i></span></td><td class="num">{{ i18n.number(film.sold) }}</td><td class="num">{{ share(film) }}</td><td class="num">{{ whole(film.income) }}</td></tr> }</tbody></table></div>
         </section>
         <section aria-labelledby="cinemas"><h2 id="cinemas">{{ 'dash.by_cinema' | t }}</h2>
-          <table class="table"><thead><tr><th scope="col">{{ 'panel.cinema' | t }}</th><th scope="col" class="num">{{ 'dash.shows' | t }}</th><th scope="col" class="num">{{ 'dash.full_short' | t }}</th><th scope="col" class="num">{{ 'dash.income' | t }}</th></tr></thead>
-            <tbody>@for (place of report.byCinema; track place.id) { <tr><td><b>{{ place.city }}</b><span class="line"><i [style.width.%]="place.income / (report.byCinema[0].income || 1) * 100"></i></span></td><td class="num">{{ i18n.number(place.screenings) }}</td><td class="num">{{ share(place) }}</td><td class="num">{{ place.income | money: true }}</td></tr> }</tbody></table>
+          <div class="scroll-x" tabindex="0" role="region" [attr.aria-label]="'panel.cinema' | t"><table class="table"><thead><tr><th scope="col">{{ 'panel.cinema' | t }}</th><th scope="col" class="num">{{ 'dash.shows' | t }}</th><th scope="col" class="num">{{ 'dash.full_short' | t }}</th><th scope="col" class="num">{{ 'dash.income' | t }}</th></tr></thead>
+            <tbody>@for (place of report.byCinema; track place.id) { <tr><td><b>{{ place.city }}</b><span class="line"><i [style.width.%]="place.income / (report.byCinema[0].income || 1) * 100"></i></span></td><td class="num">{{ i18n.number(place.screenings) }}</td><td class="num">{{ share(place) }}</td><td class="num">{{ whole(place.income) }}</td></tr> }</tbody></table></div>
           <p class="mt-5"><a class="link" routerLink="/admin/reservations">{{ 'dash.all_bookings' | t }}</a></p>
         </section>
       </div>
@@ -75,14 +75,17 @@ export class AdminDashboardComponent {
   error = signal('');
   places = computed(() => [{ value: 0, label: this.i18n.t('dash.all') }, ...this.network.all().map((cinema) => ({ value: cinema.id, label: cinema.name }))]);
 
-  thousands = (value: number) => this.i18n.money(value, true);
+  whole = (value: number) => this.i18n.money(Math.round(value / 100) * 100, true);
   percent = (value: number) => `${this.i18n.number(value)}%`;
   private of = ({ seats, sold }: Sums) => (seats ? (sold / seats) * 100 : 0);
   share(sums: Sums) { return `${this.i18n.number(this.of(sums), 1)}%`; }
 
   private column = (sums: Sums, label: string, long: string, value: number, shown: string, quiet = false): Column => ({ label, long, value, shown, quiet, more: this.i18n.t('dash.more', { sold: this.i18n.number(sums.sold), seats: this.i18n.number(sums.seats) }) });
-  private day = (date: string) => this.i18n.date(`${date}T12:00:00Z`, (this.report()?.byDay.length ?? 0) > 7 ? { day: 'numeric' } : { weekday: 'short', day: 'numeric' });
-  days = computed(() => (this.report()?.byDay ?? []).map((row) => this.column(row, this.day(row.date), this.i18n.day(row.date), row.income, this.i18n.money(row.income, true), row.date > this.today)));
+  private day = (date: string) => {
+    const of = (parts: Intl.DateTimeFormatOptions) => this.i18n.date(`${date}T12:00:00Z`, parts);
+    return (this.report()?.byDay.length ?? 0) > 7 ? of({ day: 'numeric' }) : `${of({ weekday: 'short' })}\n${of({ day: 'numeric' })}`;
+  };
+  days = computed(() => (this.report()?.byDay ?? []).map((row) => this.column(row, this.day(row.date), this.i18n.day(row.date), row.income, this.whole(row.income), row.date > this.today)));
   full = computed(() => (this.report()?.byDay ?? []).map((row) => this.column(row, this.day(row.date), this.i18n.day(row.date), this.of(row), this.share(row), row.date > this.today)));
   hours = computed(() => (this.report()?.byHour ?? []).map((row) => this.column(row, String(row.hour), `${row.hour}:00`, this.of(row), this.share(row))));
   /* Both charts of occupancy share one scale, so their columns can be compared. */

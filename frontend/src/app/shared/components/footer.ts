@@ -56,8 +56,8 @@ import { LogoComponent } from './logo';
     h2 { font: 600 1.05rem/1.3 'Special Gothic Variable', Arial, sans-serif; letter-spacing: 0; margin-bottom: 4px; }
     nav a { display: block; padding: 5px 0; line-height: 1.35; text-decoration: none; }
     nav a:hover { text-decoration: underline; text-underline-offset: 0.22em; }
-    @media (max-width: 899px) { .grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 459px) { nav a { padding: 8px 0; } }
+    @media (max-width: 899px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 459px) { .grid { column-gap: 22px; } .about { grid-column: 1 / -1; } nav a { padding: 8px 0; } nav:last-child { grid-column: 1 / -1; } }
   `],
 })
 export class FooterComponent {

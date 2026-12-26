@@ -71,7 +71,7 @@ import { IconComponent } from '../shared/components/icon';
     .actions { margin-top: 22px; }
     @media (max-width: 999px) { .paper { grid-template-columns: 170px 1fr; } .stubby { grid-column: 1 / -1; border-left: 0; border-top: 3px dotted var(--print); grid-template-columns: 190px 1fr; align-items: center; &::before { top: -14px; left: -13px; } &::after { top: -14px; bottom: auto; left: auto; right: -13px; } } }
     @media (max-width: 599px) { .paper { grid-template-columns: 1fr; } .poster { height: 190px; } .main { padding: 20px; } .stubby { grid-template-columns: 1fr; svg { max-width: 240px; margin: auto; } } }
-    @media print { .paper { grid-template-columns: 1fr 220px; border: 2px solid #000; } .poster { display: none; } .stubby { grid-column: auto; grid-template-columns: 1fr; border-left: 3px dotted #000; border-top: 0; } li { color: #000 !important; border: 1px solid #000; } }
+    @media print { .paper { grid-template-columns: 1fr 220px; border: 2px solid #000; background: #fff; } .poster { display: none; } .stubby { grid-column: auto; grid-template-columns: 1fr; border-left: 3px dotted #000; border-top: 0; &::before, &::after { display: none; } } ul li { background: #fff; color: #000; border: 1px solid #000; } }
   `],
 })
 export class TicketComponent {

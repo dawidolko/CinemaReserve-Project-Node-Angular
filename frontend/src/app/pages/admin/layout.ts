@@ -21,7 +21,7 @@ const PAGES = [
   template: `
     <div class="top">
       <a routerLink="/" class="brand" [attr.aria-label]="'nav.home' | t"><app-logo /></a>
-      <button type="button" class="btn btn-line btn-small open" [attr.aria-expanded]="menu()" aria-controls="panel-menu" (click)="menu.set(!menu())"><app-icon [name]="menu() ? 'close' : 'menu'" [size]="20" />{{ 'panel.menu' | t }}</button>
+      <button type="button" class="btn btn-line btn-small open" [attr.aria-expanded]="menu()" aria-controls="panel-menu" (click)="menu.set(!menu())"><app-icon [name]="menu() ? 'close' : 'menu'" [size]="20" /><span class="word">{{ 'panel.menu' | t }}</span></button>
     </div>
     <aside id="panel-menu" [class.shown]="menu()">
       <nav [attr.aria-label]="'panel.menu' | t">
@@ -54,6 +54,7 @@ const PAGES = [
       aside { display: none; } aside.shown { display: block; }
       .work { grid-column: 1; grid-row: 3; }
     }
+    @media (max-width: 379px) { .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
   `],
 })
 export class AdminLayoutComponent {

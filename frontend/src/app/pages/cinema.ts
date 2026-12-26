@@ -52,6 +52,7 @@ import { NotFoundComponent } from './not-found';
     tbody th::first-letter { text-transform: uppercase; }
     .halls .num { padding-right: 28px; }
     .head h2::first-letter { text-transform: uppercase; }
+    @media (max-width: 379px) { header { padding-inline: 16px; h1 { font-size: 1.6rem; } } }
     @media (max-width: 899px) { .two { grid-template-columns: 1fr; } }
   `],
 })

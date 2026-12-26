@@ -20,7 +20,7 @@ interface Page { count: number; page: number; pages: number; rows: Row[] }
       <div class="field w-[210px]"><label for="status">{{ 'panel.state' | t }}</label><app-select inputId="status" [label]="'panel.state' | t" [options]="states" [ngModel]="status()" (ngModelChange)="status.set($event); number.set(1)" /></div>
       <div class="field w-[230px]"><label for="date">{{ 'panel.day_show' | t }}</label><app-date inputId="date" [label]="'panel.day_show' | t" [optional]="true" [ngModel]="date()" (ngModelChange)="date.set($event); number.set(1)" /></div>
       <div class="field w-[260px]"><label for="search">{{ 'panel.search_booking' | t }}</label><input id="search" class="input" type="search" [ngModel]="search()" (ngModelChange)="search.set($event)" /></div>
-      <button type="button" class="btn btn-line" (click)="clear()">{{ 'filter.clear' | t }}</button>
+      <button type="button" class="btn btn-line" [disabled]="!status() && !date() && !search()" (click)="clear()">{{ 'filter.clear' | t }}</button>
     </div>
     @if (error()) { <p class="alert mb-4" role="alert">{{ error() }}</p> }
     <div class="scroll-x" tabindex="0" role="region" [attr.aria-label]="'panel.reservations' | t">

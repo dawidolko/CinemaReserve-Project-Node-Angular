@@ -24,7 +24,8 @@
   "demo": {
     "note": "Kina, ceny i klienci są zmyśleni, za bilet nikt nie zapłaci.",
     "panel": "Oglądasz panel pokazu. Wszystko można otworzyć, ale zmiany się nie zapiszą.",
-    "more": "Co jest prawdziwe"
+    "more": "Co jest prawdziwe",
+    "label": "O pokazie"
   },
   "state": {
     "loading": "Wczytuję...",
@@ -481,7 +482,8 @@
     "title": "Do obejrzenia",
     "text": "Lista jest zapisana na Twoim koncie.",
     "text_guest": "Lista jest zapisana w tej przeglądarce.",
-    "none": "Lista jest pusta. Dodaj film przyciskiem Chcę obejrzeć."
+    "none": "Lista jest pusta. Dodaj film przyciskiem Chcę obejrzeć.",
+    "ideas": "Niedługo w kinach"
   },
   "credits": {
     "title": "Co jest prawdziwe i skąd to mamy",

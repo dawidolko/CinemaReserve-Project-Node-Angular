@@ -24,7 +24,8 @@
   "demo": {
     "note": "Cinemas, prices and customers are made up, nobody pays for a ticket.",
     "panel": "You are looking at the panel of the demo. Everything opens, but changes are not saved.",
-    "more": "What is real"
+    "more": "What is real",
+    "label": "About the demo"
   },
   "state": {
     "loading": "Loading...",
@@ -439,7 +440,8 @@
     "title": "Films to see",
     "text": "The list is kept in your account.",
     "text_guest": "The list is kept in this browser.",
-    "none": "The list is empty. Add a film with the button Want to see."
+    "none": "The list is empty. Add a film with the button Want to see.",
+    "ideas": "Coming soon"
   },
   "credits": {
     "title": "What is real and where it comes from",

@@ -47,7 +47,7 @@ const MINUTES = (TO - FROM) * 60;
             <div class="lane" (click)="add($event, lane)">
               @for (block of lane.screenings; track block.id) {
                 <button type="button" class="block" [class.on]="id() === block.id" [style.left.%]="at(block.startTime)" [style.width.%]="at(block.freeFrom) - at(block.startTime)" [attr.aria-label]="name(block)" (click)="edit($event, lane, block)">
-                  <img [src]="block.movie.stillUrl" alt="" loading="lazy" /><span class="words"><b>{{ block.startTime | clock }}</b> {{ block.movie | pick: 'title' }}</span><i [style.width.%]="(block.seats - block.free) / (block.seats || 1) * 100"></i>
+                  <img [src]="block.movie.stillUrl" alt="" loading="lazy" /><span class="words"><b>{{ block.startTime | clock }}</b><span>{{ block.movie | pick: 'title' }}</span></span><i [style.width.%]="(block.seats - block.free) / (block.seats || 1) * 100"></i>
                 </button>
               }
               @if (hall() === lane.id && ghost(); as ghost) { <span class="ghost" [class.bad]="busyWith().length" [style.left.%]="ghost.left" [style.width.%]="ghost.width"></span> }
@@ -89,7 +89,7 @@ const MINUTES = (TO - FROM) * 60;
     .lane { position: relative; height: 78px; cursor: copy; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 18)); }
     .block { position: absolute; top: 5px; bottom: 5px; padding: 0; border: 0; border-right: 3px solid var(--ground); overflow: hidden; background: #22231f; color: #fff; cursor: pointer; text-align: left; }
     .block img { width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
-    .block .words { position: absolute; inset: 0; padding: 5px 7px; font-size: 0.86rem; line-height: 1.2; background: rgba(20, 21, 18, 0.45); b { display: block; font-size: 0.98rem; font-variant-numeric: tabular-nums; } }
+    .block .words { position: absolute; inset: 0; padding: 5px 3px 5px 6px; font-size: 0.85rem; line-height: 1.2; background: rgba(20, 21, 18, 0.45); b { display: block; font-size: 0.98rem; font-variant-numeric: tabular-nums; } span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } }
     .block i { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--paper); }
     .block.on { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 2; }
     .block:focus-visible { z-index: 3; }

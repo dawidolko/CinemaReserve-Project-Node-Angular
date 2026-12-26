@@ -42,7 +42,7 @@ interface Line extends Source { kinds: string[] }
     .cap { display: inline-block; margin-right: 0.3em; }
     article:target { background: var(--raise); box-shadow: -14px 0 0 var(--raise), 14px 0 0 var(--raise); }
     ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.97rem; overflow-wrap: anywhere; }
-    .photos { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px 24px; li { display: grid; grid-template-columns: 120px 1fr; gap: 14px; line-height: 1.35; } img { width: 120px; height: 80px; object-fit: cover; } }
+    .photos { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px 24px; li { display: grid; grid-template-columns: 120px 1fr; gap: 14px; line-height: 1.6; } img { width: 120px; height: 80px; object-fit: cover; } }
     @media (max-width: 799px) { .two, article { grid-template-columns: 1fr; } .photos { grid-template-columns: 1fr; } }
   `],
 })

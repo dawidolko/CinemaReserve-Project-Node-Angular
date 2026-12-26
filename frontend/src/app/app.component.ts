@@ -17,7 +17,7 @@ import { NavbarComponent } from './shared/components/navbar';
     <a href="#main-content" class="skip-link" (click)="skip($event, main)">{{ 'nav.skip' | t }}</a>
     @if (!panel()) { <app-navbar /> }
     @if (demo.enabled()) {
-      <p class="demo no-print"><span class="page">{{ (panel() ? 'demo.panel' : 'demo.note') | t }} <a class="link" routerLink="/credits">{{ 'demo.more' | t }}</a></span></p>
+      <aside class="demo no-print" [attr.aria-label]="'demo.label' | t"><span class="page">{{ (panel() ? 'demo.panel' : 'demo.note') | t }} <a class="link" routerLink="/credits">{{ 'demo.more' | t }}</a></span></aside>
     }
     <main #main id="main-content" tabindex="-1"><router-outlet /></main>
     @if (!panel()) { <app-footer /> <app-cinema-picker /> }`,
